@@ -11,15 +11,21 @@ public class CameraControl : MonoBehaviour
     private float rotationX = 0f;
     private float rotationY = 0f;
 
+    private CharacterController owner;
+
     private void Start()
     {
         Cursor.lockState = CursorLockMode.Locked;
+
+        owner = transform.parent.gameObject.GetComponent<CharacterController>();
     }
 
     private void Update()
     {
         if (!blocked)
         {
+            transform.localPosition = new Vector3(0f, owner.height / 3f, 0f);
+            
             var mouseX = Input.GetAxis("Mouse X");
             var mouseY = Input.GetAxis("Mouse Y");
 
@@ -31,7 +37,5 @@ public class CameraControl : MonoBehaviour
 
             transform.rotation = Quaternion.Euler(rotationY, rotationX, 0f);
         }
-
-        Debug.Log(transform.forward);
     }
 }

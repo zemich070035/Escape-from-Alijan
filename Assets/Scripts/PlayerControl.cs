@@ -7,23 +7,61 @@ public class PlayerControl : MonoBehaviour
 {
     private CharacterController controller;
 
-    [SerializeField] public float Speed;
+    private float currentSpeed;
+    [SerializeField] private float normalSpeed;
+    private float crouchSpeed;
+    [SerializeField] private float toCrouchSpeed;
+    [SerializeField] private float crouchSpeedMultiplier;
+
+    [SerializeField] private float normalHeight;
+    [SerializeField] private float crouchHeight;
     
     private float horizontalInput;
     private float verticalInput;
 
+    private bool crouching = false;
+
     private void Start()
     {
         controller = GetComponent<CharacterController>();
+
+        crouchSpeed = normalSpeed * crouchSpeedMultiplier;
     }
 
     private void Update()
     {
+        if (Input.GetKeyDown(KeyCode.C))
+            if (!crouching) crouching = true;
+            else if (!Physics.Raycast(transform.position, Vector3.up, transform.position.y + controller.height / 2 + 1.5f, 1 << 6))
+                crouching = false;
+
+        if (crouching)
+        {
+            controller.height = controller.height - toCrouchSpeed * Time.deltaTime;
+            if (controller.height <= crouchHeight)
+                controller.height = crouchHeight;
+
+            currentSpeed = crouchSpeed;
+        }
+        else
+        {
+            //if (controller.height < normalHeight)
+            //    transform.position += offset * (Time.deltaTime);
+
+            if (controller.height < normalHeight)
+                controller.height = controller.height + toCrouchSpeed * Time.deltaTime;
+
+            if (controller.height >= normalHeight)
+                controller.height = normalHeight;
+
+            currentSpeed = normalSpeed;
+        }
+
         horizontalInput = Input.GetAxis("Horizontal");
         verticalInput = Input.GetAxis("Vertical");
 
         Vector3 moveDirection = transform.forward * verticalInput + transform.right * horizontalInput;
 
-        controller.Move(new Vector3(moveDirection.x * Speed * Time.deltaTime, Physics.gravity.y * Time.deltaTime, moveDirection.z * Speed * Time.deltaTime));
+        controller.Move(new Vector3(moveDirection.x * currentSpeed * Time.deltaTime, Physics.gravity.y * Time.deltaTime, moveDirection.z * currentSpeed * Time.deltaTime));
     }
 }

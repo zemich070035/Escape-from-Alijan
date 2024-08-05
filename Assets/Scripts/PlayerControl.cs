@@ -21,18 +21,22 @@ public class PlayerControl : MonoBehaviour
 
     private bool crouching = false;
 
+    private Ray checkSpaceUponRay;
+
     private void Start()
     {
         controller = GetComponent<CharacterController>();
 
         crouchSpeed = normalSpeed * crouchSpeedMultiplier;
+
+        checkSpaceUponRay = new Ray(transform.position + new Vector3(0f, controller.height / 2, 0f), Vector3.up);
     }
 
     private void Update()
     {
         if (Input.GetKeyDown(KeyCode.C))
             if (!crouching) crouching = true;
-            else if (!Physics.Raycast(transform.position, Vector3.up, transform.position.y + controller.height / 2 + 1.5f, 1 << 6))
+            else if (!Physics.Raycast(checkSpaceUponRay, 0.2f, 1 << 6))
                 crouching = false;
 
         if (crouching)

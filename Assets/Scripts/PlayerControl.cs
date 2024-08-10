@@ -5,6 +5,11 @@ using UnityEngine;
 
 public class PlayerControl : MonoBehaviour
 {
+    public static ItemTypes CurrentItemType;
+    public static Item CurrentItem;
+
+    public static bool blocked = false;
+    
     private CharacterController controller;
 
     private float currentSpeed;
@@ -25,6 +30,8 @@ public class PlayerControl : MonoBehaviour
 
     private void Start()
     {
+        CurrentItemType = ItemTypes.None;
+        
         controller = GetComponent<CharacterController>();
 
         crouchSpeed = normalSpeed * crouchSpeedMultiplier;
@@ -34,38 +41,43 @@ public class PlayerControl : MonoBehaviour
 
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.C))
-            if (!crouching) crouching = true;
-            else if (!Physics.Raycast(checkSpaceUponRay, 0.2f, 1 << 6))
-                crouching = false;
-
-        if (crouching)
+        if (!blocked)
         {
-            controller.height = controller.height - toCrouchSpeed * Time.deltaTime;
-            if (controller.height <= crouchHeight)
-                controller.height = crouchHeight;
+            if (Input.GetKeyDown(KeyCode.C))
+                if (!crouching) crouching = true;
+                else if (!Physics.Raycast(checkSpaceUponRay, 0.2f, 1 << 6))
+                    crouching = false;
 
-            currentSpeed = crouchSpeed;
+            if (Input.GetKeyDown(KeyCode.G))
+                CurrentItem?.Drop();
+
+            if (crouching)
+            {
+                controller.height = controller.height - toCrouchSpeed * Time.deltaTime;
+                if (controller.height <= crouchHeight)
+                    controller.height = crouchHeight;
+
+                currentSpeed = crouchSpeed;
+            }
+            else
+            {
+                if (controller.height < normalHeight)
+                    controller.height = controller.height + toCrouchSpeed * Time.deltaTime;
+
+                if (controller.height >= normalHeight)
+                    controller.height = normalHeight;
+
+                currentSpeed = normalSpeed;
+            }
+
+            horizontalInput = Input.GetAxis("Horizontal");
+            verticalInput = Input.GetAxis("Vertical");
+
+            Vector3 moveDirection = transform.forward * verticalInput + transform.right * horizontalInput;
+
+            controller.Move(new Vector3(moveDirection.x * currentSpeed * Time.deltaTime, Physics.gravity.y * Time.deltaTime, moveDirection.z * currentSpeed * Time.deltaTime));
         }
-        else
-        {
-            //if (controller.height < normalHeight)
-            //    transform.position += offset * (Time.deltaTime);
 
-            if (controller.height < normalHeight)
-                controller.height = controller.height + toCrouchSpeed * Time.deltaTime;
-
-            if (controller.height >= normalHeight)
-                controller.height = normalHeight;
-
-            currentSpeed = normalSpeed;
-        }
-
-        horizontalInput = Input.GetAxis("Horizontal");
-        verticalInput = Input.GetAxis("Vertical");
-
-        Vector3 moveDirection = transform.forward * verticalInput + transform.right * horizontalInput;
-
-        controller.Move(new Vector3(moveDirection.x * currentSpeed * Time.deltaTime, Physics.gravity.y * Time.deltaTime, moveDirection.z * currentSpeed * Time.deltaTime));
+        //Debug.Log(CurrentItem?.canDrop);
     }
 }

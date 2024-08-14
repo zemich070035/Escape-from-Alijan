@@ -1,16 +1,24 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using System.Linq;
 
-public enum ItemTypes { None, Picklock }
+public enum ItemTypes { None, Picklock, Brandy, Seeds }
 
 public class Item : MonoBehaviour, IInteractable
 {
     private Rigidbody rb;
+
+    [SerializeField] public bool randomSpawning;
+    [SerializeField] private Transform spawnPoint;
+    [SerializeField] public Transform[] exludePresets;
+    [SerializeField] private Transform[] ownPresets;
     
     private GameObject itemPos;
     [SerializeField] private Vector3 carryingPosition;
     [SerializeField] private Vector3 carryingRotation;
+    [SerializeField] public Vector3 specialPosition;
+    [SerializeField] public Vector3 specialRotation;
 
     [SerializeField] private float throwForce;
     [SerializeField] private const float minDistanceToDrop = 1.5f;
@@ -31,6 +39,8 @@ public class Item : MonoBehaviour, IInteractable
 
     public void PickUp()
     {
+        canDrop = true;
+        
         PlayerControl.CurrentItem?.Drop();
         PlayerControl.CurrentItemType = ItemType;
         PlayerControl.CurrentItem = GetComponent<Item>();
@@ -60,20 +70,30 @@ public class Item : MonoBehaviour, IInteractable
 
             transform.parent = null;
 
-            rb.AddForce(transform.forward * throwForce);
+            rb.AddForce(itemPos.transform.forward * (throwForce * rb.mass));
         }
     }
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.gameObject.layer == 6)
+        if (other.gameObject.layer == 6 && PlayerControl.CurrentItemType == ItemType)
             canDrop = false;
     }
 
     private void OnTriggerExit(Collider other)
     {
-        if (other.gameObject.layer == 6)
+        if (other.gameObject.layer == 6 && PlayerControl.CurrentItemType == ItemType)
             canDrop = true;
+    }
+
+    public void SpawnOnPreset()
+    {
+        transform.position = spawnPoint.position;
+    }
+
+    private void Awake()
+    {
+        GameManager.items.Add(GetComponent<Item>());
     }
 
     private void Start()
@@ -89,5 +109,7 @@ public class Item : MonoBehaviour, IInteractable
             transform.localPosition = carryingPosition;
             transform.localRotation = Quaternion.Euler(carryingRotation);
         }
+
+        Debug.Log(canDrop);
     }
 }

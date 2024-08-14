@@ -39,6 +39,7 @@ public class Door : MonoBehaviour, IInteractable
 
     public void Interact()
     {
-        opened = !opened;
+        if (!locked)
+            opened = !opened;
     }
 }

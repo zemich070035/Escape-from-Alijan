@@ -32,8 +32,6 @@ public class GameManager : MonoBehaviour
     private void SpawnItem(Item item)
     {
         if (item.randomSpawning)
-            item.SpawnOnPreset();
-        else
         {
             var probablePresets = lastingPresets.Except(item.exludePresets).ToArray();
             var preset = probablePresets[Random.Range(0, probablePresets.Length)];

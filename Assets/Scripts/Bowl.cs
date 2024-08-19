@@ -2,11 +2,10 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using System.Linq;
-using static UnityEditor.Progress;
 
 public class Bowl : MonoBehaviour, IInteractable
 {
-    private ItemTypes[] bowlItems = new ItemTypes[] { ItemTypes.Brandy };
+    private ItemTypes[] bowlItems = new ItemTypes[] { ItemTypes.Brandy, ItemTypes.Strawberry };
 
     [SerializeField] private Item testItem;
     

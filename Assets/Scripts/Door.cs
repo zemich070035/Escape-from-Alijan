@@ -7,34 +7,85 @@ public class Door : MonoBehaviour, IInteractable
     [SerializeField] private float maxAngleOpening;
     [SerializeField] private float minAngleOpening;
 
-    [SerializeField] private float openingSpeed;
+    [SerializeField] private Vector3 rotateAxis = new Vector3(0f, 1f, 0f);
+
+    private const float openingSpeed = 200f;
 
     public bool locked = false;
-    
-    [SerializeField] private GameObject doorObject;
+    private bool negative;
 
     private bool opened = false;
 
     private void Update()
     {
-        if (!locked)
+        if (!negative)
         {
-            if (opened && transform.rotation.eulerAngles.y < maxAngleOpening)
+            if (!locked)
             {
-                transform.eulerAngles += new Vector3(0f, openingSpeed * Time.deltaTime, 0f);
+                if (opened && checkAxis(transform.rotation.eulerAngles) < maxAngleOpening)
+                {
+                    transform.eulerAngles += rotateAxis * openingSpeed * Time.deltaTime;
 
-                if (transform.eulerAngles.y > maxAngleOpening)
-                    transform.eulerAngles = new Vector3(0f, maxAngleOpening, 0f);
-            }
+                    if (checkAxis(transform.rotation.eulerAngles) > maxAngleOpening)
+                        transform.eulerAngles = rotateAxis * maxAngleOpening;
+                }
 
-            else if (!opened && transform.rotation.eulerAngles.y > minAngleOpening)
-            {
-                transform.eulerAngles -= new Vector3(0f, openingSpeed * Time.deltaTime, 0f);
+                else if (!opened && checkAxis(transform.rotation.eulerAngles) > minAngleOpening)
+                {
+                    transform.eulerAngles -= rotateAxis * openingSpeed * Time.deltaTime;
 
-                if (transform.eulerAngles.y > maxAngleOpening)
-                    transform.eulerAngles = new Vector3(0f, minAngleOpening, 0f);
+                    if (checkAxis(transform.rotation.eulerAngles) > maxAngleOpening)
+                        transform.eulerAngles = rotateAxis * minAngleOpening;
+                }
             }
         }
+        else
+        {
+            if (!locked)
+            {
+                if (opened && checkAxis(transform.rotation.eulerAngles) > maxAngleOpening)
+                {
+                    transform.eulerAngles -= rotateAxis * openingSpeed * Time.deltaTime;
+
+                    if (checkAxis(transform.rotation.eulerAngles) < checkAxis(axisToPositive(rotateAxis * maxAngleOpening)))
+                        transform.rotation = Quaternion.Euler(rotateAxis * maxAngleOpening);
+                }
+
+                else if (!opened && checkAxis(transform.rotation.eulerAngles) > minAngleOpening)
+                {
+                    transform.eulerAngles += rotateAxis * openingSpeed * Time.deltaTime;
+
+                    if (checkAxis(transform.rotation.eulerAngles) < checkAxis(axisToPositive(rotateAxis * maxAngleOpening)))
+                        transform.rotation = Quaternion.Euler(rotateAxis * minAngleOpening);
+                }
+            }
+        }
+
+        if (rotateAxis == Vector3.forward)
+            Debug.Log(transform.rotation.eulerAngles);
+    }
+
+    private void Start()
+    {
+        if (maxAngleOpening < 0f)
+            negative = true;
+        else negative = false;
+    }
+
+    private float checkAxis(Vector3 axis)
+    {
+        if (axis.x != 0f)
+            return axis.x;
+        else if (axis.y != 0f)
+            return axis.y;
+        else if (axis.z != 0f)
+            return axis.z;
+        else return 0f;
+    }
+
+    private Vector3 axisToPositive(Vector3 axis)
+    {
+        return rotateAxis * 360f + axis;
     }
 
     public void Interact()

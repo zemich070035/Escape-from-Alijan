@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class Lock : MonoBehaviour, IInteractable
 {
-    [SerializeField] private float dropForce;
+    private const float dropForce = 50;
     [SerializeField] private Door door;
     [SerializeField] private ItemTypes openingItem;
 
@@ -22,7 +22,7 @@ public class Lock : MonoBehaviour, IInteractable
             if (TryGetComponent<Rigidbody>(out Rigidbody rb))
             {
                 rb.isKinematic = false;
-                rb.AddForce(-transform.forward * dropForce);
+                rb.AddForce(transform.forward * dropForce);
             }
         }
     }

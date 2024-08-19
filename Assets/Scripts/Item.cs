@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using System.Linq;
 
-public enum ItemTypes { None, Picklock, Brandy, Seeds }
+public enum ItemTypes { None, Picklock, Brandy, Seeds, Strawberry, ParrotKey }
 
 public class Item : MonoBehaviour, IInteractable
 {
@@ -20,7 +20,7 @@ public class Item : MonoBehaviour, IInteractable
     [SerializeField] public Vector3 specialPosition;
     [SerializeField] public Vector3 specialRotation;
 
-    [SerializeField] private float throwForce;
+    private const float throwForce = 150f;
     [SerializeField] private const float minDistanceToDrop = 1.5f;
 
     private bool canDrop;
@@ -98,6 +98,9 @@ public class Item : MonoBehaviour, IInteractable
 
     private void Start()
     {
+        if (!randomSpawning && spawnPoint != null)
+            transform.position = spawnPoint.position;
+        
         itemPos = GameObject.FindGameObjectWithTag("ItemPos");
         rb = GetComponent<Rigidbody>();
     }
@@ -110,6 +113,6 @@ public class Item : MonoBehaviour, IInteractable
             transform.localRotation = Quaternion.Euler(carryingRotation);
         }
 
-        Debug.Log(canDrop);
+        //Debug.Log(canDrop);
     }
 }

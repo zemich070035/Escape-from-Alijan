@@ -57,6 +57,7 @@ public class Parrot : MonoBehaviour, IInteractable
 
         key.GetComponentInChildren<Renderer>().enabled = true;
         key.pickable = true;
+        GetComponent<Collider>().enabled = false;
     }
     
     public void Interact()

@@ -5,7 +5,7 @@ using System.Linq;
 
 public class Bowl : MonoBehaviour, IInteractable
 {
-    private ItemTypes[] bowlItems = new ItemTypes[] { ItemTypes.Brandy, ItemTypes.Strawberry };
+    private readonly ItemTypes[] bowlItems = new ItemTypes[] { ItemTypes.Brandy, ItemTypes.Strawberry, ItemTypes.Kebab };
 
     [SerializeField] private Item testItem;
     

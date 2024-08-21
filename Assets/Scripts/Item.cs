@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using System.Linq;
 
-public enum ItemTypes { None, Picklock, Brandy, Seeds, Strawberry, ParrotKey }
+public enum ItemTypes { None, Picklock, Brandy, Seeds, Strawberry, ParrotKey, ChestKey, Kebab }
 
 public class Item : MonoBehaviour, IInteractable
 {

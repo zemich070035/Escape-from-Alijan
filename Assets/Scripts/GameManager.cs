@@ -37,6 +37,7 @@ public class GameManager : MonoBehaviour
             var preset = probablePresets[Random.Range(0, probablePresets.Length)];
 
             item.transform.position = preset.position;
+            item.transform.rotation = preset.rotation;
 
             var presetArray = new Transform[] { preset };
 

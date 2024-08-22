@@ -60,9 +60,6 @@ public class Door : MonoBehaviour, IInteractable
                 }
             }
         }
-
-        if (rotateAxis == Vector3.forward)
-            Debug.Log(transform.rotation.eulerAngles);
     }
 
     private void Start()

@@ -7,7 +7,12 @@ public class Bowl : MonoBehaviour, IInteractable
 {
     private readonly ItemTypes[] bowlItems = new ItemTypes[] { ItemTypes.Brandy, ItemTypes.Strawberry, ItemTypes.Kebab };
 
-    [SerializeField] private Item testItem;
+    private List<GameObject> itemsInBowl = new List<GameObject>();
+    public static byte itemsInBowlCount;
+
+    public static bool KeySpawned;
+    [SerializeField] private GameObject key;
+    public static float SpawnKeyTimer = 5f;
     
     public void Interact()
     {
@@ -25,15 +30,21 @@ public class Bowl : MonoBehaviour, IInteractable
 
             item.transform.localPosition = item.specialPosition;
             item.transform.localRotation = Quaternion.Euler(item.specialRotation);
+
+            itemsInBowlCount++;
+            itemsInBowl.Add(item.gameObject);
         }
     }
 
-    private void Update()
+    public void SpawnKey()
     {
-        if (testItem.pickable == false)
+        if (!KeySpawned)
         {
-            testItem.transform.localPosition = testItem.specialPosition;
-            testItem.transform.localRotation = Quaternion.Euler(testItem.specialRotation);
+            foreach (var i in itemsInBowl)
+                Destroy(i);
+
+            Instantiate(key, transform.position + Vector3.up, Quaternion.Euler(key.GetComponent<Item>().specialRotation));
+            KeySpawned = true;
         }
     }
 }

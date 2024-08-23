@@ -14,7 +14,7 @@ public class Door : MonoBehaviour, IInteractable
     public bool locked = false;
     private bool negative;
 
-    private bool opened = false;
+    protected bool opened = false;
 
     private void Update()
     {
@@ -85,7 +85,7 @@ public class Door : MonoBehaviour, IInteractable
         return rotateAxis * 360f + axis;
     }
 
-    public void Interact()
+    public virtual void Interact()
     {
         if (!locked)
             opened = !opened;

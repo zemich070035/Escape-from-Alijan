@@ -3,11 +3,13 @@ using System.Collections.Generic;
 using UnityEngine;
 using System.Linq;
 
-public enum ItemTypes { None, Picklock, Brandy, Seeds, Strawberry, ParrotKey, ChestKey, Kebab, DogKey, Pipe }
+public enum ItemTypes { None, Picklock, Brandy, Seeds, Strawberry, ParrotKey, ChestKey, Kebab, DogKey, Pipe, MetalSaw, Handle }
 
 public class Item : MonoBehaviour, IInteractable
 {
     private Rigidbody rb;
+
+    [SerializeField] private bool loudFall;
 
     [SerializeField] public bool randomSpawning;
     [SerializeField] private Transform spawnPoint;
@@ -39,13 +41,16 @@ public class Item : MonoBehaviour, IInteractable
 
     public void PickUp()
     {
-        canDrop = true;
-        
-        PlayerControl.CurrentItem?.Drop();
-        PlayerControl.CurrentItemType = ItemType;
-        PlayerControl.CurrentItem = GetComponent<Item>();
+        if (PlayerControl.CurrentItem == null || PlayerControl.CurrentItem.canDrop)
+        {
+            canDrop = true;
 
-        StartHolding();
+            PlayerControl.CurrentItem?.Drop();
+            PlayerControl.CurrentItemType = ItemType;
+            PlayerControl.CurrentItem = GetComponent<Item>();
+
+            StartHolding();
+        }
     }
     
     public void StartHolding()
@@ -84,6 +89,12 @@ public class Item : MonoBehaviour, IInteractable
     {
         if (other.gameObject.layer == 6 && PlayerControl.CurrentItemType == ItemType)
             canDrop = true;
+    }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (collision.gameObject.tag == "Floor" && PlayerControl.CurrentItemType != ItemType)
+            Debug.Log("Dropped!");
     }
 
     public void SpawnOnPreset()

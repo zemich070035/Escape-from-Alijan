@@ -7,6 +7,7 @@ TagManager:
   - Head
   - InteractableEnviroment
   - ItemPos
+  - Floor
   layers:
   - Default
   - TransparentFX

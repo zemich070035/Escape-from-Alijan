@@ -14,12 +14,12 @@ public class Pipe : MonoBehaviour, IInteractable
 
     public void Interact()
     {
-        if (!pipe.pickable)
+        if (!pipe.pickable && PlayerControl.CurrentItemType == ItemTypes.MetalSaw)
         {
             pipe.pickable = true;
             pipe.GetComponent<Rigidbody>().isKinematic = false;
 
-            GetComponent<Collider>().enabled = false;
+            Destroy(gameObject);
         }
     }
 }

@@ -7,7 +7,16 @@ using UnityEngine.Events;
 public class SpawnKeyCollision : MonoBehaviour
 {
     [SerializeField] public UnityEvent SpawnKeyEvent;
-    
+
+    [SerializeField] private Bowl bowl;
+
+    private IEnumerator SpawnKeyTimer()
+    {
+        yield return new WaitForSeconds(Bowl.SpawnKeyTimer);
+
+        SpawnKeyEvent?.Invoke();
+    }
+
     private void OnTriggerEnter(Collider other)
     {
         Debug.Log("Enter");
@@ -21,12 +30,5 @@ public class SpawnKeyCollision : MonoBehaviour
         
         if (Bowl.itemsInBowlCount == 3 && Bowl.KeySpawned == false)
             StartCoroutine(SpawnKeyTimer());
-    }
-
-    private IEnumerator SpawnKeyTimer()
-    {
-        yield return new WaitForSeconds(Bowl.SpawnKeyTimer);
-
-        SpawnKeyEvent?.Invoke();
     }
 }

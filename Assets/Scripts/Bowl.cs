@@ -12,7 +12,7 @@ public class Bowl : MonoBehaviour, IInteractable
 
     public static bool KeySpawned;
     [SerializeField] private GameObject key;
-    public static float SpawnKeyTimer = 5f;
+    public static float SpawnKeyTimer { get; private set; } = 5f;
     
     public void Interact()
     {

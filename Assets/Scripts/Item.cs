@@ -3,13 +3,13 @@ using System.Collections.Generic;
 using UnityEngine;
 using System.Linq;
 
-public enum ItemTypes { None, Picklock, Brandy, Seeds, Strawberry, ParrotKey, ChestKey, Kebab, DogKey, Pipe, MetalSaw, Handle }
+public enum ItemTypes { None, Picklock, Brandy, Seeds, Strawberry, ParrotKey, ChestKey, Kebab, DogKey, Pipe, MetalSaw, Handle, CodeSheet }
 
 public class Item : MonoBehaviour, IInteractable
 {
     [SerializeField] public string guiName;
     
-    private Rigidbody rb;
+    protected Rigidbody rb;
 
     [SerializeField] private bool loudFall;
 
@@ -33,7 +33,7 @@ public class Item : MonoBehaviour, IInteractable
     
     public bool pickable = true;
     
-    public void Interact()
+    public virtual void Interact()
     {
         if (pickable)
         {
@@ -109,7 +109,7 @@ public class Item : MonoBehaviour, IInteractable
         GameManager.items.Add(GetComponent<Item>());
     }
 
-    private void Start()
+    protected virtual void Start()
     {
         if (!randomSpawning && spawnPoint != null)
             transform.position = spawnPoint.position;

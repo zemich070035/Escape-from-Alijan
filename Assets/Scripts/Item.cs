@@ -7,6 +7,8 @@ public enum ItemTypes { None, Picklock, Brandy, Seeds, Strawberry, ParrotKey, Ch
 
 public class Item : MonoBehaviour, IInteractable
 {
+    [SerializeField] public string guiName;
+    
     private Rigidbody rb;
 
     [SerializeField] private bool loudFall;

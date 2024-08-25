@@ -44,10 +44,4 @@ public class GameManager : MonoBehaviour
             lastingPresets = lastingPresets.Except(presetArray).ToArray();
         }
     }
-
-    //private void Update()
-    //{
-    //    if (Input.GetKeyDown(KeyCode.R))
-    //        SpawnItem(testItem);
-    //}
 }

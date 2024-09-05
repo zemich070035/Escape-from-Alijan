@@ -26,8 +26,6 @@ public class PlayerControl : MonoBehaviour
 
     private bool crouching = false;
 
-    private Ray checkSpaceUponRay;
-
     private void Start()
     {
         CurrentItemType = ItemTypes.None;
@@ -35,8 +33,6 @@ public class PlayerControl : MonoBehaviour
         controller = GetComponent<CharacterController>();
 
         crouchSpeed = normalSpeed * crouchSpeedMultiplier;
-
-        checkSpaceUponRay = new Ray(transform.position + new Vector3(0f, controller.height / 2, 0f), Vector3.up);
     }
 
     private void Update()
@@ -45,7 +41,7 @@ public class PlayerControl : MonoBehaviour
         {
             if (Input.GetKeyDown(KeyCode.C))
                 if (!crouching) crouching = true;
-                else if (!Physics.Raycast(checkSpaceUponRay, 0.2f, 1 << 6))
+                else if (crouching && !Physics.Raycast(transform.position + new Vector3(0f, controller.height / 2, 0f), Vector3.up, 1f, 1 << 6))
                     crouching = false;
 
             if (Input.GetKeyDown(KeyCode.G))
@@ -78,6 +74,6 @@ public class PlayerControl : MonoBehaviour
             controller.Move(new Vector3(moveDirection.x * currentSpeed * Time.deltaTime, Physics.gravity.y * Time.deltaTime, moveDirection.z * currentSpeed * Time.deltaTime));
         }
 
-        //Debug.Log(CurrentItem?.canDrop);
+        Debug.DrawRay(new Vector3(0f, transform.position.y + (controller.height / 2f), 0f), Vector3.up, Color.yellow, 1f);
     }
 }

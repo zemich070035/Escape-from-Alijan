@@ -196,6 +196,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5efcb513110f970408c18da011e204c6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  guiName: "\u0417\u0451\u0440\u043D\u0430"
+  loudFall: 0
   randomSpawning: 0
   spawnPoint: {fileID: 0}
   exludePresets: []
@@ -204,6 +206,5 @@ MonoBehaviour:
   carryingRotation: {x: 0, y: -116, z: -18}
   specialPosition: {x: 0, y: 0, z: 0}
   specialRotation: {x: 0, y: 0, z: 0}
-  throwForce: 150
   ItemType: 3
   pickable: 1

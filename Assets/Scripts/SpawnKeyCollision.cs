@@ -20,15 +20,15 @@ public class SpawnKeyCollision : MonoBehaviour
     private void OnTriggerEnter(Collider other)
     {
         Debug.Log("Enter");
-        
-        StopCoroutine(SpawnKeyTimer());
+
+        StopCoroutine("SpawnKeyTimer");
     }
 
     private void OnTriggerExit(Collider other)
     {
         Debug.Log("Exit");
-        
+
         if (Bowl.itemsInBowlCount == 3 && Bowl.KeySpawned == false)
-            StartCoroutine(SpawnKeyTimer());
+            StartCoroutine("SpawnKeyTimer");
     }
 }

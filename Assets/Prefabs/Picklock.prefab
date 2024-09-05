@@ -45,7 +45,7 @@ BoxCollider:
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 4294967295
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 8
@@ -64,7 +64,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7723277042648754272}
   serializedVersion: 4
-  m_Mass: 1
+  m_Mass: 0.2
   m_Drag: 0
   m_AngularDrag: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
@@ -95,13 +95,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5efcb513110f970408c18da011e204c6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  guiName: "\u041E\u0442\u043C\u044B\u0447\u043A\u0430"
+  loudFall: 0
   randomSpawning: 0
   spawnPoint: {fileID: 0}
   exludePresets: []
   ownPresets: []
   carryingPosition: {x: -0.45, y: 0.45, z: -1}
   carryingRotation: {x: 1.26, y: 0, z: 2}
-  throwForce: 150
+  specialPosition: {x: 0, y: 0, z: 0}
+  specialRotation: {x: 0, y: 0, z: 0}
   ItemType: 1
   pickable: 1
 --- !u!1001 &8388536764955237580

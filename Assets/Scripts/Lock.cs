@@ -4,16 +4,19 @@ using UnityEngine;
 
 public class Lock : MonoBehaviour, IInteractable
 {
-    private const float dropForce = 50;
+    protected const float dropForce = 50;
     [SerializeField] private Door door;
-    [SerializeField] private ItemTypes openingItem;
+    [SerializeField] protected ItemTypes openingItem;
 
     private void Start()
     {
-        door.locked = true;
+        TryGetComponent<Rigidbody>(out Rigidbody rb);
+        rb.isKinematic = true;
+        
+        if (door != null) door.locked = true;
     }
 
-    public void Interact()
+    public virtual void Interact()
     {
         if (PlayerControl.CurrentItemType == openingItem)
         {

@@ -14,6 +14,7 @@ public class Parrot : MonoBehaviour, IInteractable
     [SerializeField] private AnimationClip eatAnimation;
 
     [SerializeField] private Renderer seedsPile;
+    [SerializeField] private AudioClip sprinkleSound;
     [SerializeField] private Item key;
     
     private Animator mAnimator;
@@ -54,6 +55,7 @@ public class Parrot : MonoBehaviour, IInteractable
         }
 
         seedsPile.enabled = false;
+        
 
         key.GetComponentInChildren<Renderer>().enabled = true;
         key.pickable = true;
@@ -69,6 +71,8 @@ public class Parrot : MonoBehaviour, IInteractable
             if (PlayerControl.CurrentItemType == ItemTypes.Seeds)
             {
                 StartEating();
+                AudioSource.PlayClipAtPoint(sprinkleSound, seedsPile.transform.position);
+
                 used = true;
             }
         }

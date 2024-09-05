@@ -2,15 +2,20 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Hatch : Door
+public class Hatch : MonoBehaviour, IInteractable
 {
+    private bool locked;
+    private bool opened;
+
+    [SerializeField] private Vector3 openedRotation;
+    
     private void Start()
     {
         locked = true;
         opened = false;
     }
 
-    public override void Interact()
+    public void Interact()
     {
         if (locked)
         {
@@ -32,6 +37,16 @@ public class Hatch : Door
                 locked = false;
             }
         }
-        else opened = true;
+        else if (opened == false)
+        { 
+            transform.rotation = Quaternion.Euler(openedRotation);
+            opened = true;
+        }
+    }
+
+    private void Update()
+    {
+        if (Input.GetKeyUp(KeyCode.R))
+            opened = true;
     }
 }

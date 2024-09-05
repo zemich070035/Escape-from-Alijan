@@ -51,11 +51,11 @@ public class Door : MonoBehaviour, IInteractable
                         transform.rotation = Quaternion.Euler(rotateAxis * maxAngleOpening);
                 }
 
-                else if (!opened && checkAxis(transform.rotation.eulerAngles) > minAngleOpening)
+                else if (!opened && checkAxis(transform.localRotation.eulerAngles) > minAngleOpening)
                 {
                     transform.eulerAngles += rotateAxis * openingSpeed * Time.deltaTime;
 
-                    if (checkAxis(transform.rotation.eulerAngles) < checkAxis(axisToPositive(rotateAxis * maxAngleOpening)))
+                    if (checkAxis(transform.localRotation.eulerAngles) < checkAxis(axisToPositive(rotateAxis * maxAngleOpening)))
                         transform.rotation = Quaternion.Euler(rotateAxis * minAngleOpening);
                 }
             }

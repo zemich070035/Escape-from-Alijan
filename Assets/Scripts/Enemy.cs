@@ -11,7 +11,7 @@ public enum EnemyMode { Roaming, Chasing, GoingToSound }
 public class Enemy : MonoBehaviour
 {
     [SerializeField] private NavMeshAgent agent;
-    private Animator mAnimator;
+    [SerializeField] private Animator mAnimator;
 
     [SerializeField] private GameObject player;
 
@@ -26,7 +26,7 @@ public class Enemy : MonoBehaviour
 
     public UnityEvent OnCloseToPlayer;
 
-    private AnimationState _currentAnimationState = AnimationState.Idle;
+    private AnimationState _currentAnimationState;
     private AnimationState CurrentAnimationState
     {
         get
@@ -35,26 +35,23 @@ public class Enemy : MonoBehaviour
         }
         set
         {
-            if (value != _currentAnimationState)
+            switch (value)
             {
-                switch (value)
-                {
-                    case AnimationState.Idle:
-                        mAnimator.SetTrigger("IdleTrigger");
-                        break;
+                case AnimationState.Idle:
+                    mAnimator.SetTrigger("IdleTrigger");
+                    break;
 
-                    case AnimationState.Walking:
-                        mAnimator.SetTrigger("WalkingTrigger");
-                        break;
+                case AnimationState.Walking:
+                    mAnimator.SetTrigger("WalkingTrigger");
+                    break;
 
-                    case AnimationState.Kill:
-                        mAnimator.SetTrigger("KillTrigger");
-                        break;
+                case AnimationState.Kill:
+                    mAnimator.SetTrigger("KillTrigger");
+                    break;
 
-                    default:
-                        _currentAnimationState = value;
-                        break;
-                }
+                default:
+                    _currentAnimationState = value;
+                    break;
             }
         }
     }
@@ -101,8 +98,8 @@ public class Enemy : MonoBehaviour
     {
         CurrentMode = EnemyMode.Roaming;
 
-        //agent = gameObject.GetComponent<NavMeshAgent>();
-        mAnimator = GetComponent<Animator>();
+        agent = gameObject.GetComponent<NavMeshAgent>();
+        mAnimator = gameObject.GetComponent<Animator>();
     }
 
     void Update()
@@ -183,7 +180,7 @@ public class Enemy : MonoBehaviour
         {
             GoToRandomWaypoint();
 
-            mAnimator.SetTrigger("WalkingTrigger");
+            CurrentAnimationState = AnimationState.Walking;
 
             yield return new WaitUntil(() =>
                 Vector3.Distance(positionOnGround.position, waypoints[currentWaypoint].transform.position) <= 0.5 &&

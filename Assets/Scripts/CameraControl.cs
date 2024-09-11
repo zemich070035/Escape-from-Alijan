@@ -6,7 +6,7 @@ public class CameraControl : MonoBehaviour
 {
     public float sensivity;
     private const float maxYAngle = 90f;
-    public bool blocked = false;
+    public static bool blocked = false;
 
     private float rotationX = 0f;
     private float rotationY = 0f;

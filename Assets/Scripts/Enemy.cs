@@ -3,10 +3,12 @@ using System;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.Events;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public enum AnimationState { Walking, Idle, Kill }
 
-public enum EnemyMode { Roaming, Chasing, GoingToSound }
+public enum EnemyMode { Roaming, Chasing, GoingToSound, Killing }
 
 public class Enemy : MonoBehaviour
 {
@@ -14,6 +16,9 @@ public class Enemy : MonoBehaviour
     [SerializeField] private Animator mAnimator;
 
     [SerializeField] private GameObject player;
+
+    [SerializeField] private Camera killCamera;
+    [SerializeField] private RawImage blackScreen;
 
     public static bool CanSeePlayer;
 
@@ -90,16 +95,39 @@ public class Enemy : MonoBehaviour
 
                     CurrentAnimationState = AnimationState.Walking;
                     break;
+                case EnemyMode.Killing:
+                    var killPosition = transform.position;
+                    
+                    StopAllCoroutines();
+                    agent.isStopped = true;
+                    
+                    CurrentAnimationState = AnimationState.Kill;
+
+                    killCamera.gameObject.SetActive(true);
+                    Camera.main.gameObject.SetActive(false);
+                    
+                    PlayerControl.blocked = true;
+                    transform.localPosition = Vector3.zero;
+                    transform.localRotation = Quaternion.identity;
+
+                    CurrentAnimationState = AnimationState.Kill;
+
+                    transform.position = killPosition;
+
+                    StartCoroutine("BlackScreenCoroutine");
+                    break;
             }
         }
     }
 
     private void Start()
     {
+        killCamera.gameObject.SetActive(false);
+
         CurrentMode = EnemyMode.Roaming;
 
         agent = gameObject.GetComponent<NavMeshAgent>();
-        mAnimator = gameObject.GetComponent<Animator>();
+        //mAnimator = gameObject.GetComponent<Animator>();
     }
 
     void Update()
@@ -191,6 +219,25 @@ public class Enemy : MonoBehaviour
             yield return new WaitForSeconds(5f);
         }
     }
+
+    private IEnumerator BlackScreenCoroutine()
+    {
+        yield return new WaitForSeconds(2f);
+
+        var blackColor = Color.black;
+        blackColor.a = 0f;
+        blackScreen.color = blackColor;
+        
+        while (blackScreen.color.a < 255)
+        {
+            var tempColor = blackScreen.color;
+            tempColor.a += 0.01f;
+
+            blackScreen.color = tempColor;
+            
+            yield return null;
+        }
+    }
     
     private void GoToRandomWaypoint()
     {
@@ -206,5 +253,11 @@ public class Enemy : MonoBehaviour
                 break;
             }
         }
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.gameObject.layer == 3)
+            CurrentMode = EnemyMode.Killing;
     }
 }

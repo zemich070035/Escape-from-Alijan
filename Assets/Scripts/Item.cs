@@ -11,6 +11,8 @@ public class Item : MonoBehaviour, IInteractable
     
     protected Rigidbody rb;
 
+    private Enemy enemy;
+
     [SerializeField] private bool loudFall;
 
     [SerializeField] public bool randomSpawning;
@@ -111,6 +113,8 @@ public class Item : MonoBehaviour, IInteractable
 
     protected virtual void Start()
     {
+        enemy = GameObject.FindGameObjectWithTag("Enemy").GetComponent<Enemy>();
+        
         if (!randomSpawning && spawnPoint != null)
             transform.position = spawnPoint.position;
         

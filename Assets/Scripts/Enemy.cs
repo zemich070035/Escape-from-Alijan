@@ -8,7 +8,7 @@ using UnityEngine.UI;
 
 public enum AnimationState { Walking, Idle, Kill }
 
-public enum EnemyMode { Roaming, Chasing, GoingToSound, Killing }
+public enum EnemyMode { Roaming, Chasing, Checking, Killing }
 
 public class Enemy : MonoBehaviour
 {
@@ -16,6 +16,7 @@ public class Enemy : MonoBehaviour
     [SerializeField] private Animator mAnimator;
 
     [SerializeField] private GameObject player;
+    private Vector3 playerPositionOnGround => player.transform.position - new Vector3(0f, player.GetComponent<CharacterController>().height / 2);
 
     [SerializeField] private Camera killCamera;
     [SerializeField] private RawImage blackScreen;
@@ -28,8 +29,6 @@ public class Enemy : MonoBehaviour
 
     [SerializeField] private GameObject[] waypoints;
     private int currentWaypoint;
-
-    public UnityEvent OnCloseToPlayer;
 
     private AnimationState _currentAnimationState;
     private AnimationState CurrentAnimationState
@@ -61,7 +60,7 @@ public class Enemy : MonoBehaviour
         }
     }
 
-    private EnemyMode _previousMode = EnemyMode.Roaming;
+    private EnemyMode _previousMode;
     private EnemyMode _currentMode;
     public EnemyMode CurrentMode
     {
@@ -71,7 +70,7 @@ public class Enemy : MonoBehaviour
         }
         private set
         {
-            _previousMode = CurrentMode;
+            _previousMode = _currentMode;
             _currentMode = value;
 
             switch (value)
@@ -83,29 +82,32 @@ public class Enemy : MonoBehaviour
                     break;
 
                 case EnemyMode.Chasing:
-                    agent.autoBraking = false;
+                    if (_previousMode != _currentMode)
+                    {
+                        agent.autoBraking = false;
 
-                    StopAllCoroutines();
-                    StartCoroutine("ChasingCoroutine");
+                        StopAllCoroutines();
+                        StartCoroutine("ChasingCoroutine");
+                    }
 
                     break;
 
-                case EnemyMode.GoingToSound:
+                case EnemyMode.Checking:
                     agent.autoBraking = true;
 
                     CurrentAnimationState = AnimationState.Walking;
                     break;
                 case EnemyMode.Killing:
                     var killPosition = transform.position;
-                    
+
                     StopAllCoroutines();
                     agent.isStopped = true;
-                    
+
                     CurrentAnimationState = AnimationState.Kill;
 
                     killCamera.gameObject.SetActive(true);
                     Camera.main.gameObject.SetActive(false);
-                    
+
                     PlayerControl.blocked = true;
                     transform.localPosition = Vector3.zero;
                     transform.localRotation = Quaternion.identity;
@@ -116,6 +118,7 @@ public class Enemy : MonoBehaviour
 
                     StartCoroutine("BlackScreenCoroutine");
                     break;
+
             }
         }
     }
@@ -132,46 +135,31 @@ public class Enemy : MonoBehaviour
 
     void Update()
     {
-        if (agent.velocity != Vector3.zero)
-            
+        Debug.Log(playerPositionOnGround);
         
-        agent = GetComponent<NavMeshAgent>();
-
-        if (CurrentMode == EnemyMode.Roaming)
-        {
-            agent.autoBraking = true;
-        }
+        //if (agent.velocity != Vector3.zero)
         
         if (CanSeePlayer)
         {
-            StopAllCoroutines();
-            
-            agent.autoBraking = false;
             CurrentMode = EnemyMode.Chasing;
-            
-            agent.SetDestination(player.transform.position);
-            head.transform.LookAt(player.transform.position);
         }
         else
         {
             //head.transform.rotation = transform.rotation;
         }
 
-        if (Vector3.Distance(transform.position, player.transform.position) < 1.1f)
-            OnCloseToPlayer?.Invoke();
-
         if (Input.GetKeyDown(KeyCode.R))
-            mAnimator.SetTrigger("WalkingTrigger");
+            StartCoroutine("CheckingCoroutine", playerPositionOnGround);
     }
 
     public void OnSightExited()
     {
-        StopAllCoroutines();
-        StartCoroutine("GoToPredictableLastPos");
+        StartCoroutine("CheckingCoroutine", playerPositionOnGround);
+
         Debug.Log("Exited");
     }
 
-    IEnumerator ChasingCoroutine()
+    private IEnumerator ChasingCoroutine()
     {
         CurrentAnimationState = AnimationState.Walking;
 
@@ -183,7 +171,26 @@ public class Enemy : MonoBehaviour
             yield return null;
         }
     }
-    
+
+    private IEnumerator CheckingCoroutine(Vector3 checkingPos)
+    {
+        CurrentMode = EnemyMode.Checking;
+        
+        CurrentAnimationState = AnimationState.Walking;
+
+        agent.SetDestination(checkingPos);
+
+        yield return new WaitUntil(() =>
+                Vector3.Distance(positionOnGround.position, checkingPos) <= 0.5 &&
+                Vector3.Distance(positionOnGround.position, checkingPos) >= -0.5);
+
+        CurrentAnimationState = AnimationState.Idle;
+
+        yield return new WaitForSeconds(5f);
+
+        CurrentMode = EnemyMode.Roaming;
+    }
+
     IEnumerator GoToPredictableLastPos()
     {
         CurrentAnimationState = AnimationState.Walking;

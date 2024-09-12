@@ -8,6 +8,7 @@ TagManager:
   - InteractableEnviroment
   - ItemPos
   - Floor
+  - Enemy
   layers:
   - Default
   - TransparentFX

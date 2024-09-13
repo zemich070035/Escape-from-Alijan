@@ -135,8 +135,6 @@ public class Enemy : MonoBehaviour
 
     void Update()
     {
-        Debug.Log(playerPositionOnGround);
-        
         //if (agent.velocity != Vector3.zero)
         
         if (CanSeePlayer)
@@ -172,7 +170,7 @@ public class Enemy : MonoBehaviour
         }
     }
 
-    private IEnumerator CheckingCoroutine(Vector3 checkingPos)
+    public IEnumerator CheckingCoroutine(Vector3 checkingPos)
     {
         CurrentMode = EnemyMode.Checking;
         
@@ -181,8 +179,8 @@ public class Enemy : MonoBehaviour
         agent.SetDestination(checkingPos);
 
         yield return new WaitUntil(() =>
-                Vector3.Distance(positionOnGround.position, checkingPos) <= 0.5 &&
-                Vector3.Distance(positionOnGround.position, checkingPos) >= -0.5);
+                Vector3.Distance(positionOnGround.position, checkingPos) <= 1f &&
+                Vector3.Distance(positionOnGround.position, checkingPos) >= -1f);
 
         CurrentAnimationState = AnimationState.Idle;
 
@@ -191,23 +189,23 @@ public class Enemy : MonoBehaviour
         CurrentMode = EnemyMode.Roaming;
     }
 
-    IEnumerator GoToPredictableLastPos()
-    {
-        CurrentAnimationState = AnimationState.Walking;
+    //IEnumerator GoToPredictableLastPos()
+    //{
+    //    CurrentAnimationState = AnimationState.Walking;
 
-        agent.SetDestination(player.transform.position);
+    //    agent.SetDestination(player.transform.position);
 
-        yield return new WaitForSeconds(0.2f);
+    //    yield return new WaitForSeconds(0.2f);
 
-        Vector3 probablePlayerPos = player.transform.position;
-        agent.SetDestination(probablePlayerPos);
+    //    Vector3 probablePlayerPos = player.transform.position;
+    //    agent.SetDestination(probablePlayerPos);
 
-        yield return new WaitUntil(() => transform.position == probablePlayerPos);
+    //    yield return new WaitUntil(() => transform.position == probablePlayerPos);
 
-        yield return new WaitForSeconds(2f);
+    //    yield return new WaitForSeconds(2f);
 
-        CurrentMode = EnemyMode.Roaming;
-    }
+    //    CurrentMode = EnemyMode.Roaming;
+    //}
 
     private IEnumerator RoamingCoroutine()
     {
@@ -218,8 +216,8 @@ public class Enemy : MonoBehaviour
             CurrentAnimationState = AnimationState.Walking;
 
             yield return new WaitUntil(() =>
-                Vector3.Distance(positionOnGround.position, waypoints[currentWaypoint].transform.position) <= 0.5 &&
-                Vector3.Distance(positionOnGround.position, waypoints[currentWaypoint].transform.position) >= -0.5);
+                Vector3.Distance(positionOnGround.position, waypoints[currentWaypoint].transform.position) <= 1f &&
+                Vector3.Distance(positionOnGround.position, waypoints[currentWaypoint].transform.position) >= -1f);
 
             CurrentAnimationState = AnimationState.Idle;
 

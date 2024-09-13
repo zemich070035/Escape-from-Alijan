@@ -14,6 +14,7 @@ public class Item : MonoBehaviour, IInteractable
     private Enemy enemy;
 
     [SerializeField] private bool loudFall;
+    private bool canBeLoud = false;
 
     [SerializeField] public bool randomSpawning;
     [SerializeField] private Transform spawnPoint;
@@ -30,6 +31,8 @@ public class Item : MonoBehaviour, IInteractable
     [SerializeField] private const float minDistanceToDrop = 1.5f;
 
     private bool canDrop;
+
+    [SerializeField] private AudioClip fallingSound;
 
     public ItemTypes ItemType;
     
@@ -97,13 +100,28 @@ public class Item : MonoBehaviour, IInteractable
 
     private void OnCollisionEnter(Collision collision)
     {
-        if (collision.gameObject.tag == "Floor" && PlayerControl.CurrentItemType != ItemType)
+        if (collision.gameObject.tag == "Floor" && PlayerControl.CurrentItemType != ItemType && canBeLoud)
+        {
             Debug.Log("Dropped!");
+
+            AudioSource.PlayClipAtPoint(fallingSound, transform.position);
+
+            enemy.StartCoroutine("CheckingCoroutine", transform.position);
+        }   
     }
 
     public void SpawnOnPreset()
     {
         transform.position = spawnPoint.position;
+    }
+
+    private IEnumerator LoudSpawnCoroutine()
+    {
+        canBeLoud = false;
+
+        yield return new WaitForSeconds(2f);
+
+        canBeLoud = true;
     }
 
     private void Awake()
@@ -113,6 +131,8 @@ public class Item : MonoBehaviour, IInteractable
 
     protected virtual void Start()
     {
+        StartCoroutine("LoudSpawnCoroutine");
+        
         enemy = GameObject.FindGameObjectWithTag("Enemy").GetComponent<Enemy>();
         
         if (!randomSpawning && spawnPoint != null)

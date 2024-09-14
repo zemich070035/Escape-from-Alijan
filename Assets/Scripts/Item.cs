@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using System.Linq;
+using UnityEngine.ProBuilder.Shapes;
 
 public enum ItemTypes { None, Picklock, Brandy, Seeds, Strawberry, ParrotKey, ChestKey, Kebab, DogKey, Pipe, MetalSaw, Handle, CodeSheet }
 
@@ -37,6 +38,8 @@ public class Item : MonoBehaviour, IInteractable
     public ItemTypes ItemType;
     
     public bool pickable = true;
+
+    [SerializeField] private GameObject testShapeForContact;
     
     public virtual void Interact()
     {
@@ -104,9 +107,14 @@ public class Item : MonoBehaviour, IInteractable
         {
             Debug.Log("Dropped!");
 
-            AudioSource.PlayClipAtPoint(fallingSound, transform.position);
+            //collision.GetContact(collision.contacts.Length - 1).point
 
-            enemy.StartCoroutine("CheckingCoroutine", transform.position);
+            enemy.StopAllCoroutines();
+            enemy.StartCoroutine("CheckingCoroutine", collision.GetContact(collision.contacts.Length - 1).point);
+
+            Instantiate(testShapeForContact, collision.GetContact(collision.contacts.Length - 1).point, Quaternion.identity);
+
+            AudioSource.PlayClipAtPoint(fallingSound, collision.GetContact(collision.contacts.Length - 1).point);
         }   
     }
 

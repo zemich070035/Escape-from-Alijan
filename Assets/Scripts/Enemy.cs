@@ -30,6 +30,8 @@ public class Enemy : MonoBehaviour
     [SerializeField] private GameObject[] waypoints;
     private int currentWaypoint;
 
+    private Vector3 checkingPos;
+
     private AnimationState _currentAnimationState;
     private AnimationState CurrentAnimationState
     {
@@ -94,8 +96,6 @@ public class Enemy : MonoBehaviour
 
                 case EnemyMode.Checking:
                     agent.autoBraking = true;
-
-                    CurrentAnimationState = AnimationState.Walking;
                     break;
                 case EnemyMode.Killing:
                     var killPosition = transform.position;
@@ -136,7 +136,7 @@ public class Enemy : MonoBehaviour
     void Update()
     {
         //if (agent.velocity != Vector3.zero)
-        
+
         if (CanSeePlayer)
         {
             CurrentMode = EnemyMode.Chasing;
@@ -152,6 +152,7 @@ public class Enemy : MonoBehaviour
 
     public void OnSightExited()
     {
+        StopAllCoroutines();
         StartCoroutine("CheckingCoroutine", playerPositionOnGround);
 
         Debug.Log("Exited");
@@ -170,17 +171,30 @@ public class Enemy : MonoBehaviour
         }
     }
 
+    //private bool CheckDistanceTo(Vector3 to, float distance)
+    //{
+    //    if (positionOnGround.position.x - to.x <= 1f &&
+    //        positionOnGround.position.y - to.y <= 1f &&
+    //        positionOnGround.position.z - to.z <= 1f)
+    //    {
+    //        return true;
+    //    }
+    //    else return false;
+    //}
+
     public IEnumerator CheckingCoroutine(Vector3 checkingPos)
     {
         CurrentMode = EnemyMode.Checking;
-        
+
         CurrentAnimationState = AnimationState.Walking;
 
         agent.SetDestination(checkingPos);
 
-        yield return new WaitUntil(() =>
-                Vector3.Distance(positionOnGround.position, checkingPos) <= 1f &&
-                Vector3.Distance(positionOnGround.position, checkingPos) >= -1f);
+        this.checkingPos = checkingPos;
+
+        //StartCoroutine("testcoroutine", checkingPos);
+
+        yield return new WaitUntil(() => Vector3.Distance(positionOnGround.position, checkingPos) < 2f);
 
         CurrentAnimationState = AnimationState.Idle;
 
@@ -216,8 +230,7 @@ public class Enemy : MonoBehaviour
             CurrentAnimationState = AnimationState.Walking;
 
             yield return new WaitUntil(() =>
-                Vector3.Distance(positionOnGround.position, waypoints[currentWaypoint].transform.position) <= 1f &&
-                Vector3.Distance(positionOnGround.position, waypoints[currentWaypoint].transform.position) >= -1f);
+                Vector3.Distance(positionOnGround.position, waypoints[currentWaypoint].transform.position) <= 1f);
 
             CurrentAnimationState = AnimationState.Idle;
 

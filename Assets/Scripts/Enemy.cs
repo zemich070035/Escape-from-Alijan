@@ -16,7 +16,8 @@ public class Enemy : MonoBehaviour
     [SerializeField] private Animator mAnimator;
 
     [SerializeField] private GameObject player;
-    private Vector3 playerPositionOnGround => player.transform.position - new Vector3(0f, player.GetComponent<CharacterController>().height / 2);
+    public Vector3 playerPositionOnGround => player.transform.position - new Vector3(0f, player.GetComponent<CharacterController>().height / 2);
+    public Vector3 playerPositionOnHead => player.transform.position + new Vector3(0f, player.GetComponent<CharacterController>().height / 2);
 
     [SerializeField] private Camera killCamera;
     [SerializeField] private RawImage blackScreen;
@@ -32,6 +33,7 @@ public class Enemy : MonoBehaviour
 
     private Vector3 checkingPos;
 
+    private AnimationState _previousAnimationState;
     private AnimationState _currentAnimationState;
     private AnimationState CurrentAnimationState
     {
@@ -80,6 +82,7 @@ public class Enemy : MonoBehaviour
                 case EnemyMode.Roaming:
                     agent.autoBraking = true;
 
+                    StopAllCoroutines();
                     StartCoroutine("RoamingCoroutine");
                     break;
 
@@ -143,7 +146,7 @@ public class Enemy : MonoBehaviour
         }
         else
         {
-            //head.transform.rotation = transform.rotation;
+            head.transform.rotation = transform.rotation;
         }
 
         if (Input.GetKeyDown(KeyCode.R))
@@ -164,8 +167,8 @@ public class Enemy : MonoBehaviour
 
         while (true)
         {
-            agent.SetDestination(player.transform.position);
-            head.transform.LookAt(player.transform.position);
+            agent.SetDestination(playerPositionOnGround);
+            head.transform.LookAt(playerPositionOnHead);
 
             yield return null;
         }

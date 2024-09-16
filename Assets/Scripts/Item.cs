@@ -38,8 +38,6 @@ public class Item : MonoBehaviour, IInteractable
     public ItemTypes ItemType;
     
     public bool pickable = true;
-
-    [SerializeField] private GameObject testShapeForContact;
     
     public virtual void Interact()
     {
@@ -111,8 +109,6 @@ public class Item : MonoBehaviour, IInteractable
 
             enemy.StopAllCoroutines();
             enemy.StartCoroutine("CheckingCoroutine", collision.GetContact(collision.contacts.Length - 1).point);
-
-            Instantiate(testShapeForContact, collision.GetContact(collision.contacts.Length - 1).point, Quaternion.identity);
 
             AudioSource.PlayClipAtPoint(fallingSound, collision.GetContact(collision.contacts.Length - 1).point);
         }   

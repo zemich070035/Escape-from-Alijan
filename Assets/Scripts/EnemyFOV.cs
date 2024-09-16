@@ -19,7 +19,7 @@ public class EnemyFOV : MonoBehaviour
     {
         if (isInSightArea == true)
         {
-            if (!Physics.Raycast(ownerScript.head.transform.position, player.transform.position, Vector3.Distance(ownerScript.head.transform.position, player.transform.position), 1 << 6))
+            if (!Physics.Raycast(ownerScript.head.transform.position, ownerScript.playerPositionOnHead, Vector3.Distance(ownerScript.head.transform.position, ownerScript.playerPositionOnHead), 1 << 6))
                 Enemy.CanSeePlayer = true;
             else Enemy.CanSeePlayer = false;
         }

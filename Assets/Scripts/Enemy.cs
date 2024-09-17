@@ -5,6 +5,7 @@ using UnityEngine.AI;
 using UnityEngine.Events;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using static UnityEngine.EventSystems.EventTrigger;
 
 public enum AnimationState { Walking, Idle, Kill }
 
@@ -46,11 +47,21 @@ public class Enemy : MonoBehaviour
             switch (value)
             {
                 case AnimationState.Idle:
-                    mAnimator.SetTrigger("IdleTrigger");
+                    if (!isKilling)
+                    {
+                        mAnimator.SetTrigger("IdleTrigger");
+                    }
+                    else CurrentMode = EnemyMode.Killing;
+
                     break;
 
                 case AnimationState.Walking:
-                    mAnimator.SetTrigger("WalkingTrigger");
+                    if (!isKilling)
+                    {
+                        mAnimator.SetTrigger("WalkingTrigger");
+                    }
+                    else CurrentMode = EnemyMode.Killing;
+
                     break;
 
                 case AnimationState.Kill:
@@ -60,12 +71,15 @@ public class Enemy : MonoBehaviour
                 default:
                     _currentAnimationState = value;
                     break;
+
             }
         }
     }
 
     private EnemyMode _previousMode;
     private EnemyMode _currentMode;
+
+    private bool isKilling = false;
     public EnemyMode CurrentMode
     {
         get 
@@ -77,51 +91,54 @@ public class Enemy : MonoBehaviour
             _previousMode = _currentMode;
             _currentMode = value;
 
+            CanSeePlayer = false;
+            
             switch (value)
             {
                 case EnemyMode.Roaming:
-                    agent.autoBraking = true;
+                    if (!isKilling)
+                    {
+                        agent.autoBraking = true;
 
-                    StopAllCoroutines();
-                    StartCoroutine("RoamingCoroutine");
+                        StopAllCoroutines();
+                        StartCoroutine("RoamingCoroutine");
+                    }
+                    else CurrentMode = EnemyMode.Killing;
+
                     break;
 
                 case EnemyMode.Chasing:
-                    if (_previousMode != _currentMode)
+                    if (!isKilling)
                     {
-                        agent.autoBraking = false;
+                        if (_previousMode != _currentMode)
+                        {
+                            agent.autoBraking = false;
 
-                        StopAllCoroutines();
-                        StartCoroutine("ChasingCoroutine");
+                            StopAllCoroutines();
+                            StartCoroutine("ChasingCoroutine");
+                        }
                     }
+                    else CurrentMode = EnemyMode.Killing;
 
                     break;
 
                 case EnemyMode.Checking:
-                    agent.autoBraking = true;
+                    if (!isKilling)
+                    {
+                        agent.autoBraking = true;
+                    }
+                    else CurrentMode = EnemyMode.Killing;
+                   
                     break;
+
                 case EnemyMode.Killing:
-                    var killPosition = transform.position;
-
-                    StopAllCoroutines();
-                    agent.isStopped = true;
-
-                    CurrentAnimationState = AnimationState.Kill;
-
-                    killCamera.gameObject.SetActive(true);
-                    Camera.main.gameObject.SetActive(false);
-
-                    PlayerControl.blocked = true;
-                    transform.localPosition = Vector3.zero;
-                    transform.localRotation = Quaternion.identity;
-
-                    CurrentAnimationState = AnimationState.Kill;
-
-                    transform.position = killPosition;
-
-                    StartCoroutine("BlackScreenCoroutine");
+                    if (!isKilling)
+                    {
+                        isKilling = true;
+                        Kill();
+                    }
+                    
                     break;
-
             }
         }
     }
@@ -140,7 +157,9 @@ public class Enemy : MonoBehaviour
     {
         //if (agent.velocity != Vector3.zero)
 
-        if (CanSeePlayer)
+        Debug.Log(CurrentMode);
+
+        if (CanSeePlayer && !isKilling)
         {
             CurrentMode = EnemyMode.Chasing;
         }
@@ -155,7 +174,9 @@ public class Enemy : MonoBehaviour
 
     public void OnSightExited()
     {
-        StopAllCoroutines();
+        StopCoroutine("RoamingCoroutine");
+        StopCoroutine("CheckingCoroutine");
+        StopCoroutine("ChasingCoroutine");
         StartCoroutine("CheckingCoroutine", playerPositionOnGround);
 
         Debug.Log("Exited");
@@ -276,9 +297,41 @@ public class Enemy : MonoBehaviour
         }
     }
 
+    private void Kill()
+    {
+        EnemyFOV.blocked = true;
+
+        player.GetComponent<Collider>().enabled = false;
+        CanSeePlayer = false;
+
+        var killPosition = transform.position;
+
+        agent.isStopped = true;
+
+        CurrentAnimationState = AnimationState.Kill;
+
+        killCamera.gameObject.SetActive(true);
+        Camera.main.gameObject.SetActive(false);
+
+        PlayerControl.blocked = true;
+        transform.localPosition = Vector3.zero;
+        transform.localRotation = Quaternion.identity;
+
+        transform.position = killPosition;
+        head.transform.localRotation = Quaternion.identity;
+
+        CurrentAnimationState = AnimationState.Kill;
+
+        StartCoroutine("BlackScreenCoroutine");
+    }
+
     private void OnTriggerEnter(Collider other)
     {
         if (other.gameObject.layer == 3)
+        {
+            EnemyFOV.blocked = true;
+            player.GetComponent<Collider>().enabled = false;
             CurrentMode = EnemyMode.Killing;
+        }   
     }
 }

@@ -107,7 +107,9 @@ public class Item : MonoBehaviour, IInteractable
 
             //collision.GetContact(collision.contacts.Length - 1).point
 
-            enemy.StopAllCoroutines();
+            enemy.StopCoroutine("RoamingCoroutine");
+            enemy.StopCoroutine("CheckingCoroutine");
+            enemy.StopCoroutine("ChasingCoroutine");
             enemy.StartCoroutine("CheckingCoroutine", collision.GetContact(collision.contacts.Length - 1).point);
 
             AudioSource.PlayClipAtPoint(fallingSound, collision.GetContact(collision.contacts.Length - 1).point);

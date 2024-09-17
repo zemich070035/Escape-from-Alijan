@@ -5,6 +5,7 @@ using UnityEngine.AI;
 
 public class EnemyFOV : MonoBehaviour
 {
+    public static bool blocked = false;
     [SerializeField] public GameObject owner;
     private bool isInSightArea = false;
     [SerializeField] private Collider player;
@@ -17,7 +18,7 @@ public class EnemyFOV : MonoBehaviour
 
     private void Update()
     {
-        if (isInSightArea == true)
+        if (isInSightArea == true && !blocked)
         {
             if (!Physics.Raycast(ownerScript.head.transform.position, ownerScript.playerPositionOnHead, Vector3.Distance(ownerScript.head.transform.position, ownerScript.playerPositionOnHead), 1 << 6))
                 Enemy.CanSeePlayer = true;

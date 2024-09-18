@@ -10,21 +10,40 @@ public class EnemyFOV : MonoBehaviour
     private bool isInSightArea = false;
     [SerializeField] private Collider player;
     private Enemy ownerScript;
+    private LayerMask enviromentLayerMask;
 
     private void Start()
     {
         ownerScript = owner.GetComponent<Enemy>();
+
+        enviromentLayerMask = 6;
     }
 
     private void Update()
     {
+        Debug.DrawLine(ownerScript.head.transform.position, ownerScript.playerPositionOnHead.position);
+        
         if (isInSightArea == true && !blocked)
         {
-            if (!Physics.Raycast(ownerScript.head.transform.position, ownerScript.playerPositionOnHead, Vector3.Distance(ownerScript.head.transform.position, ownerScript.playerPositionOnHead), 1 << 6))
-                Enemy.CanSeePlayer = true;
-            else Enemy.CanSeePlayer = false;
+            if (!Physics.Raycast(ownerScript.head.transform.position, ownerScript.playerPositionOnHead.position, 
+                Vector3.Distance(ownerScript.head.transform.position, ownerScript.playerPositionOnHead.position), enviromentLayerMask))
+                ownerScript.CanSeePlayer = true;
+            else if (ownerScript.CanSeePlayer == true)
+            {
+                ownerScript.CanSeePlayer = false;
+                ownerScript.OnSightExited();
+            }
         }
-        else Enemy.CanSeePlayer = false;
+        else if (ownerScript.CanSeePlayer == true)
+        {
+            ownerScript.CanSeePlayer = false;
+            ownerScript.OnSightExited();
+        }
+        //else if (ownerScript.CanSeePlayer == true)
+        //{
+        //    ownerScript.CanSeePlayer = false;
+        //    ownerScript.OnSightExited();
+        //}
     }
 
     private void OnTriggerEnter(Collider other)
@@ -35,7 +54,5 @@ public class EnemyFOV : MonoBehaviour
     private void OnTriggerExit(Collider other)
     {
         isInSightArea = false;
-
-        owner.GetComponent<Enemy>()?.OnSightExited();
     }
 }

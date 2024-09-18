@@ -16,14 +16,36 @@ public class Enemy : MonoBehaviour
     [SerializeField] private NavMeshAgent agent;
     [SerializeField] private Animator mAnimator;
 
-    [SerializeField] private GameObject player;
+    [SerializeField] public GameObject player;
     public Vector3 playerPositionOnGround => player.transform.position - new Vector3(0f, player.GetComponent<CharacterController>().height / 2);
-    public Vector3 playerPositionOnHead => player.transform.position + new Vector3(0f, player.GetComponent<CharacterController>().height / 2);
+    [SerializeField] public Transform playerPositionOnHead;
 
     [SerializeField] private Camera killCamera;
     [SerializeField] private RawImage blackScreen;
 
-    public static bool CanSeePlayer;
+    private bool _canSeePlayer = false;
+    public bool CanSeePlayer
+    {
+        get
+        {
+            return _canSeePlayer;
+        }
+
+        set
+        {
+            //if (value == false)
+            //    if (_canSeePlayer == true)
+            //    {
+            //        //OnSightExited();
+            //        _canSeePlayer = false;
+            //    }
+
+            //else
+            //    if (_canSeePlayer == false)
+            //        _canSeePlayer = true;
+            _canSeePlayer = value;
+        }
+    }
 
     [SerializeField] private Transform positionOnGround;
 
@@ -157,11 +179,14 @@ public class Enemy : MonoBehaviour
     {
         //if (agent.velocity != Vector3.zero)
 
+        CurrentMode = EnemyMode.Roaming;
+        
         Debug.Log(CurrentMode);
+        Debug.Log(CanSeePlayer);
 
         if (CanSeePlayer && !isKilling)
         {
-            CurrentMode = EnemyMode.Chasing;
+            //CurrentMode = EnemyMode.Chasing;
         }
         else
         {

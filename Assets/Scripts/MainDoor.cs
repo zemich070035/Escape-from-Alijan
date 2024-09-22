@@ -16,7 +16,7 @@ public class MainDoor : MonoBehaviour, IInteractable
         if (locks == 0)
             Debug.Log("Escaped!");
 
-        Debug.Log(locks);
+        //Debug.Log(locks);
     }
 
     public void Interact()

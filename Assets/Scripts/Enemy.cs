@@ -18,11 +18,12 @@ public class Enemy : MonoBehaviour
 
     [SerializeField] public GameObject player;
     public Vector3 playerPositionOnGround => player.transform.position - new Vector3(0f, player.GetComponent<CharacterController>().height / 2);
-    [SerializeField] public Transform playerPositionOnHead;
+    public Vector3 playerPositionOnHead => player.transform.position + new Vector3(0f, player.GetComponent<CharacterController>().height / 2);
 
     [SerializeField] private Camera killCamera;
     [SerializeField] private RawImage blackScreen;
 
+    private bool _couldSeePlayer = false;
     private bool _canSeePlayer = false;
     public bool CanSeePlayer
     {
@@ -33,16 +34,16 @@ public class Enemy : MonoBehaviour
 
         set
         {
-            //if (value == false)
-            //    if (_canSeePlayer == true)
-            //    {
-            //        //OnSightExited();
-            //        _canSeePlayer = false;
-            //    }
+            _couldSeePlayer = CanSeePlayer;
 
-            //else
-            //    if (_canSeePlayer == false)
-            //        _canSeePlayer = true;
+            if (CanSeePlayer != value)
+            {
+                if (value == true)
+                    CurrentMode = EnemyMode.Chasing;
+                else if (value == false)
+                    CurrentMode = EnemyMode.Checking;
+            }
+
             _canSeePlayer = value;
         }
     }
@@ -112,8 +113,6 @@ public class Enemy : MonoBehaviour
         {
             _previousMode = _currentMode;
             _currentMode = value;
-
-            CanSeePlayer = false;
             
             switch (value)
             {
@@ -136,7 +135,8 @@ public class Enemy : MonoBehaviour
                         {
                             agent.autoBraking = false;
 
-                            StopAllCoroutines();
+                            StopCoroutine("CheckingCoroutine");
+                            StopCoroutine("RoamingCoroutine");
                             StartCoroutine("ChasingCoroutine");
                         }
                     }
@@ -148,6 +148,9 @@ public class Enemy : MonoBehaviour
                     if (!isKilling)
                     {
                         agent.autoBraking = true;
+
+                        StopCoroutine("ChasingCoroutine");
+                        StartCoroutine("CheckingCoroutine", playerPositionOnGround);
                     }
                     else CurrentMode = EnemyMode.Killing;
                    
@@ -162,6 +165,8 @@ public class Enemy : MonoBehaviour
                     
                     break;
             }
+
+            //Debug.Log(CurrentMode);
         }
     }
 
@@ -179,33 +184,25 @@ public class Enemy : MonoBehaviour
     {
         //if (agent.velocity != Vector3.zero)
 
-        CurrentMode = EnemyMode.Roaming;
-        
-        Debug.Log(CurrentMode);
-        Debug.Log(CanSeePlayer);
+        //CurrentMode = EnemyMode.Roaming;
 
-        if (CanSeePlayer && !isKilling)
-        {
-            //CurrentMode = EnemyMode.Chasing;
-        }
-        else
-        {
+        //Debug.Log(CurrentMode);
+        //Debug.Log(CanSeePlayer);
+
+        if (CurrentMode != EnemyMode.Chasing)
             head.transform.rotation = transform.rotation;
-        }
 
         if (Input.GetKeyDown(KeyCode.R))
-            StartCoroutine("CheckingCoroutine", playerPositionOnGround);
+            CurrentMode = EnemyMode.Checking;
     }
 
-    public void OnSightExited()
-    {
-        StopCoroutine("RoamingCoroutine");
-        StopCoroutine("CheckingCoroutine");
-        StopCoroutine("ChasingCoroutine");
-        StartCoroutine("CheckingCoroutine", playerPositionOnGround);
+    //public void OnSightExited()
+    //{
+    //    //StopCoroutine("ChasingCoroutine");
+    //    CurrentMode = EnemyMode.Checking;
 
-        Debug.Log("Exited");
-    }
+    //    Debug.Log("Exited");
+    //}
 
     private IEnumerator ChasingCoroutine()
     {
@@ -233,7 +230,7 @@ public class Enemy : MonoBehaviour
 
     public IEnumerator CheckingCoroutine(Vector3 checkingPos)
     {
-        CurrentMode = EnemyMode.Checking;
+        //CurrentMode = EnemyMode.Checking;
 
         CurrentAnimationState = AnimationState.Walking;
 
@@ -252,7 +249,7 @@ public class Enemy : MonoBehaviour
         CurrentMode = EnemyMode.Roaming;
     }
 
-    //IEnumerator GoToPredictableLastPos()
+    //private IEnumerator GoToPredictableLastPos()
     //{
     //    CurrentAnimationState = AnimationState.Walking;
 

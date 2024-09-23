@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using System.Linq;
 using UnityEngine.ProBuilder.Shapes;
+using UnityEngine.AI;
 
 public enum ItemTypes { None, Picklock, Brandy, Seeds, Strawberry, ParrotKey, ChestKey, Kebab, DogKey, Pipe, MetalSaw, Handle, CodeSheet }
 
@@ -107,10 +108,14 @@ public class Item : MonoBehaviour, IInteractable
 
             //collision.GetContact(collision.contacts.Length - 1).point
 
-            enemy.StopCoroutine("RoamingCoroutine");
-            enemy.StopCoroutine("CheckingCoroutine");
-            enemy.StopCoroutine("ChasingCoroutine");
-            enemy.StartCoroutine("CheckingCoroutine", collision.GetContact(collision.contacts.Length - 1).point);
+            if (!enemy.isKilling && enemy.CurrentMode != EnemyMode.Chasing)
+            {
+                enemy.GetComponent<NavMeshAgent>().autoBraking = true;
+
+                StopCoroutine("RoamingCoroutine");
+                StartCoroutine("CheckingSoundCoroutine", collision.GetContact(collision.contacts.Length - 1).point);
+            }
+            else enemy.CurrentMode = EnemyMode.Killing;
 
             AudioSource.PlayClipAtPoint(fallingSound, collision.GetContact(collision.contacts.Length - 1).point);
         }   

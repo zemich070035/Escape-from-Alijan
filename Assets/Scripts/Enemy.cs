@@ -182,6 +182,8 @@ public class Enemy : MonoBehaviour
 
     void Update()
     {
+        Debug.Log(isKilling);
+        
         //if (agent.velocity != Vector3.zero)
 
         //CurrentMode = EnemyMode.Roaming;
@@ -191,6 +193,8 @@ public class Enemy : MonoBehaviour
 
         if (CurrentMode != EnemyMode.Chasing)
             head.transform.rotation = transform.rotation;
+        else if (isKilling)
+            head.transform.LookAt(killCamera.transform.position);
 
         if (Input.GetKeyDown(KeyCode.R))
             CurrentMode = EnemyMode.Checking;
@@ -311,6 +315,13 @@ public class Enemy : MonoBehaviour
 
     private IEnumerator BlackScreenCoroutine()
     {
+        float timer = 0f;
+        
+        while (timer < 2f)
+        {
+            timer += Time.deltaTime;
+        }
+        
         yield return new WaitForSeconds(2f);
 
         var blackColor = Color.black;
@@ -358,7 +369,6 @@ public class Enemy : MonoBehaviour
         CurrentAnimationState = AnimationState.Kill;
 
         killCamera.gameObject.SetActive(true);
-        Camera.main.gameObject.SetActive(false);
 
         PlayerControl.blocked = true;
         transform.localPosition = Vector3.zero;

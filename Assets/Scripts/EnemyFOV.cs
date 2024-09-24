@@ -22,7 +22,6 @@ public class EnemyFOV : MonoBehaviour
     private void Update()
     {
         Debug.DrawLine(ownerScript.head.transform.position, ownerScript.playerPositionOnHead);
-        Debug.Log(ownerScript.CanSeePlayer);
         
         if (isInSightArea == true && !blocked)
         {

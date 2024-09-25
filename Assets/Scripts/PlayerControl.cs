@@ -11,6 +11,8 @@ public class PlayerControl : MonoBehaviour
     public static bool blocked = false;
     
     private CharacterController controller;
+    [SerializeField] private Joystick joystick;
+    [SerializeField] public static bool keyboardControls;
 
     private float currentSpeed;
     [SerializeField] private float normalSpeed;
@@ -66,14 +68,21 @@ public class PlayerControl : MonoBehaviour
                 currentSpeed = normalSpeed;
             }
 
-            horizontalInput = Input.GetAxis("Horizontal");
-            verticalInput = Input.GetAxis("Vertical");
+            if (keyboardControls)
+            {
+                horizontalInput = Input.GetAxis("Horizontal");
+                verticalInput = Input.GetAxis("Vertical");
 
-            Vector3 moveDirection = transform.forward * verticalInput + transform.right * horizontalInput;
+                Vector3 moveDirection = transform.forward * verticalInput + transform.right * horizontalInput;
 
-            controller.Move(new Vector3(moveDirection.x * currentSpeed * Time.deltaTime, Physics.gravity.y * Time.deltaTime, moveDirection.z * currentSpeed * Time.deltaTime));
+                controller.Move(new Vector3(moveDirection.x * currentSpeed * Time.deltaTime, Physics.gravity.y * Time.deltaTime, moveDirection.z * currentSpeed * Time.deltaTime));
+            }
+            else
+            {
+                controller.Move( new Vector3(joystick.Direction.x * currentSpeed * Time.deltaTime, Physics.gravity.y * Time.deltaTime, joystick.Direction.y * currentSpeed * Time.deltaTime));
+            }
         }
 
-        Debug.DrawRay(new Vector3(0f, transform.position.y + (controller.height / 2f), 0f), Vector3.up, Color.yellow, 1f);
+        Debug.Log(joystick.Direction);
     }
 }

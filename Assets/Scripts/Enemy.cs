@@ -182,7 +182,7 @@ public class Enemy : MonoBehaviour
 
     void Update()
     {
-        Debug.Log(isKilling);
+        //Debug.Log(isKilling);
         
         //if (agent.velocity != Vector3.zero)
 

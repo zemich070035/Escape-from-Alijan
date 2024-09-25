@@ -1,0 +1,54 @@
+{
+    "name": "SwipeControl",
+    "maps": [
+        {
+            "name": "Swipe",
+            "id": "c6dc1543-6bd4-4e5b-a4f6-6a5beca5afc2",
+            "actions": [
+                {
+                    "name": "StartTouch",
+                    "type": "PassThrough",
+                    "id": "eb53b820-ba5e-4ebe-9d93-b981a1568580",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "EndTouch",
+                    "type": "PassThrough",
+                    "id": "718d259e-afc2-4e90-ab78-62cfbd480dda",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "0bb90722-84fb-4a23-9a58-8db4b99cce11",
+                    "path": "<Touchscreen>/primaryTouch/press",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "EndTouch",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "d82a23c1-1b02-4c33-beab-8fa1933419c6",
+                    "path": "<Touchscreen>/primaryTouch/press",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "StartTouch",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        }
+    ],
+    "controlSchemes": []
+}

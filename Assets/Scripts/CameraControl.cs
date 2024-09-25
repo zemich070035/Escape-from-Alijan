@@ -15,7 +15,7 @@ public class CameraControl : MonoBehaviour
 
     private void Start()
     {
-        Cursor.lockState = CursorLockMode.Locked;
+        //Cursor.lockState = CursorLockMode.Locked;
 
         owner = transform.parent.gameObject.GetComponent<CharacterController>();
     }
@@ -24,18 +24,33 @@ public class CameraControl : MonoBehaviour
     {
         if (!blocked)
         {
-            transform.localPosition = new Vector3(0f, owner.height / 3f, 0f);
+            if (PlayerControl.keyboardControls)
+            {
+                transform.localPosition = new Vector3(0f, owner.height / 3f, 0f);
+
+                var mouseX = Input.GetAxis("Mouse X");
+                var mouseY = Input.GetAxis("Mouse Y");
+
+                transform.parent.Rotate(Vector3.up * mouseX * sensivity);
+
+                rotationX += mouseX * sensivity;
+                rotationY -= mouseY * sensivity;
+                rotationY = Mathf.Clamp(rotationY, -maxYAngle, maxYAngle);
+
+                transform.rotation = Quaternion.Euler(rotationY, rotationX, 0f);
+            }
+            //transform.localPosition = new Vector3(0f, owner.height / 3f, 0f);
             
-            var mouseX = Input.GetAxis("Mouse X");
-            var mouseY = Input.GetAxis("Mouse Y");
+            //var mouseX = Input.GetAxis("Mouse X");
+            //var mouseY = Input.GetAxis("Mouse Y");
 
-            transform.parent.Rotate(Vector3.up * mouseX * sensivity);
+            //transform.parent.Rotate(Vector3.up * mouseX * sensivity);
 
-            rotationX += mouseX * sensivity;
-            rotationY -= mouseY * sensivity;
-            rotationY = Mathf.Clamp(rotationY, -maxYAngle, maxYAngle);
+            //rotationX += mouseX * sensivity;
+            //rotationY -= mouseY * sensivity;
+            //rotationY = Mathf.Clamp(rotationY, -maxYAngle, maxYAngle);
 
-            transform.rotation = Quaternion.Euler(rotationY, rotationX, 0f);
+            //transform.rotation = Quaternion.Euler(rotationY, rotationX, 0f);
         }
     }
 }

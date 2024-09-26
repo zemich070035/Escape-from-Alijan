@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UIElements;
+using UnityEngine.UI;
 
 interface IInteractable
 {
@@ -16,11 +17,25 @@ public class Interactor : MonoBehaviour
 
     [SerializeField] private TextMeshProUGUI interactHint;
     [SerializeField] private TextMeshProUGUI itemName;
+    [SerializeField] private UnityEngine.UI.Image interactButton;
+    private Color InteractButtonEnabledColor;
+    private Color interactButtonDisabledColor;
+
+    private void Start()
+    {
+        InteractButtonEnabledColor = interactButton.color;
+
+        var tempColor = InteractButtonEnabledColor;
+        tempColor.a = 0.5f;
+
+        interactButtonDisabledColor = tempColor;
+    }
 
     private void Update()
     {
         interactHint.enabled = false;
         itemName.enabled = false;
+        interactButton.color = interactButtonDisabledColor;
 
         if (Input.GetKeyDown(KeyCode.E))
         {
@@ -39,11 +54,15 @@ public class Interactor : MonoBehaviour
                 if (enviroment.collider.gameObject.tag == "InteractableEnviroment")
                 {
                     interactHint.enabled = true;
+
+                    interactButton.color = InteractButtonEnabledColor;
                 }
             }
             else
             {
                 interactHint.enabled = true;
+
+                interactButton.color = InteractButtonEnabledColor;
             }
         }
 
@@ -55,7 +74,7 @@ public class Interactor : MonoBehaviour
         }  
     }
 
-    private void TryToInteract()
+    public void TryToInteract()
     {
         Ray r = new Ray(interactSource.position, interactSource.forward);
 

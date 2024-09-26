@@ -1,12 +1,43 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
+using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class PlayerControl : MonoBehaviour
 {
     public static ItemTypes CurrentItemType;
-    public static Item CurrentItem;
+    private static Item _currentItem;
+    public static Item CurrentItem
+    {
+        get
+        {
+            return _currentItem;
+        }
+
+        set
+        {
+            if (value == null)
+            {
+                var tempColor = dropButton.color;
+                tempColor.a = 0f;
+                dropButton.color = tempColor;
+
+                dropButton.GetComponentInChildren<TextMeshProUGUI>().color = tempColor;
+            }
+            else
+            {
+                var tempColor = dropButton.color;
+                tempColor.a = 1f;
+                dropButton.color = tempColor;
+
+                dropButton.GetComponentInChildren<TextMeshProUGUI>().color = Color.black;
+            }
+            
+            _currentItem = value;
+        }
+    }
 
     public static bool blocked = false;
     
@@ -22,6 +53,8 @@ public class PlayerControl : MonoBehaviour
 
     [SerializeField] private float normalHeight;
     [SerializeField] private float crouchHeight;
+    [SerializeField] private UnityEngine.UI.Image dropButtonInInspector;
+    [SerializeField] private static UnityEngine.UI.Image dropButton;
     
     private float horizontalInput;
     private float verticalInput;
@@ -30,6 +63,14 @@ public class PlayerControl : MonoBehaviour
 
     private void Start()
     {
+        dropButton = dropButtonInInspector;
+        
+        var tempColor = dropButton.color;
+        tempColor.a = 0f;
+        dropButton.color = tempColor;
+
+        dropButton.GetComponentInChildren<TextMeshProUGUI>().color = tempColor;
+
         CurrentItemType = ItemTypes.None;
         
         controller = GetComponent<CharacterController>();
@@ -42,9 +83,7 @@ public class PlayerControl : MonoBehaviour
         if (!blocked)
         {
             if (Input.GetKeyDown(KeyCode.C))
-                if (!crouching) crouching = true;
-                else if (crouching && !Physics.Raycast(transform.position + new Vector3(0f, controller.height / 2, 0f), Vector3.up, 1f, 1 << 6))
-                    crouching = false;
+                Crouch();
 
             if (Input.GetKeyDown(KeyCode.G))
                 CurrentItem?.Drop();
@@ -79,10 +118,24 @@ public class PlayerControl : MonoBehaviour
             }
             else
             {
-                controller.Move( new Vector3(joystick.Direction.x * currentSpeed * Time.deltaTime, Physics.gravity.y * Time.deltaTime, joystick.Direction.y * currentSpeed * Time.deltaTime));
+                Vector3 moveDirection = transform.forward * joystick.Direction.y + transform.right * joystick.Direction.x;
+                
+                controller.Move(new Vector3(moveDirection.x * currentSpeed * Time.deltaTime, Physics.gravity.y * Time.deltaTime, moveDirection.z * currentSpeed * Time.deltaTime));
             }
         }
 
         Debug.Log(joystick.Direction);
+    }
+
+    public void Crouch()
+    {
+        if (!crouching) crouching = true;
+        else if (crouching && !Physics.Raycast(transform.position + new Vector3(0f, controller.height / 2, 0f), Vector3.up, 1f, 1 << 6))
+            crouching = false;
+    }
+
+    public void DropItem()
+    {
+        CurrentItem?.Drop();
     }
 }

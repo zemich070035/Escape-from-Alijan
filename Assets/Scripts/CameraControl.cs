@@ -11,6 +11,8 @@ public class CameraControl : MonoBehaviour
     private float rotationX = 0f;
     private float rotationY = 0f;
 
+    public Vector2 LockAxis;
+
     private CharacterController owner;
 
     private void Start()
@@ -39,18 +41,21 @@ public class CameraControl : MonoBehaviour
 
                 transform.rotation = Quaternion.Euler(rotationY, rotationX, 0f);
             }
-            //transform.localPosition = new Vector3(0f, owner.height / 3f, 0f);
-            
-            //var mouseX = Input.GetAxis("Mouse X");
-            //var mouseY = Input.GetAxis("Mouse Y");
+            else
+            {
+                transform.localPosition = new Vector3(0f, owner.height / 3f, 0f);
 
-            //transform.parent.Rotate(Vector3.up * mouseX * sensivity);
+                float XMove = LockAxis.x;
+                float YMove = LockAxis.y;
 
-            //rotationX += mouseX * sensivity;
-            //rotationY -= mouseY * sensivity;
-            //rotationY = Mathf.Clamp(rotationY, -maxYAngle, maxYAngle);
+                transform.parent.Rotate(Vector3.up * XMove * sensivity);
 
-            //transform.rotation = Quaternion.Euler(rotationY, rotationX, 0f);
+                rotationX += XMove * sensivity;
+                rotationY -= YMove * sensivity;
+                rotationY = Mathf.Clamp(rotationY, -maxYAngle, maxYAngle);
+
+                transform.rotation = Quaternion.Euler(rotationY, rotationX, 0f);
+            }
         }
     }
 }

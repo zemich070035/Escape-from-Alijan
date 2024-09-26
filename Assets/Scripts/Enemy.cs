@@ -172,6 +172,8 @@ public class Enemy : MonoBehaviour
 
     private void Start()
     {
+        blackScreen.enabled = false;
+        
         killCamera.gameObject.SetActive(false);
 
         CurrentMode = EnemyMode.Roaming;
@@ -324,6 +326,8 @@ public class Enemy : MonoBehaviour
         
         yield return new WaitForSeconds(2f);
 
+        blackScreen.enabled = true;
+        
         var blackColor = Color.black;
         blackColor.a = 0f;
         blackScreen.color = blackColor;

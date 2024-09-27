@@ -43,7 +43,8 @@ public class PlayerControl : MonoBehaviour
     
     private CharacterController controller;
     [SerializeField] private Joystick joystick;
-    [SerializeField] public static bool keyboardControls;
+    [SerializeField] private bool _keyboardControls;
+    public static bool keyboardControls;
 
     private float currentSpeed;
     [SerializeField] private float normalSpeed;
@@ -63,6 +64,8 @@ public class PlayerControl : MonoBehaviour
 
     private void Start()
     {
+        keyboardControls = _keyboardControls;
+        
         dropButton = dropButtonInInspector;
         
         var tempColor = dropButton.color;

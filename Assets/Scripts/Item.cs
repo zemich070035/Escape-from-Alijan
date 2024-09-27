@@ -112,8 +112,8 @@ public class Item : MonoBehaviour, IInteractable
             {
                 enemy.GetComponent<NavMeshAgent>().autoBraking = true;
 
-                StopCoroutine("RoamingCoroutine");
-                StartCoroutine("CheckingSoundCoroutine", collision.GetContact(collision.contacts.Length - 1).point);
+                enemy.StopCoroutine("RoamingCoroutine");
+                enemy.StartCoroutine("CheckingSoundCoroutine", collision.GetContact(collision.contacts.Length - 1).point);
             }
             else enemy.CurrentMode = EnemyMode.Killing;
 

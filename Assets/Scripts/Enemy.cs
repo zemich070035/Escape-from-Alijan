@@ -9,7 +9,7 @@ using static UnityEngine.EventSystems.EventTrigger;
 
 public enum AnimationState { Walking, Idle, Kill }
 
-public enum EnemyMode { Roaming, Chasing, Checking, Killing }
+public enum EnemyMode { Roaming, Chasing, Checking, CheckingItem, Killing }
 
 public class Enemy : MonoBehaviour
 {
@@ -23,6 +23,7 @@ public class Enemy : MonoBehaviour
     [SerializeField] private Camera killCamera;
     [SerializeField] private RawImage blackScreen;
 
+    public static bool isPlayerHiding = false;
     private bool _couldSeePlayer = false;
     private bool _canSeePlayer = false;
     public bool CanSeePlayer
@@ -34,17 +35,28 @@ public class Enemy : MonoBehaviour
 
         set
         {
-            _couldSeePlayer = CanSeePlayer;
-
-            if (CanSeePlayer != value)
+            if (!isPlayerHiding)
             {
-                if (value == true)
-                    CurrentMode = EnemyMode.Chasing;
-                else if (value == false)
-                    CurrentMode = EnemyMode.Checking;
-            }
+                _couldSeePlayer = CanSeePlayer;
 
-            _canSeePlayer = value;
+                if (CanSeePlayer != value)
+                {
+
+                    if (value == true)
+                        CurrentMode = EnemyMode.Chasing;
+                    else if (value == false)
+                        CurrentMode = EnemyMode.Checking;
+
+                }
+
+                _canSeePlayer = value;
+            }
+            else
+            {
+                _canSeePlayer = false;
+
+                CurrentMode = EnemyMode.CheckingItem;
+            }
         }
     }
 
@@ -154,6 +166,10 @@ public class Enemy : MonoBehaviour
                     }
                     else CurrentMode = EnemyMode.Killing;
                    
+                    break;
+
+                case EnemyMode.CheckingItem:
+
                     break;
 
                 case EnemyMode.Killing:

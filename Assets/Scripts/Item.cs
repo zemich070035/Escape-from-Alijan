@@ -161,6 +161,7 @@ public class Item : MonoBehaviour, IInteractable
             transform.localRotation = Quaternion.Euler(carryingRotation);
         }
 
-        //Debug.Log(canDrop);
+        //
+        //(canDrop);
     }
 }

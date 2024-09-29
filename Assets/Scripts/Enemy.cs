@@ -9,7 +9,7 @@ using static UnityEngine.EventSystems.EventTrigger;
 
 public enum AnimationState { Walking, Idle, Kill }
 
-public enum EnemyMode { Roaming, Chasing, Checking, CheckingItem, Killing }
+public enum EnemyMode { Roaming, Chasing, Checking, CheckingSound, CheckingHidingPos, Killing }
 
 public class Enemy : MonoBehaviour
 {
@@ -23,6 +23,7 @@ public class Enemy : MonoBehaviour
     [SerializeField] private Camera killCamera;
     [SerializeField] private RawImage blackScreen;
 
+    public static GameObject currentHidingCheckingPosition;
     public static bool isPlayerHiding = false;
     private bool _couldSeePlayer = false;
     private bool _canSeePlayer = false;
@@ -55,7 +56,7 @@ public class Enemy : MonoBehaviour
             {
                 _canSeePlayer = false;
 
-                CurrentMode = EnemyMode.CheckingItem;
+                CurrentMode = EnemyMode.CheckingSound;
             }
         }
     }
@@ -168,8 +169,12 @@ public class Enemy : MonoBehaviour
                    
                     break;
 
-                case EnemyMode.CheckingItem:
+                case EnemyMode.CheckingSound:
 
+                    break;
+
+                case EnemyMode.CheckingHidingPos:
+                    StartCoroutine("CheckingHidingPosCoroutine", currentHidingCheckingPosition.transform.position);
                     break;
 
                 case EnemyMode.Killing:
@@ -200,8 +205,10 @@ public class Enemy : MonoBehaviour
 
     void Update()
     {
-        //Debug.Log(isKilling);
-        
+        Debug.Log(agent.destination);
+        Debug.Log(CurrentMode);
+        Debug.Log(isPlayerHiding);
+
         //if (agent.velocity != Vector3.zero)
 
         //CurrentMode = EnemyMode.Roaming;
@@ -277,7 +284,10 @@ public class Enemy : MonoBehaviour
 
     public IEnumerator CheckingSoundCoroutine(Vector3 checkingPos)
     {
-        //CurrentMode = EnemyMode.Checking;
+        StopCoroutine("RoamingCoroutine");
+        StopCoroutine("ChasingCoroutine");
+        StopCoroutine("CheckingPlayerCoroutine");
+        CurrentMode = EnemyMode.CheckingSound;
 
         CurrentAnimationState = AnimationState.Walking;
 
@@ -286,6 +296,27 @@ public class Enemy : MonoBehaviour
         this.checkingPos = checkingPos;
 
         //StartCoroutine("testcoroutine", checkingPos);
+
+        yield return new WaitUntil(() => Vector3.Distance(positionOnGround.position, checkingPos) < 2f);
+
+        CurrentAnimationState = AnimationState.Idle;
+
+        yield return new WaitForSeconds(5f);
+
+        CurrentMode = EnemyMode.Roaming;
+    }
+
+    private IEnumerator CheckingHidingPosCoroutine(Vector3 checkingPos)
+    {
+        StopCoroutine("RoamingCoroutine");
+        StopCoroutine("ChasingCoroutine");
+        StopCoroutine("CheckingPlayerCoroutine");
+
+        CurrentAnimationState = AnimationState.Walking;
+
+        agent.SetDestination(checkingPos);
+
+        this.checkingPos = checkingPos;
 
         yield return new WaitUntil(() => Vector3.Distance(positionOnGround.position, checkingPos) < 2f);
 

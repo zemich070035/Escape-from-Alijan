@@ -64,6 +64,8 @@ public class PlayerControl : MonoBehaviour
 
     private void Start()
     {
+        Cursor.lockState = CursorLockMode.Locked;
+        
         keyboardControls = _keyboardControls;
         
         dropButton = dropButtonInInspector;
@@ -126,8 +128,6 @@ public class PlayerControl : MonoBehaviour
                 controller.Move(new Vector3(moveDirection.x * currentSpeed * Time.deltaTime, Physics.gravity.y * Time.deltaTime, moveDirection.z * currentSpeed * Time.deltaTime));
             }
         }
-
-        Debug.Log(joystick.Direction);
     }
 
     public void Crouch()

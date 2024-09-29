@@ -38,11 +38,13 @@ public class EnemyFOV : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        isInSightArea = true;
+        if (other.gameObject.layer == 3)
+            isInSightArea = true;
     }
 
     private void OnTriggerExit(Collider other)
     {
-        isInSightArea = false;
+        if (other.gameObject.layer == 3)
+            isInSightArea = false;
     }
 }

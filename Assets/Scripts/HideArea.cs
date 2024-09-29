@@ -6,24 +6,21 @@ using UnityEngine.AI;
 public class HideArea : MonoBehaviour
 {
     private Enemy enemy;
-    [SerializeField] private Transform checkingPos;
+    [SerializeField] private GameObject checkingPos;
 
     private void OnTriggerEnter(Collider other)
     {
         if (other.gameObject.layer == 3 && enemy.CurrentMode == EnemyMode.Chasing)
         {
-            enemy.GetComponent<NavMeshAgent>().autoBraking = true;
-
-            enemy.StopCoroutine("RoamingCoroutine");
-            enemy.StopCoroutine("ChasingCoroutine");
-            enemy.StopCoroutine("CheckingPlayerCoroutine");
-            enemy.StartCoroutine("CheckingSoundCoroutine", checkingPos.position);
-
             Enemy.isPlayerHiding = true;
+            Enemy.currentHidingCheckingPosition = checkingPos;
+            enemy.CurrentMode = EnemyMode.CheckingHidingPos;
         }
-        else if (enemy.CurrentMode == EnemyMode.Chasing)
+        else if (enemy.CurrentMode != EnemyMode.Chasing)
         {
             Enemy.isPlayerHiding = true;
+            Enemy.currentHidingCheckingPosition = checkingPos;
+            enemy.CurrentMode = EnemyMode.CheckingHidingPos;
         }
     }
 

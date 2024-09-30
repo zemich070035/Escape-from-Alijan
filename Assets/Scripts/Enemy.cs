@@ -205,16 +205,8 @@ public class Enemy : MonoBehaviour
 
     void Update()
     {
-        Debug.Log(agent.destination);
-        Debug.Log(CurrentMode);
-        Debug.Log(isPlayerHiding);
-
-        //if (agent.velocity != Vector3.zero)
-
-        //CurrentMode = EnemyMode.Roaming;
-
         //Debug.Log(CurrentMode);
-        //Debug.Log(CanSeePlayer);
+        //Debug.Log(isPlayerHiding);
 
         if (CurrentMode != EnemyMode.Chasing)
             head.transform.rotation = transform.rotation;

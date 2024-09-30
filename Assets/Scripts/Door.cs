@@ -14,7 +14,7 @@ public class Door : MonoBehaviour, IInteractable
     public bool locked = false;
     private bool negative;
 
-    protected bool opened = false;
+    public bool opened = false;
 
     private void Update()
     {

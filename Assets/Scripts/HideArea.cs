@@ -18,8 +18,6 @@ public class HideArea : MonoBehaviour
         else if (enemy.CurrentMode != EnemyMode.Chasing)
         {
             Enemy.isPlayerHiding = true;
-            Enemy.currentHidingCheckingPosition = checkingPos;
-            enemy.CurrentMode = EnemyMode.CheckingHidingPos;
         }
     }
 

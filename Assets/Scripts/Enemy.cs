@@ -13,6 +13,8 @@ public enum EnemyMode { Roaming, Chasing, Checking, CheckingSound, CheckingHidin
 
 public class Enemy : MonoBehaviour
 {
+    [SerializeField] private Speech speech;
+
     [SerializeField] private NavMeshAgent agent;
     [SerializeField] private Animator mAnimator;
 
@@ -227,6 +229,8 @@ public class Enemy : MonoBehaviour
 
     private IEnumerator ChasingCoroutine()
     {
+        speech.CurrentLine = EnemyLines.NoticingPlayer;
+        
         CurrentAnimationState = AnimationState.Walking;
 
         while (true)
@@ -270,7 +274,7 @@ public class Enemy : MonoBehaviour
         CurrentAnimationState = AnimationState.Idle;
 
         yield return new WaitForSeconds(5f);
-
+        
         CurrentMode = EnemyMode.Roaming;
     }
 
@@ -339,6 +343,8 @@ public class Enemy : MonoBehaviour
 
     private IEnumerator RoamingCoroutine()
     {
+        speech.CurrentLine = EnemyLines.LoosingPlayer;
+
         while (true)
         {
             GoToRandomWaypoint();
@@ -400,6 +406,8 @@ public class Enemy : MonoBehaviour
 
     private void Kill()
     {
+        speech.CurrentLine = EnemyLines.CatchingPlayer;
+
         EnemyFOV.blocked = true;
 
         player.GetComponent<Collider>().enabled = false;

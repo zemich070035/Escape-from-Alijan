@@ -7189,7 +7189,7 @@ GameObject:
   - component: {fileID: 125264077}
   m_Layer: 6
   m_Name: Cube (1)
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -8753,7 +8753,7 @@ GameObject:
   - component: {fileID: 145118504}
   m_Layer: 6
   m_Name: Cube (7)
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -12191,7 +12191,7 @@ PrefabInstance:
     - target: {fileID: 3981072937551602477, guid: e1b91db3b1b26914fa6093e3120e8ed6,
         type: 3}
       propertyPath: randomSpawning
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3981072937551602477, guid: e1b91db3b1b26914fa6093e3120e8ed6,
         type: 3}
@@ -22749,6 +22749,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 294931674532905800, guid: 39ad4ed94645c14499c80b1bf14e6c10,
+        type: 3}
+      propertyPath: loudFall
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4725979667552259833, guid: 39ad4ed94645c14499c80b1bf14e6c10,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -29671,7 +29676,7 @@ GameObject:
   - component: {fileID: 439259739}
   m_Layer: 6
   m_Name: Stairs
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -36543,7 +36548,7 @@ GameObject:
   - component: {fileID: 504663190}
   m_Layer: 6
   m_Name: Cube (5)
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -37602,7 +37607,7 @@ GameObject:
   - component: {fileID: 514138226}
   m_Layer: 6
   m_Name: Cube (1)
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -39941,7 +39946,7 @@ GameObject:
   - component: {fileID: 561808238}
   m_Layer: 6
   m_Name: Cube
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -49647,6 +49652,11 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 180
       objectReference: {fileID: 0}
+    - target: {fileID: 4219642120449634193, guid: 1d0db2064142b484482ba5da550da8e1,
+        type: 3}
+      propertyPath: loudFall
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -51223,7 +51233,7 @@ GameObject:
   - component: {fileID: 714735085}
   m_Layer: 6
   m_Name: Cube (2)
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -53109,7 +53119,7 @@ GameObject:
   - component: {fileID: 733748777}
   m_Layer: 6
   m_Name: Cube
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -59420,7 +59430,7 @@ GameObject:
   - component: {fileID: 829458124}
   m_Layer: 6
   m_Name: Cube
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -68490,7 +68500,7 @@ GameObject:
   - component: {fileID: 993520830}
   m_Layer: 6
   m_Name: Cube (10)
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -75359,7 +75369,7 @@ GameObject:
   - component: {fileID: 1133561729}
   m_Layer: 6
   m_Name: Stairs
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -79012,7 +79022,7 @@ GameObject:
   - component: {fileID: 1191673951}
   m_Layer: 6
   m_Name: Cube (6)
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -87893,7 +87903,7 @@ GameObject:
   - component: {fileID: 1363454964}
   m_Layer: 6
   m_Name: Cube
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -89422,7 +89432,7 @@ GameObject:
   - component: {fileID: 1377678758}
   m_Layer: 6
   m_Name: Cube
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -91388,7 +91398,7 @@ PrefabInstance:
     - target: {fileID: 5946317783153357283, guid: 47381855bc689aa46aabfd957ca2b3f9,
         type: 3}
       propertyPath: loudFall
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5946317783153357283, guid: 47381855bc689aa46aabfd957ca2b3f9,
         type: 3}
@@ -94131,7 +94141,7 @@ GameObject:
   - component: {fileID: 1447886356}
   m_Layer: 6
   m_Name: Stairs (1)
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -110049,6 +110059,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 6738922446890119182, guid: ba5ec4a03852d2f479644e1a5326b5bb,
+        type: 3}
+      propertyPath: loudFall
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7723277042648754272, guid: ba5ec4a03852d2f479644e1a5326b5bb,
         type: 3}
       propertyPath: m_Name
@@ -110125,7 +110140,7 @@ GameObject:
   - component: {fileID: 1719075667}
   m_Layer: 6
   m_Name: Stairs
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -112734,7 +112749,7 @@ GameObject:
   - component: {fileID: 1737493765}
   m_Layer: 6
   m_Name: Cube
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -115559,7 +115574,7 @@ PrefabInstance:
     - target: {fileID: 7917832399959633108, guid: 204c5781258f1dc4f8fe43f8cc2fae31,
         type: 3}
       propertyPath: loudFall
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7917832399959633108, guid: 204c5781258f1dc4f8fe43f8cc2fae31,
         type: 3}
@@ -116127,6 +116142,11 @@ PrefabInstance:
     - target: {fileID: 3715861296523576525, guid: fa870d748e2b2c842b65d13a42a847e0,
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5587135930020978009, guid: fa870d748e2b2c842b65d13a42a847e0,
+        type: 3}
+      propertyPath: randomSpawning
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
@@ -119778,7 +119798,7 @@ GameObject:
   - component: {fileID: 1900899087}
   m_Layer: 6
   m_Name: Cube (7)
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

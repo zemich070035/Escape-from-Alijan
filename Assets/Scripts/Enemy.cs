@@ -207,7 +207,7 @@ public class Enemy : MonoBehaviour
 
     void Update()
     {
-        //Debug.Log(CurrentMode);
+        Debug.Log(CurrentMode);
         //Debug.Log(isPlayerHiding);
 
         if (CurrentMode != EnemyMode.Chasing)
@@ -343,7 +343,7 @@ public class Enemy : MonoBehaviour
 
     private IEnumerator RoamingCoroutine()
     {
-        speech.CurrentLine = EnemyLines.LoosingPlayer;
+        //speech.CurrentLine = EnemyLines.LoosingPlayer;
 
         while (true)
         {

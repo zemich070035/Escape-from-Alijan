@@ -106,8 +106,6 @@ public class Item : MonoBehaviour, IInteractable
         {
             Debug.Log("Dropped!");
 
-            //collision.GetContact(collision.contacts.Length - 1).point
-
             if (!enemy.isKilling && enemy.CurrentMode != EnemyMode.Chasing)
             {
                 enemy.GetComponent<NavMeshAgent>().autoBraking = true;
@@ -128,11 +126,14 @@ public class Item : MonoBehaviour, IInteractable
 
     private IEnumerator LoudSpawnCoroutine()
     {
-        canBeLoud = false;
+        //if (loudFall)
+        {
+            canBeLoud = false;
 
-        yield return new WaitForSeconds(2f);
+            yield return new WaitForSeconds(2f);
 
-        canBeLoud = true;
+            canBeLoud = true;
+        }
     }
 
     private void Awake()

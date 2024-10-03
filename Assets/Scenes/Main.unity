@@ -116146,6 +116146,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5587135930020978009, guid: fa870d748e2b2c842b65d13a42a847e0,
         type: 3}
+      propertyPath: fallingSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 1d03984f7f29bbe4db92a60c8e189d73, type: 3}
+    - target: {fileID: 5587135930020978009, guid: fa870d748e2b2c842b65d13a42a847e0,
+        type: 3}
       propertyPath: randomSpawning
       value: 0
       objectReference: {fileID: 0}

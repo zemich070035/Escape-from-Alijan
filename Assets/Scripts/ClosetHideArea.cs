@@ -9,12 +9,6 @@ public class CloseHideArea : MonoBehaviour
     [SerializeField] private Door closetDoor;
     private bool playerIsInCloset;
 
-    private void Update()
-    {
-        Debug.Log(closetDoor.opened);
-        Debug.Log(Enemy.isPlayerHiding);
-    }
-
     private void OnTriggerEnter(Collider other)
     {
         Debug.Log("Enter");

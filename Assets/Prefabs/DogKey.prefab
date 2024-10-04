@@ -213,7 +213,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   guiName: "\u041A\u043B\u044E\u0447 \u043E\u0442 \u0433\u043B\u0430\u0432\u043D\u043E\u0439
     \u0434\u0432\u0435\u0440\u0438"
-  loudFall: 1
+  loudFall: 0
   randomSpawning: 0
   spawnPoint: {fileID: 0}
   exludePresets: []
@@ -222,5 +222,6 @@ MonoBehaviour:
   carryingRotation: {x: 0, y: 0, z: 0}
   specialPosition: {x: 0, y: 0, z: 0}
   specialRotation: {x: 0, y: 153, z: 90}
+  fallingSound: {fileID: 0}
   ItemType: 8
   pickable: 1

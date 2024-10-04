@@ -126,7 +126,7 @@ public class Item : MonoBehaviour, IInteractable
 
     private IEnumerator LoudSpawnCoroutine()
     {
-        //if (loudFall)
+        if (loudFall)
         {
             canBeLoud = false;
 
@@ -158,6 +158,8 @@ public class Item : MonoBehaviour, IInteractable
     {
         if (PlayerControl.CurrentItem == GetComponent<Item>())
         {
+            Debug.Log(canBeLoud);
+            
             transform.localPosition = carryingPosition;
             transform.localRotation = Quaternion.Euler(carryingRotation);
         }

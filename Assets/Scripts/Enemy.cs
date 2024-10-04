@@ -13,6 +13,7 @@ public enum EnemyMode { Roaming, Chasing, Checking, CheckingSound, CheckingHidin
 
 public class Enemy : MonoBehaviour
 {
+    [SerializeField] private AudioSource walkingSource;
     [SerializeField] private Speech speech;
 
     [SerializeField] private NavMeshAgent agent;
@@ -207,7 +208,7 @@ public class Enemy : MonoBehaviour
 
     void Update()
     {
-        Debug.Log(CurrentMode);
+        //Debug.Log(CurrentMode);
         //Debug.Log(isPlayerHiding);
 
         if (CurrentMode != EnemyMode.Chasing)
@@ -232,6 +233,7 @@ public class Enemy : MonoBehaviour
         speech.CurrentLine = EnemyLines.NoticingPlayer;
         
         CurrentAnimationState = AnimationState.Walking;
+        walkingSource.mute = false;
 
         while (true)
         {
@@ -260,6 +262,7 @@ public class Enemy : MonoBehaviour
         var currentDestination = playerPositionOnGround;
 
         CurrentAnimationState = AnimationState.Walking;
+        walkingSource.mute = false;
 
         agent.SetDestination(currentDestination);
 
@@ -272,6 +275,7 @@ public class Enemy : MonoBehaviour
         yield return new WaitUntil(() => Vector3.Distance(positionOnGround.position, currentDestination) < 2f);
 
         CurrentAnimationState = AnimationState.Idle;
+        walkingSource.mute = true;
 
         yield return new WaitForSeconds(5f);
         
@@ -309,6 +313,7 @@ public class Enemy : MonoBehaviour
         StopCoroutine("CheckingPlayerCoroutine");
 
         CurrentAnimationState = AnimationState.Walking;
+        walkingSource.mute = false;
 
         agent.SetDestination(checkingPos);
 
@@ -317,6 +322,7 @@ public class Enemy : MonoBehaviour
         yield return new WaitUntil(() => Vector3.Distance(positionOnGround.position, checkingPos) < 2f);
 
         CurrentAnimationState = AnimationState.Idle;
+        walkingSource.mute = true;
 
         yield return new WaitForSeconds(5f);
 
@@ -350,11 +356,13 @@ public class Enemy : MonoBehaviour
             GoToRandomWaypoint();
 
             CurrentAnimationState = AnimationState.Walking;
+            walkingSource.mute = false;
 
             yield return new WaitUntil(() =>
                 Vector3.Distance(positionOnGround.position, waypoints[currentWaypoint].transform.position) <= 1f);
 
             CurrentAnimationState = AnimationState.Idle;
+            walkingSource.mute = true;
 
             yield return new WaitForSeconds(5f);
         }
@@ -406,6 +414,8 @@ public class Enemy : MonoBehaviour
 
     private void Kill()
     {
+        walkingSource.mute = true;
+
         speech.CurrentLine = EnemyLines.CatchingPlayer;
 
         EnemyFOV.blocked = true;

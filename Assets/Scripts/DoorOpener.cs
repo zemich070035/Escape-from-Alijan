@@ -19,7 +19,7 @@ public class DoorOpeningController : MonoBehaviour
                 {
                     canOpenDoor = false;
 
-                    hitDoorComponent.opened = !hitDoorComponent.opened;
+                    hitDoorComponent.Interact();
 
                     StartCoroutine("OpeningCooldownCoroutine");
                 }

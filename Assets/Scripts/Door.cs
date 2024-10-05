@@ -7,6 +7,8 @@ public class Door : MonoBehaviour, IInteractable
     [SerializeField] private float maxAngleOpening;
     [SerializeField] private float minAngleOpening;
 
+    [SerializeField] private AudioClip openingSound;
+
     [SerializeField] private Vector3 rotateAxis = new Vector3(0f, 1f, 0f);
 
     private const float openingSpeed = 200f;
@@ -89,5 +91,7 @@ public class Door : MonoBehaviour, IInteractable
     {
         if (!locked)
             opened = !opened;
+
+        AudioSource.PlayClipAtPoint(openingSound, transform.position);
     }
 }

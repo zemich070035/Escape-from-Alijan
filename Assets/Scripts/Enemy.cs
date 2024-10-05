@@ -13,6 +13,10 @@ public enum EnemyMode { Roaming, Chasing, Checking, CheckingSound, CheckingHidin
 
 public class Enemy : MonoBehaviour
 {
+    [SerializeField] private MusicPlayer musicPlayer;
+    [SerializeField] private AudioClip usualTheme;
+    [SerializeField] private AudioClip chaseTheme;
+
     [SerializeField] private AudioSource walkingSource;
     [SerializeField] private Speech speech;
 
@@ -230,6 +234,8 @@ public class Enemy : MonoBehaviour
 
     private IEnumerator ChasingCoroutine()
     {
+        musicPlayer.Clip = chaseTheme;
+        
         speech.CurrentLine = EnemyLines.NoticingPlayer;
         
         CurrentAnimationState = AnimationState.Walking;
@@ -290,6 +296,7 @@ public class Enemy : MonoBehaviour
         CurrentMode = EnemyMode.CheckingSound;
 
         CurrentAnimationState = AnimationState.Walking;
+        walkingSource.mute = false;
 
         agent.SetDestination(checkingPos);
 
@@ -300,6 +307,7 @@ public class Enemy : MonoBehaviour
         yield return new WaitUntil(() => Vector3.Distance(positionOnGround.position, checkingPos) < 2f);
 
         CurrentAnimationState = AnimationState.Idle;
+        walkingSource.mute = true;
 
         yield return new WaitForSeconds(5f);
 
@@ -349,6 +357,8 @@ public class Enemy : MonoBehaviour
 
     private IEnumerator RoamingCoroutine()
     {
+        musicPlayer.Clip = usualTheme;
+
         //speech.CurrentLine = EnemyLines.LoosingPlayer;
 
         while (true)

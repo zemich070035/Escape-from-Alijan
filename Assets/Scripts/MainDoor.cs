@@ -10,22 +10,32 @@ public class MainDoor : MonoBehaviour, IInteractable
     private bool keyOpened = false;
 
     [SerializeField] private AudioClip lockedSound;
+    [SerializeField] private AudioClip openingSound;
 
     private void Update()
     {
         if (locks == 0)
+        {
             Debug.Log("Escaped!");
+
+            AudioSource.PlayClipAtPoint(openingSound, transform.position);
+        }   
 
         //Debug.Log(locks);
     }
 
     public void Interact()
     {
+        //DEBUG
+
+        if (PlayerControl.CurrentItemType == ItemTypes.Picklock)
+            locks = 0;
+        
         if (PlayerControl.CurrentItemType != ItemTypes.DogKey || keyOpened == true)
             AudioSource.PlayClipAtPoint(lockedSound, transform.position);
         else
         {
-            MainDoor.locks -= 1;
+            locks -= 1;
             keyOpened = true;
         }
     }

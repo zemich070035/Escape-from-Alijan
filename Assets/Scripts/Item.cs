@@ -158,8 +158,6 @@ public class Item : MonoBehaviour, IInteractable
     {
         if (PlayerControl.CurrentItem == GetComponent<Item>())
         {
-            Debug.Log(canBeLoud);
-            
             transform.localPosition = carryingPosition;
             transform.localRotation = Quaternion.Euler(carryingRotation);
         }

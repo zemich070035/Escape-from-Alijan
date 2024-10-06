@@ -9,13 +9,17 @@ public class MainDoor : MonoBehaviour, IInteractable
 
     private bool keyOpened = false;
 
+    private bool escaped;
+
     [SerializeField] private AudioClip lockedSound;
     [SerializeField] private AudioClip openingSound;
 
     private void Update()
     {
-        if (locks == 0)
+        if (locks == 0 && !escaped)
         {
+            escaped = true;
+            
             Debug.Log("Escaped!");
 
             AudioSource.PlayClipAtPoint(openingSound, transform.position);

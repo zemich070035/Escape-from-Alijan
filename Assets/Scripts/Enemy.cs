@@ -246,6 +246,9 @@ public class Enemy : MonoBehaviour
             agent.SetDestination(playerPositionOnGround);
             head.transform.LookAt(playerPositionOnHead);
 
+            if (musicPlayer.Clip != chaseTheme)
+                musicPlayer.Clip = chaseTheme;
+
             yield return null;
         }
     }
@@ -378,7 +381,7 @@ public class Enemy : MonoBehaviour
         }
     }
 
-    private IEnumerator BlackScreenCoroutine()
+    public IEnumerator BlackScreenCoroutine()
     {
         float timer = 0f;
         

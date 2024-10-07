@@ -21,7 +21,8 @@ public class MusicPlayer : MonoBehaviour
             {
                 _clip = value;
 
-                StartCoroutine(ChangeMusicCoroutine(value));
+                StopCoroutine("ChangeMusicCoroutine");
+                StartCoroutine("ChangeMusicCoroutine", value);
             }
         }
     }

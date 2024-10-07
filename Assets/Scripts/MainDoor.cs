@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
 public class MainDoor : MonoBehaviour, IInteractable
@@ -11,8 +12,19 @@ public class MainDoor : MonoBehaviour, IInteractable
 
     private bool escaped;
 
+    private Enemy enemy;
+
     [SerializeField] private AudioClip lockedSound;
     [SerializeField] private AudioClip openingSound;
+    [SerializeField] private AudioClip dogKeyOpeningSound;
+
+    [SerializeField] TextMeshProUGUI congratingText;
+    [SerializeField] TextMeshProUGUI timeText;
+
+    private void Start()
+    {
+        enemy = GameObject.FindGameObjectWithTag("Enemy").GetComponent<Enemy>();
+    }
 
     private void Update()
     {
@@ -22,10 +34,57 @@ public class MainDoor : MonoBehaviour, IInteractable
             
             Debug.Log("Escaped!");
 
+            StartCoroutine("ShowData");
+
             AudioSource.PlayClipAtPoint(openingSound, transform.position);
-        }   
+        }
+        
+        if (Input.GetKeyDown(KeyCode.F))
+            StartCoroutine(ShowText(congratingText));
 
         //Debug.Log(locks);
+    }
+
+    //private void Escape()
+    //{
+    //    escaped = true;
+
+    //    Debug.Log("Escaped!");
+
+    //    AudioSource.PlayClipAtPoint(openingSound, transform.position);
+    //}
+    
+    private IEnumerator ShowData()
+    {
+        enemy.StartCoroutine("BlackScreenCoroutine");
+
+        yield return new WaitForSeconds(4f);
+
+        StartCoroutine("ShowText", congratingText);
+
+        yield return new WaitForSeconds(4f);
+
+        timeText.text = WalkthroughTimer.endingTime;
+        StartCoroutine("ShowText", timeText);
+    }
+
+    private IEnumerator ShowText(TextMeshProUGUI text)
+    {
+        text.gameObject.SetActive(true);
+
+        var alphaColor = text.color;
+        alphaColor.a = 0f;
+        text.color = alphaColor;
+
+        while (text.color.a < 255)
+        {
+            var tempColor = text.color;
+            tempColor.a += 0.01f;
+
+            text.color = tempColor;
+
+            yield return null;
+        }
     }
 
     public void Interact()
@@ -41,6 +100,8 @@ public class MainDoor : MonoBehaviour, IInteractable
         {
             locks -= 1;
             keyOpened = true;
+
+            AudioSource.PlayClipAtPoint(dogKeyOpeningSound, transform.position);
         }
     }
 }

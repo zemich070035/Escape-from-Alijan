@@ -15,7 +15,7 @@ public class DoorOpeningController : MonoBehaviour
 
             if (hitDoorComponent != null)
             {
-                if (canOpenDoor)
+                if (canOpenDoor && !hitDoorComponent.isClosetDoor)
                 {
                     canOpenDoor = false;
 

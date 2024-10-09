@@ -7,6 +7,8 @@ public class Door : MonoBehaviour, IInteractable
     [SerializeField] private float maxAngleOpening;
     [SerializeField] private float minAngleOpening;
 
+    [SerializeField] public bool isClosetDoor { get; private set; }
+
     [SerializeField] private AudioClip openingSound;
 
     [SerializeField] private Vector3 rotateAxis = new Vector3(0f, 1f, 0f);

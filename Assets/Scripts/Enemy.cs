@@ -32,7 +32,6 @@ public class Enemy : MonoBehaviour
 
     public static GameObject currentHidingCheckingPosition;
     public static bool isPlayerHiding = false;
-    private bool _couldSeePlayer = false;
     private bool _canSeePlayer = false;
     public bool CanSeePlayer
     {
@@ -45,8 +44,6 @@ public class Enemy : MonoBehaviour
         {
             if (!isPlayerHiding)
             {
-                _couldSeePlayer = CanSeePlayer;
-
                 if (CanSeePlayer != value)
                 {
 
@@ -75,9 +72,6 @@ public class Enemy : MonoBehaviour
     [SerializeField] private GameObject[] waypoints;
     private int currentWaypoint;
 
-    private Vector3 checkingPos;
-
-    private AnimationState _previousAnimationState;
     private AnimationState _currentAnimationState;
     private AnimationState CurrentAnimationState
     {
@@ -303,8 +297,6 @@ public class Enemy : MonoBehaviour
 
         agent.SetDestination(checkingPos);
 
-        this.checkingPos = checkingPos;
-
         //StartCoroutine("testcoroutine", checkingPos);
 
         yield return new WaitUntil(() => Vector3.Distance(positionOnGround.position, checkingPos) < 2f);
@@ -327,8 +319,6 @@ public class Enemy : MonoBehaviour
         walkingSource.mute = false;
 
         agent.SetDestination(checkingPos);
-
-        this.checkingPos = checkingPos;
 
         yield return new WaitUntil(() => Vector3.Distance(positionOnGround.position, checkingPos) < 2f);
 
@@ -427,33 +417,36 @@ public class Enemy : MonoBehaviour
 
     private void Kill()
     {
-        walkingSource.mute = true;
+        if (!isPlayerHiding)
+        {
+            walkingSource.mute = true;
 
-        speech.CurrentLine = EnemyLines.CatchingPlayer;
+            speech.CurrentLine = EnemyLines.CatchingPlayer;
 
-        EnemyFOV.blocked = true;
+            EnemyFOV.blocked = true;
 
-        player.GetComponent<Collider>().enabled = false;
-        CanSeePlayer = false;
+            player.GetComponent<Collider>().enabled = false;
+            CanSeePlayer = false;
 
-        var killPosition = transform.position;
+            var killPosition = transform.position;
 
-        agent.isStopped = true;
+            agent.isStopped = true;
 
-        CurrentAnimationState = AnimationState.Kill;
+            CurrentAnimationState = AnimationState.Kill;
 
-        killCamera.gameObject.SetActive(true);
+            killCamera.gameObject.SetActive(true);
 
-        PlayerControl.blocked = true;
-        transform.localPosition = Vector3.zero;
-        transform.localRotation = Quaternion.identity;
+            PlayerControl.blocked = true;
+            transform.localPosition = Vector3.zero;
+            transform.localRotation = Quaternion.identity;
 
-        transform.position = killPosition;
-        head.transform.localRotation = Quaternion.identity;
+            transform.position = killPosition;
+            head.transform.localRotation = Quaternion.identity;
 
-        CurrentAnimationState = AnimationState.Kill;
+            CurrentAnimationState = AnimationState.Kill;
 
-        StartCoroutine("BlackScreenCoroutine");
+            StartCoroutine("BlackScreenCoroutine");
+        }
     }
 
     private void OnTriggerEnter(Collider other)

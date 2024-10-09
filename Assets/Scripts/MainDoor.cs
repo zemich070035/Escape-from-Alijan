@@ -13,6 +13,7 @@ public class MainDoor : MonoBehaviour, IInteractable
     private bool escaped;
 
     private Enemy enemy;
+    private GameObject player;
 
     [SerializeField] private AudioClip lockedSound;
     [SerializeField] private AudioClip openingSound;
@@ -24,6 +25,7 @@ public class MainDoor : MonoBehaviour, IInteractable
     private void Start()
     {
         enemy = GameObject.FindGameObjectWithTag("Enemy").GetComponent<Enemy>();
+        player = GameObject.FindGameObjectWithTag("Player");
     }
 
     private void Update()
@@ -36,11 +38,13 @@ public class MainDoor : MonoBehaviour, IInteractable
 
             StartCoroutine("ShowData");
 
+            Enemy.isPlayerHiding = true;
+
+            PlayerControl.blocked = true;
+            CameraControl.blocked = true;
+
             AudioSource.PlayClipAtPoint(openingSound, transform.position);
         }
-        
-        if (Input.GetKeyDown(KeyCode.F))
-            StartCoroutine(ShowText(congratingText));
 
         //Debug.Log(locks);
     }

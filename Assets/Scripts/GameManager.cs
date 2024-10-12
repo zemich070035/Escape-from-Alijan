@@ -2,28 +2,34 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
     [SerializeField] private Item testItem;
 
-    public static List<Item> items = new List<Item>();
+    //public static List<Item> RandomSpawningItems = new List<Item>();
+    [SerializeField] private Item[] RandomSpawningItems;
     [SerializeField] private Transform[] presets;
     private Transform[] lastingPresets;
 
-    private void Awake()
-    {
-        lastingPresets = presets;
-    }
-
     private void Start()
     {
+        lastingPresets = presets;
+
         SpawnItems();
+    }
+
+    public static void SwitchToMainMenu()
+    {
+        SceneManager.LoadScene("Menu");
     }
 
     private void SpawnItems()
     {
-        foreach (var item in items)
+        lastingPresets = presets;
+
+        foreach (var item in RandomSpawningItems)
         {
             SpawnItem(item);
         }
@@ -31,17 +37,16 @@ public class GameManager : MonoBehaviour
 
     private void SpawnItem(Item item)
     {
-        if (item.randomSpawning)
-        {
-            var probablePresets = lastingPresets.Except(item.exludePresets).ToArray();
-            var preset = probablePresets[Random.Range(0, probablePresets.Length)];
+        Instantiate(item);
+        
+        var probablePresets = lastingPresets.Except(item.exludePresets).ToArray();
+        var preset = probablePresets[Random.Range(0, probablePresets.Length)];
 
-            item.transform.position = preset.position;
-            item.transform.rotation = preset.rotation;
+        item.transform.position = preset.position;
+        item.transform.rotation = preset.rotation;
 
-            var presetArray = new Transform[] { preset };
+        var presetArray = new Transform[] { preset };
 
-            lastingPresets = lastingPresets.Except(presetArray).ToArray();
-        }
+        lastingPresets = lastingPresets.Except(presetArray).ToArray();
     }
 }

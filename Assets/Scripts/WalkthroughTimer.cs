@@ -32,28 +32,23 @@ public class WalkthroughTimer : MonoBehaviour
             //milliseconds = endingTimeInSeconds - (int)endingTimeInSeconds;
 
             if (seconds < 10)
-                endingTime = minutes + ":0" + seconds;
+                endingTime = minutes + ":0" + Math.Round(seconds, 3);
             else
-                endingTime = minutes + ":" + seconds;
+                endingTime = minutes + ":" + Math.Round(seconds, 3);
         }
         else
         {
             seconds = (float)endingTimeInSeconds - (float)(Math.Truncate(endingTimeInSeconds / 60f)) * 60f;
 
             if (seconds < 10)
-                endingTime = "0:0" + seconds;
+                endingTime = "0:0" + Math.Round(seconds, 3);
             else
-                endingTime = "0:" + seconds;
+                endingTime = "0:" + Math.Round(seconds, 3);
         }
     }
     
     private void Start()
     {
         StartCoroutine(TimerCoroutine());
-    }
-
-    private void Update()
-    {
-        Debug.Log(Convert.ToSingle(Math.Round(Convert.ToDouble(time), 3)));
     }
 }

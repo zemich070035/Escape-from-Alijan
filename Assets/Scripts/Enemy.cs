@@ -202,6 +202,23 @@ public class Enemy : MonoBehaviour
 
         agent = gameObject.GetComponent<NavMeshAgent>();
         //mAnimator = gameObject.GetComponent<Animator>();
+
+        walkingSource.mute = false;
+
+        EnemyFOV.blocked = false;
+
+        player.GetComponent<Collider>().enabled = true;
+        CanSeePlayer = false;
+
+        agent.isStopped = false;
+
+        CurrentAnimationState = AnimationState.Walking;
+
+        killCamera.gameObject.SetActive(false);
+
+        PlayerControl.blocked = false;
+
+        head.transform.localRotation = Quaternion.identity;
     }
 
     void Update()
@@ -388,7 +405,7 @@ public class Enemy : MonoBehaviour
         blackColor.a = 0f;
         blackScreen.color = blackColor;
         
-        while (blackScreen.color.a < 255)
+        while (blackScreen.color.a < 1)
         {
             var tempColor = blackScreen.color;
             tempColor.a += 0.01f;
@@ -396,6 +413,12 @@ public class Enemy : MonoBehaviour
             blackScreen.color = tempColor;
             
             yield return null;
+
+            Debug.Log("Blackening");
+            Debug.Log(blackScreen.color.a);
+            
+            if (blackScreen.color.a >= 1)
+                GameManager.SwitchToMainMenu();
         }
     }
     

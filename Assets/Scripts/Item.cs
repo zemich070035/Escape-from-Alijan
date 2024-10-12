@@ -136,11 +136,6 @@ public class Item : MonoBehaviour, IInteractable
         }
     }
 
-    private void Awake()
-    {
-        GameManager.items.Add(GetComponent<Item>());
-    }
-
     protected virtual void Start()
     {
         StartCoroutine("LoudSpawnCoroutine");
@@ -152,6 +147,14 @@ public class Item : MonoBehaviour, IInteractable
         
         itemPos = GameObject.FindGameObjectWithTag("ItemPos");
         rb = GetComponent<Rigidbody>();
+
+        //if (randomSpawning)
+        //    GameManager.RandomSpawningItems.Add(GetComponent<Item>());
+    }
+
+    private void OnDestroy()
+    {
+        Debug.Log("Destroyed " + ItemType);
     }
 
     private void Update()

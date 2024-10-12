@@ -64,7 +64,8 @@ public class PlayerControl : MonoBehaviour
 
     private void Start()
     {
-        Cursor.lockState = CursorLockMode.Locked;
+        if (keyboardControls)
+            Cursor.lockState = CursorLockMode.Locked;
         
         keyboardControls = _keyboardControls;
         

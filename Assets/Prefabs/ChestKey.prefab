@@ -11,17 +11,17 @@ PrefabInstance:
     - target: {fileID: -8679921383154817045, guid: 8cad2e08688dbe84f978321008ed349a,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.758391
+      value: -10.5
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 8cad2e08688dbe84f978321008ed349a,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.9999995
+      value: 23.25
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 8cad2e08688dbe84f978321008ed349a,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: -5.3526764
+      value: 28.25
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 8cad2e08688dbe84f978321008ed349a,
         type: 3}
@@ -31,7 +31,7 @@ PrefabInstance:
     - target: {fileID: -8679921383154817045, guid: 8cad2e08688dbe84f978321008ed349a,
         type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 8cad2e08688dbe84f978321008ed349a,
         type: 3}
@@ -196,5 +196,6 @@ MonoBehaviour:
   carryingRotation: {x: 88.9, y: -0.61, z: -14.83}
   specialPosition: {x: 0, y: 0, z: 0}
   specialRotation: {x: 0, y: 0, z: 0}
+  fallingSound: {fileID: 0}
   ItemType: 6
   pickable: 1

@@ -27,8 +27,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7784746669179145853}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 9.25, y: 0.67, z: -3.34}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -13, y: 14.25, z: -15.5}
   m_LocalScale: {x: 0.49999997, y: 0.50000006, z: 0.50000006}
   m_ConstrainProportionsScale: 1
   m_Children:
@@ -105,6 +105,7 @@ MonoBehaviour:
   carryingRotation: {x: 0, y: 0, z: 0}
   specialPosition: {x: -2.38, y: -0.99, z: -5.5}
   specialRotation: {x: 90, y: 0, z: 0}
+  fallingSound: {fileID: 0}
   ItemType: 11
   pickable: 1
 --- !u!1001 &6556834801886857883

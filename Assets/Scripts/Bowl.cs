@@ -41,7 +41,11 @@ public class Bowl : MonoBehaviour, IInteractable
         if (!KeySpawned)
         {
             foreach (var i in itemsInBowl)
-                Destroy(i);
+            {
+                i.GetComponent<Collider>().enabled = false;
+
+                i.GetComponent<Renderer>().enabled = false;
+            }
 
             Instantiate(key, transform.position + Vector3.up, Quaternion.Euler(key.GetComponent<Item>().specialRotation));
             KeySpawned = true;

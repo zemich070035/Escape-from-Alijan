@@ -11,27 +11,27 @@ PrefabInstance:
     - target: {fileID: -8679921383154817045, guid: 144fa9fe0b5ba544d83cf938a7555600,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 7.75
+      value: -4
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 144fa9fe0b5ba544d83cf938a7555600,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2.2346163
+      value: 12
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 144fa9fe0b5ba544d83cf938a7555600,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: -1.25
+      value: -15.25
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 144fa9fe0b5ba544d83cf938a7555600,
         type: 3}
       propertyPath: m_LocalRotation.w
-      value: 1
+      value: 0.7071068
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 144fa9fe0b5ba544d83cf938a7555600,
         type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 144fa9fe0b5ba544d83cf938a7555600,
         type: 3}
@@ -41,7 +41,7 @@ PrefabInstance:
     - target: {fileID: -8679921383154817045, guid: 144fa9fe0b5ba544d83cf938a7555600,
         type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0
+      value: 0.7071068
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 144fa9fe0b5ba544d83cf938a7555600,
         type: 3}
@@ -213,5 +213,6 @@ MonoBehaviour:
   carryingRotation: {x: -0.7, y: 0.59, z: 15.71}
   specialPosition: {x: -0.57, y: 0.42, z: -0.15}
   specialRotation: {x: -8.05, y: 1.14, z: 37.47}
+  fallingSound: {fileID: 0}
   ItemType: 4
   pickable: 1

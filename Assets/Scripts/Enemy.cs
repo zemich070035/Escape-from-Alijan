@@ -16,6 +16,7 @@ public class Enemy : MonoBehaviour
     [SerializeField] private MusicPlayer musicPlayer;
     [SerializeField] private AudioClip usualTheme;
     [SerializeField] private AudioClip chaseTheme;
+    [SerializeField] private AudioClip silence;
 
     [SerializeField] private AudioSource walkingSource;
     [SerializeField] private Speech speech;
@@ -245,8 +246,6 @@ public class Enemy : MonoBehaviour
 
     private IEnumerator ChasingCoroutine()
     {
-        musicPlayer.Clip = chaseTheme;
-        
         speech.CurrentLine = EnemyLines.NoticingPlayer;
         
         CurrentAnimationState = AnimationState.Walking;
@@ -257,7 +256,7 @@ public class Enemy : MonoBehaviour
             agent.SetDestination(playerPositionOnGround);
             head.transform.LookAt(playerPositionOnHead);
 
-            if (musicPlayer.Clip != chaseTheme)
+            if (musicPlayer.Clip != chaseTheme && !isKilling)
                 musicPlayer.Clip = chaseTheme;
 
             yield return null;
@@ -416,10 +415,13 @@ public class Enemy : MonoBehaviour
 
             Debug.Log("Blackening");
             Debug.Log(blackScreen.color.a);
-            
-            if (blackScreen.color.a >= 1)
-                GameManager.SwitchToMainMenu();
         }
+
+        musicPlayer.Clip = silence;
+
+        yield return new WaitForSeconds(2f);
+
+        GameManager.SwitchToMainMenu();
     }
     
     private void GoToRandomWaypoint()
@@ -474,7 +476,7 @@ public class Enemy : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.gameObject.layer == 3)
+        if (other.gameObject == player)
         {
             EnemyFOV.blocked = true;
             player.GetComponent<Collider>().enabled = false;

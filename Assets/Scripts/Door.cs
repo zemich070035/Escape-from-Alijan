@@ -92,8 +92,10 @@ public class Door : MonoBehaviour, IInteractable
     public virtual void Interact()
     {
         if (!locked)
+        {
             opened = !opened;
 
-        AudioSource.PlayClipAtPoint(openingSound, transform.position);
+            AudioSource.PlayClipAtPoint(openingSound, transform.position);
+        }
     }
 }

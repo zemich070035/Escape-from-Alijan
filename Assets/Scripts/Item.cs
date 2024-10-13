@@ -102,6 +102,8 @@ public class Item : MonoBehaviour, IInteractable
 
     private void OnCollisionEnter(Collision collision)
     {
+        Debug.Log(collision.gameObject.tag == "Floor");
+        
         if (collision.gameObject.tag == "Floor" && PlayerControl.CurrentItemType != ItemType && canBeLoud)
         {
             Debug.Log("Dropped!");
@@ -113,7 +115,8 @@ public class Item : MonoBehaviour, IInteractable
                 enemy.StopCoroutine("RoamingCoroutine");
                 enemy.StartCoroutine("CheckingSoundCoroutine", collision.GetContact(collision.contacts.Length - 1).point);
             }
-            else enemy.CurrentMode = EnemyMode.Killing;
+            else if (!enemy.isKilling)
+                enemy.CurrentMode = EnemyMode.Killing;
 
             AudioSource.PlayClipAtPoint(fallingSound, collision.GetContact(collision.contacts.Length - 1).point);
         }   

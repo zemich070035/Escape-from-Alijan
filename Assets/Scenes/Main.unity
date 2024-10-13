@@ -53821,6 +53821,11 @@ PrefabInstance:
       objectReference: {fileID: 1189776169}
     - target: {fileID: 3386153981575874547, guid: ac59ce965c6f9114d83f78b91035278d,
         type: 3}
+      propertyPath: silence
+      value: 
+      objectReference: {fileID: 8300000, guid: adfc544cf52540f47a5a09a6a2d81e86, type: 3}
+    - target: {fileID: 3386153981575874547, guid: ac59ce965c6f9114d83f78b91035278d,
+        type: 3}
       propertyPath: chaseTheme
       value: 
       objectReference: {fileID: 8300000, guid: eb13b5216e169924f829b2d3b81f9b0e, type: 3}

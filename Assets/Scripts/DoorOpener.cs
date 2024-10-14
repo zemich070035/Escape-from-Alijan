@@ -17,11 +17,22 @@ public class DoorOpeningController : MonoBehaviour
             {
                 if (canOpenDoor && !hitDoorComponent.isClosetDoor)
                 {
-                    canOpenDoor = false;
+                    if (!hitDoorComponent.isClosetDoor)
+                    {
+                        canOpenDoor = false;
 
-                    hitDoorComponent.Interact();
+                        hitDoorComponent.Interact();
 
-                    StartCoroutine("OpeningCooldownCoroutine");
+                        StartCoroutine("OpeningCooldownCoroutine");
+                    }
+                    else if (!Enemy.isPlayerHiding)
+                    {
+                        canOpenDoor = false;
+
+                        hitDoorComponent.Interact();
+
+                        StartCoroutine("OpeningCooldownCoroutine");
+                    }
                 }
             }
         }

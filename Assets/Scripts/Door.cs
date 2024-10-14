@@ -7,7 +7,7 @@ public class Door : MonoBehaviour, IInteractable
     [SerializeField] private float maxAngleOpening;
     [SerializeField] private float minAngleOpening;
 
-    [SerializeField] public bool isClosetDoor { get; private set; }
+    [SerializeField] public bool isClosetDoor;
 
     [SerializeField] private AudioClip openingSound;
 

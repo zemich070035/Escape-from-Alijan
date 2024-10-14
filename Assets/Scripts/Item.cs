@@ -108,15 +108,13 @@ public class Item : MonoBehaviour, IInteractable
         {
             Debug.Log("Dropped!");
 
-            if (!enemy.isKilling && enemy.CurrentMode != EnemyMode.Chasing)
+            if (!enemy.isKilling && (enemy.CurrentMode != EnemyMode.Chasing || enemy.CurrentMode != EnemyMode.Checking))
             {
                 enemy.GetComponent<NavMeshAgent>().autoBraking = true;
 
                 enemy.StopCoroutine("RoamingCoroutine");
                 enemy.StartCoroutine("CheckingSoundCoroutine", collision.GetContact(collision.contacts.Length - 1).point);
             }
-            else if (!enemy.isKilling)
-                enemy.CurrentMode = EnemyMode.Killing;
 
             AudioSource.PlayClipAtPoint(fallingSound, collision.GetContact(collision.contacts.Length - 1).point);
         }   

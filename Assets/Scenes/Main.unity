@@ -126694,7 +126694,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7eb5913ac0a55e64094a414af7cbcb90, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  testClip: {fileID: 8300000, guid: eb13b5216e169924f829b2d3b81f9b0e, type: 3}
 --- !u!82 &2068721873
 AudioSource:
   m_ObjectHideFlags: 0
@@ -126704,7 +126703,8 @@ AudioSource:
   m_GameObject: {fileID: 2068721871}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 666568597883015585, guid: 6dc7db218a0ecfa4090f1dd0d510cc8a,
+    type: 2}
   m_audioClip: {fileID: 8300000, guid: cccd81a9e25d42c49ab40d4cb1652e96, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1

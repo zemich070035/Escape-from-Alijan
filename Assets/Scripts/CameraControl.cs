@@ -17,10 +17,7 @@ public class CameraControl : MonoBehaviour
 
     private void Start()
     {
-        if (!PlayerControl.keyboardControls)
-            sensivity = 0.5f;
-        else
-            sensivity = 2f;
+        sensivity = OptionsValuesManager.instance.CameraSensivity;
 
         owner = transform.parent.gameObject.GetComponent<CharacterController>();
     }

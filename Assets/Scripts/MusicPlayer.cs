@@ -1,11 +1,12 @@
 using System.Collections;
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class MusicPlayer : MonoBehaviour
 {
     private AudioSource source;
+
+    [SerializeField] private AudioClip testClip;
     private AudioClip _clip;
     public AudioClip Clip
     {
@@ -24,6 +25,12 @@ public class MusicPlayer : MonoBehaviour
                 StartCoroutine("ChangeMusicCoroutine", value);
             }
         }
+    }
+
+    private void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.Y))
+            StartCoroutine(ChangeMusicCoroutine(testClip));
     }
 
     private IEnumerator ChangeMusicCoroutine(AudioClip song)

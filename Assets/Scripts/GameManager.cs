@@ -15,13 +15,11 @@ public class GameManager : MonoBehaviour
 
     private void Start()
     {
-        Bowl.KeySpawned = false;
-        
         lastingPresets = presets;
 
         SpawnItems();
     }
-    
+
     public static void SwitchToMainMenu()
     {
         SceneManager.LoadScene("Menu");

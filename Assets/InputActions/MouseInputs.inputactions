@@ -1,14 +1,14 @@
 {
-    "name": "PlayerInputActions",
+    "name": "MouseInputs",
     "maps": [
         {
-            "name": "Camera Sensor Control",
-            "id": "0ea54e05-97ed-4560-bbdb-9ab2d81cf3f2",
+            "name": "Inputs",
+            "id": "5ae8add4-7466-467b-a7e9-26c6b53557dd",
             "actions": [
                 {
-                    "name": "Mouse Position",
-                    "type": "Value",
-                    "id": "bed1e130-d805-4847-82bc-8094b2738b58",
+                    "name": "MouseDelta",
+                    "type": "PassThrough",
+                    "id": "e8998196-cc26-4070-bb04-06e85d45fdb1",
                     "expectedControlType": "Vector2",
                     "processors": "",
                     "interactions": "",
@@ -18,12 +18,12 @@
             "bindings": [
                 {
                     "name": "",
-                    "id": "67fd42c4-4cff-4d90-8eb0-5844dab18b60",
-                    "path": "<Mouse>/position",
+                    "id": "0e50b330-4911-49ab-8de3-49a05dbd494f",
+                    "path": "<Mouse>/delta",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Mouse Position",
+                    "action": "MouseDelta",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

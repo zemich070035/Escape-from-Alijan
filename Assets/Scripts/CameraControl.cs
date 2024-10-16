@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class CameraControl : MonoBehaviour
 {
-    private PlayerInputActions inputActions;
+    private MouseInputs inputs;
     
     public float sensivity;
     private const float maxYAngle = 90f;
@@ -19,7 +19,7 @@ public class CameraControl : MonoBehaviour
 
     private void Awake()
     {
-        inputActions = new PlayerInputActions();
+        inputs = new MouseInputs();
     }
 
     private void Start()
@@ -50,29 +50,27 @@ public class CameraControl : MonoBehaviour
             {
                 transform.localPosition = new Vector3(0f, owner.height / 3f, 0f);
 
-                //var inputLook = inputActions.CameraSensorControl.Swipe.ReadValue<Vector2>();
-                
-                rotationX = LockAxis.x;
-                rotationY = LockAxis.y;
+                var mouseX = LockAxis.x;
+                var mouseY = LockAxis.y;
 
-                transform.parent.Rotate(Vector3.up * rotationX * sensivity);
+                transform.parent.Rotate(Vector3.up * mouseX * sensivity * Time.deltaTime);
 
-                rotationX += rotationX * sensivity;
-                rotationY -= rotationY * sensivity;
-                rotationY = Mathf.Clamp(this.rotationY, -maxYAngle, maxYAngle);
+                rotationX += mouseX * sensivity * Time.deltaTime;
+                rotationY -= mouseY * sensivity * Time.deltaTime;
+                rotationY = Mathf.Clamp(rotationY, -maxYAngle, maxYAngle);
 
-                transform.rotation = Quaternion.Euler(this.rotationY, this.rotationX, 0f);
+                transform.rotation = Quaternion.Euler(rotationY, rotationX, 0f);
             }
         }
     }
 
-    private void OnEnable()
-    {
-        inputActions.Enable();
-    }
+    //private void OnEnable()
+    //{
+    //    inputs.Enable();
+    //}
 
-    private void OnDisable()
-    {
-        inputActions.Disable();
-    }
+    //private void OnDisable()
+    //{
+    //    inputs.Disable();
+    //}
 }

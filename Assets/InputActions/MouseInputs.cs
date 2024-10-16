@@ -28,10 +28,10 @@ public partial class @MouseInputs: IInputActionCollection2, IDisposable
             ""id"": ""5ae8add4-7466-467b-a7e9-26c6b53557dd"",
             ""actions"": [
                 {
-                    ""name"": ""MouseDelta"",
+                    ""name"": ""TouchDelta"",
                     ""type"": ""PassThrough"",
                     ""id"": ""e8998196-cc26-4070-bb04-06e85d45fdb1"",
-                    ""expectedControlType"": ""Vector2"",
+                    ""expectedControlType"": """",
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": true
@@ -41,11 +41,22 @@ public partial class @MouseInputs: IInputActionCollection2, IDisposable
                 {
                     ""name"": """",
                     ""id"": ""0e50b330-4911-49ab-8de3-49a05dbd494f"",
+                    ""path"": ""<Touchscreen>/delta"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""TouchDelta"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""df4e144e-4d11-4193-92e1-5213f46d70ef"",
                     ""path"": ""<Mouse>/delta"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""MouseDelta"",
+                    ""action"": ""TouchDelta"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -56,7 +67,7 @@ public partial class @MouseInputs: IInputActionCollection2, IDisposable
 }");
         // Inputs
         m_Inputs = asset.FindActionMap("Inputs", throwIfNotFound: true);
-        m_Inputs_MouseDelta = m_Inputs.FindAction("MouseDelta", throwIfNotFound: true);
+        m_Inputs_TouchDelta = m_Inputs.FindAction("TouchDelta", throwIfNotFound: true);
     }
 
     public void Dispose()
@@ -118,12 +129,12 @@ public partial class @MouseInputs: IInputActionCollection2, IDisposable
     // Inputs
     private readonly InputActionMap m_Inputs;
     private List<IInputsActions> m_InputsActionsCallbackInterfaces = new List<IInputsActions>();
-    private readonly InputAction m_Inputs_MouseDelta;
+    private readonly InputAction m_Inputs_TouchDelta;
     public struct InputsActions
     {
         private @MouseInputs m_Wrapper;
         public InputsActions(@MouseInputs wrapper) { m_Wrapper = wrapper; }
-        public InputAction @MouseDelta => m_Wrapper.m_Inputs_MouseDelta;
+        public InputAction @TouchDelta => m_Wrapper.m_Inputs_TouchDelta;
         public InputActionMap Get() { return m_Wrapper.m_Inputs; }
         public void Enable() { Get().Enable(); }
         public void Disable() { Get().Disable(); }
@@ -133,16 +144,16 @@ public partial class @MouseInputs: IInputActionCollection2, IDisposable
         {
             if (instance == null || m_Wrapper.m_InputsActionsCallbackInterfaces.Contains(instance)) return;
             m_Wrapper.m_InputsActionsCallbackInterfaces.Add(instance);
-            @MouseDelta.started += instance.OnMouseDelta;
-            @MouseDelta.performed += instance.OnMouseDelta;
-            @MouseDelta.canceled += instance.OnMouseDelta;
+            @TouchDelta.started += instance.OnTouchDelta;
+            @TouchDelta.performed += instance.OnTouchDelta;
+            @TouchDelta.canceled += instance.OnTouchDelta;
         }
 
         private void UnregisterCallbacks(IInputsActions instance)
         {
-            @MouseDelta.started -= instance.OnMouseDelta;
-            @MouseDelta.performed -= instance.OnMouseDelta;
-            @MouseDelta.canceled -= instance.OnMouseDelta;
+            @TouchDelta.started -= instance.OnTouchDelta;
+            @TouchDelta.performed -= instance.OnTouchDelta;
+            @TouchDelta.canceled -= instance.OnTouchDelta;
         }
 
         public void RemoveCallbacks(IInputsActions instance)
@@ -162,6 +173,6 @@ public partial class @MouseInputs: IInputActionCollection2, IDisposable
     public InputsActions @Inputs => new InputsActions(this);
     public interface IInputsActions
     {
-        void OnMouseDelta(InputAction.CallbackContext context);
+        void OnTouchDelta(InputAction.CallbackContext context);
     }
 }

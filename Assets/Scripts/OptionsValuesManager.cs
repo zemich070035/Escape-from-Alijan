@@ -4,8 +4,12 @@ using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.UI;
 
+public enum GraphicLevels { High, Normal, Low }
+
 public class OptionsValuesManager : MonoBehaviour
 {
+    public static GraphicLevels GraphicLevel = GraphicLevels.Low;
+    
     public float CameraSensivity => sensivitySlider.value;
     
     [SerializeField] private AudioMixer _masterMixer;
@@ -37,5 +41,21 @@ public class OptionsValuesManager : MonoBehaviour
             masterMixer.SetFloat("Music", -80f);
         else
             masterMixer.SetFloat("Music", musicVolumeSlider.value);
+    }
+
+    public void SetGraphicsSettings(int graphicsNum)
+    {
+        switch (graphicsNum)
+        {
+            case 0:
+                GraphicLevel = GraphicLevels.Low; 
+                break;
+            case 1:
+                GraphicLevel = GraphicLevels.Normal;
+                break;
+            case 2:
+                GraphicLevel = GraphicLevels.High;
+                break;
+        }
     }
 }

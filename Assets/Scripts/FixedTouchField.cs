@@ -43,7 +43,7 @@ public class FixedTouchField : MonoBehaviour , IPointerDownHandler, IPointerUpHa
 
         if (Pressed)
         {
-            TouchDist = inputs.Inputs.MouseDelta.ReadValue<Vector2>();
+            TouchDist = inputs.Inputs.TouchDelta.ReadValue<Vector2>();
         }
         else
         {

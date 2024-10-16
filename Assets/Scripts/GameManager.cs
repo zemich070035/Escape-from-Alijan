@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.Rendering.PostProcessing;
 using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
@@ -13,12 +14,30 @@ public class GameManager : MonoBehaviour
     [SerializeField] private Transform[] presets;
     private Transform[] lastingPresets;
 
+    [SerializeField] private PostProcessVolume volume;
+    private MotionBlur mb;
+    private AutoExposure ae;
+    private ColorGrading cg;
+    private Vignette v;
+    private AmbientOcclusion ao;
+
+    private void Awake()
+    {
+        volume.profile.TryGetSettings(out mb);
+        volume.profile.TryGetSettings(out ae);
+        volume.profile.TryGetSettings(out cg);
+        volume.profile.TryGetSettings(out v);
+        volume.profile.TryGetSettings(out ao);
+    }
+
     private void Start()
     {
         Bowl.KeySpawned = false;
         
         lastingPresets = presets;
 
+        SetGraphics();
+        
         SpawnItems();
     }
     
@@ -50,5 +69,35 @@ public class GameManager : MonoBehaviour
         var presetArray = new Transform[] { preset };
 
         lastingPresets = lastingPresets.Except(presetArray).ToArray();
+    }
+
+    private void SetGraphics()
+    {
+        switch (OptionsValuesManager.GraphicLevel)
+        {
+            case GraphicLevels.High:
+                mb.active = true;
+                ae.active = true;
+                cg.active = true;
+                ao.active = true;
+                v.active = true;
+                break;
+
+            case GraphicLevels.Normal:
+                mb.active = false;
+                ae.active = true;
+                cg.active = true;
+                ao.active = true;
+                v.active = true;
+                break;
+
+            case GraphicLevels.Low:
+                mb.active = false;
+                ae.active = true;
+                cg.active = true;
+                ao.active = false;
+                v.active = true;
+                break;
+        }
     }
 }

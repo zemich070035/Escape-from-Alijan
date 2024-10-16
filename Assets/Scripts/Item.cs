@@ -102,7 +102,7 @@ public class Item : MonoBehaviour, IInteractable
 
     private void OnCollisionEnter(Collision collision)
     {
-        Debug.Log(collision.gameObject.tag == "Floor");
+        //Debug.Log(collision.gameObject.tag == "Floor");
         
         if (collision.gameObject.tag == "Floor" && PlayerControl.CurrentItemType != ItemType && canBeLoud)
         {

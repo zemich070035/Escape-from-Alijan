@@ -88,11 +88,14 @@ public class PlayerControl : MonoBehaviour
     {
         if (!blocked)
         {
-            if (Input.GetKeyDown(KeyCode.C))
-                Crouch();
+            if (keyboardControls)
+            {
+                if (Input.GetKeyDown(KeyCode.C))
+                    Crouch();
 
-            if (Input.GetKeyDown(KeyCode.G))
-                CurrentItem?.Drop();
+                if (Input.GetKeyDown(KeyCode.G))
+                    CurrentItem?.Drop();
+            }
 
             if (crouching)
             {

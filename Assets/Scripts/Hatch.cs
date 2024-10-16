@@ -43,10 +43,4 @@ public class Hatch : MonoBehaviour, IInteractable
             opened = true;
         }
     }
-
-    private void Update()
-    {
-        if (Input.GetKeyUp(KeyCode.R))
-            opened = true;
-    }
 }

@@ -231,9 +231,6 @@ public class Enemy : MonoBehaviour
             head.transform.rotation = transform.rotation;
         else if (isKilling)
             head.transform.LookAt(killCamera.transform.position);
-
-        if (Input.GetKeyDown(KeyCode.R))
-            CurrentMode = EnemyMode.Checking;
     }
 
     //public void OnSightExited()

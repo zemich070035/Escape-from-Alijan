@@ -37,10 +37,11 @@ public class Interactor : MonoBehaviour
         itemName.enabled = false;
         interactButton.color = interactButtonDisabledColor;
 
-        if (Input.GetKeyDown(KeyCode.E))
-        {
-            TryToInteract();
-        }
+        if (PlayerControl.keyboardControls)
+            if (Input.GetKeyDown(KeyCode.E))
+            {
+                TryToInteract();
+            }
     }
 
     private void LateUpdate()

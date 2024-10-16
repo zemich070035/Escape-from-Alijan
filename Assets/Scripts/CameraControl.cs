@@ -4,6 +4,8 @@ using UnityEngine;
 
 public class CameraControl : MonoBehaviour
 {
+    private PlayerInputActions inputActions;
+    
     public float sensivity;
     private const float maxYAngle = 90f;
     public static bool blocked = false;
@@ -13,16 +15,16 @@ public class CameraControl : MonoBehaviour
 
     public Vector2 LockAxis;
 
-    private CharacterController owner;
+    [SerializeField] private CharacterController owner;
+
+    private void Awake()
+    {
+        inputActions = new PlayerInputActions();
+    }
 
     private void Start()
     {
-        if (!PlayerControl.keyboardControls)
-            sensivity = 0.5f;
-        else
-            sensivity = 2f;
-
-        owner = transform.parent.gameObject.GetComponent<CharacterController>();
+        sensivity = OptionsValuesManager.instance.CameraSensivity;
     }
 
     private void Update()
@@ -48,17 +50,29 @@ public class CameraControl : MonoBehaviour
             {
                 transform.localPosition = new Vector3(0f, owner.height / 3f, 0f);
 
-                float XMove = LockAxis.x;
-                float YMove = LockAxis.y;
+                //var inputLook = inputActions.CameraSensorControl.Swipe.ReadValue<Vector2>();
+                
+                rotationX = LockAxis.x;
+                rotationY = LockAxis.y;
 
-                transform.parent.Rotate(Vector3.up * XMove * sensivity);
+                transform.parent.Rotate(Vector3.up * rotationX * sensivity);
 
-                rotationX += XMove * sensivity;
-                rotationY -= YMove * sensivity;
-                rotationY = Mathf.Clamp(rotationY, -maxYAngle, maxYAngle);
+                rotationX += rotationX * sensivity;
+                rotationY -= rotationY * sensivity;
+                rotationY = Mathf.Clamp(this.rotationY, -maxYAngle, maxYAngle);
 
-                transform.rotation = Quaternion.Euler(rotationY, rotationX, 0f);
+                transform.rotation = Quaternion.Euler(this.rotationY, this.rotationX, 0f);
             }
         }
+    }
+
+    private void OnEnable()
+    {
+        inputActions.Enable();
+    }
+
+    private void OnDisable()
+    {
+        inputActions.Disable();
     }
 }

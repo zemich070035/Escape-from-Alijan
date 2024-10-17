@@ -386,14 +386,7 @@ public class Enemy : MonoBehaviour
 
     public IEnumerator BlackScreenCoroutine()
     {
-        float timer = 0f;
-        
-        while (timer < 2f)
-        {
-            timer += Time.deltaTime;
-        }
-        
-        yield return new WaitForSeconds(2f);
+        yield return new WaitForSeconds(4f);
 
         blackScreen.enabled = true;
         

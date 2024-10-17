@@ -18,6 +18,8 @@ public class FixedTouchField : MonoBehaviour, IPointerDownHandler, IPointerUpHan
     protected int PointerId;
     [HideInInspector]
     public bool Pressed;
+    [HideInInspector]
+    public Finger CurrentFinger;
 
     private void Awake()
     {
@@ -87,11 +89,20 @@ public class FixedTouchField : MonoBehaviour, IPointerDownHandler, IPointerUpHan
     public void OnPointerUp(PointerEventData eventData)
     {
         Pressed = false;
+
+        CurrentFinger = null;
     }
 
     public void OnFingerDown(Finger finger)
     {
-        PointerId = finger.index;
-        PointerOld = finger.screenPosition;
+        if (finger != CurrentFinger)
+        {
+            PointerId = finger.index;
+            PointerOld = finger.screenPosition;
+
+            CurrentFinger = finger;
+
+            Debug.Log("New finger");
+        }
     }
 }

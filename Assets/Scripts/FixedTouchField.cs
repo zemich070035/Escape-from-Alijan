@@ -2,8 +2,11 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem.EnhancedTouch;
+using UnityEngine.UIElements;
+using EnhancedTouch = UnityEngine.InputSystem.EnhancedTouch;
 
-public class FixedTouchField : MonoBehaviour , IPointerDownHandler, IPointerUpHandler
+public class FixedTouchField : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
 {
     private MouseInputs inputs;
     
@@ -18,37 +21,41 @@ public class FixedTouchField : MonoBehaviour , IPointerDownHandler, IPointerUpHa
 
     private void Awake()
     {
+        EnhancedTouch.EnhancedTouchSupport.Enable();
+        
         inputs = new MouseInputs();
     }
 
     void Update()
     {
-        //    if (Pressed)
-        //    {
-        //        if (PointerId >= 0 && PointerId < Input.touches.Length)
-        //        {
-        //            TouchDist = Input.touches[PointerId].position - PointerOld;
-        //            PointerOld = Input.touches[PointerId].position;
-        //        }
-        //        else
-        //        {
-        //            TouchDist = new Vector2(Input.mousePosition.x, Input.mousePosition.y) - PointerOld;
-        //            PointerOld = Input.mousePosition;
-        //        }
-        //    }
-        //    else
-        //    {
-        //        TouchDist = new Vector2();
-        //    }
-
         if (Pressed)
         {
-            TouchDist = inputs.Inputs.TouchDelta.ReadValue<Vector2>();
+            var activeFingers = EnhancedTouch.Touch.activeFingers;
+            
+            if (PointerId >= 0 && PointerId < EnhancedTouch.Touch.activeFingers.Count)
+            {
+                TouchDist = EnhancedTouch.Touch.activeFingers[PointerId].screenPosition - PointerOld;
+                PointerOld = EnhancedTouch.Touch.activeFingers[PointerId].screenPosition;
+            }
+            else
+            {
+                TouchDist = EnhancedTouch.Touch.activeFingers[PointerId].screenPosition - PointerOld;
+                PointerOld = EnhancedTouch.Touch.activeFingers[PointerId].screenPosition;
+            }
         }
         else
         {
             TouchDist = new Vector2();
         }
+
+        //if (Pressed)
+        //{
+        //    TouchDist = inputs.Inputs.TouchDelta.ReadValue<Vector2>();
+        //}
+        //else
+        //{
+        //    TouchDist = new Vector2();
+        //}
 
         Debug.Log(Pressed);
         Debug.Log(TouchDist);
@@ -56,23 +63,35 @@ public class FixedTouchField : MonoBehaviour , IPointerDownHandler, IPointerUpHa
 
     private void OnEnable()
     {
+        TouchSimulation.Enable();
+
+        EnhancedTouch.Touch.onFingerDown += OnFingerDown;
+
         inputs.Enable();
     }
 
     private void OnDisable()
     {
+        TouchSimulation.Disable();
+
+        EnhancedTouch.Touch.onFingerDown -= OnFingerDown;
+
         inputs.Disable();
     }
 
     public void OnPointerDown(PointerEventData eventData)
     {
         Pressed = true;
-        PointerId = eventData.pointerId;
-        PointerOld = eventData.position;
     }
 
     public void OnPointerUp(PointerEventData eventData)
     {
         Pressed = false;
+    }
+
+    public void OnFingerDown(Finger finger)
+    {
+        PointerId = finger.index;
+        PointerOld = finger.screenPosition;
     }
 }

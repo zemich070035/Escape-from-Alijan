@@ -9,6 +9,7 @@ TagManager:
   - ItemPos
   - Floor
   - Enemy
+  - Panel
   layers:
   - Default
   - TransparentFX

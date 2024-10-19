@@ -13,7 +13,12 @@ public class Bowl : MonoBehaviour, IInteractable
     public static bool KeySpawned;
     [SerializeField] private GameObject key;
     public static float SpawnKeyTimer { get; private set; } = 5f;
-    
+
+    private void Start()
+    {
+        KeySpawned = false;
+    }
+
     public void Interact()
     {
         if (bowlItems.Contains(PlayerControl.CurrentItemType))

@@ -35,8 +35,8 @@ public class CameraControl : MonoBehaviour
             {
                 transform.localPosition = new Vector3(0f, owner.height / 3f, 0f);
 
-                var mouseX = Input.GetAxis("Mouse X");
-                var mouseY = Input.GetAxis("Mouse Y");
+                var mouseX = inputs.Inputs.MouseDelta.ReadValue<Vector2>().x;
+                var mouseY = inputs.Inputs.MouseDelta.ReadValue<Vector2>().y;
 
                 transform.parent.Rotate(Vector3.up * mouseX * sensivity);
 

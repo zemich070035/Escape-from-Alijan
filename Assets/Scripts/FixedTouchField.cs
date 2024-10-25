@@ -43,23 +43,11 @@ public class FixedTouchField : MonoBehaviour/*, IPointerDownHandler, IPointerUpH
         {
             TouchDist = EnhancedTouch.Touch.activeTouches[FingerId].screenPosition - FingerOld;
             FingerOld = EnhancedTouch.Touch.activeTouches[FingerId].screenPosition;
-
-            //FingerIdText.text = "FingerId pos: " + EnhancedTouch.Touch.activeTouches[FingerId].screenPosition;
-            //FingerOldText.text = "FingerOld pos: " + FingerOld;
-
-            //Debug.Log(EnhancedTouch.Touch.activeTouches.Count);
-            //Debug.Log(CurrentFinger.index);
         }
         else
         {
             TouchDist = new Vector2();
         }
-
-        //ActiveFingersText.text = "Active fingers: " + EnhancedTouch.Touch.activeFingers.Count;
-        //ActiveTouchesText.text = "Active touches: " + EnhancedTouch.Touch.activeTouches.Count;
-        //Debug.Log(Pressed);
-        //Debug.Log(TouchDist);
-        //Debug.Log(EnhancedTouch.Touch.activeFingers);
     }
 
     private void OnEnable()

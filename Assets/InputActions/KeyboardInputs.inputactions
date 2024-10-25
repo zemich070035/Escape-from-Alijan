@@ -1,0 +1,34 @@
+{
+    "name": "KeyboardInputs",
+    "maps": [
+        {
+            "name": "Inputs",
+            "id": "e002ee91-02d2-4286-b90e-452feabcaf09",
+            "actions": [
+                {
+                    "name": "New action",
+                    "type": "Button",
+                    "id": "73325356-a6d8-402e-8c19-097c94bcbf67",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "49b339b4-fd19-4500-861e-397d0477aff4",
+                    "path": "",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "New action",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        }
+    ],
+    "controlSchemes": []
+}

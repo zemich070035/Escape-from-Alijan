@@ -47,8 +47,8 @@ public class PlayerControl : MonoBehaviour
     public static bool keyboardControls;
 
     private float currentSpeed;
-    [SerializeField] private float normalSpeed;
     private float crouchSpeed;
+    [SerializeField] private float normalSpeed;
     [SerializeField] private float toCrouchSpeed;
     [SerializeField] private float crouchSpeedMultiplier;
 
@@ -60,7 +60,12 @@ public class PlayerControl : MonoBehaviour
     private float horizontalInput;
     private float verticalInput;
 
-    private bool crouching = false;
+    [HideInInspector] public bool crouching = false;
+
+    private void Awake()
+    {
+        
+    }
 
     private void Start()
     {
@@ -118,8 +123,8 @@ public class PlayerControl : MonoBehaviour
 
             if (keyboardControls)
             {
-                horizontalInput = Input.GetAxis("Horizontal");
-                verticalInput = Input.GetAxis("Vertical");
+                horizontalInput = Input.GetAxis("");
+                verticalInput = Input.GetAxis("");
 
                 Vector3 moveDirection = transform.forward * verticalInput + transform.right * horizontalInput;
 

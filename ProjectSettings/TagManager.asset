@@ -10,6 +10,7 @@ TagManager:
   - Floor
   - Enemy
   - Panel
+  - VisibleThroughEnviroment
   layers:
   - Default
   - TransparentFX

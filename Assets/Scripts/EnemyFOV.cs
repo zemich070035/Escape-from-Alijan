@@ -25,7 +25,11 @@ public class EnemyFOV : MonoBehaviour
         
         if (isInSightArea == true && !blocked)
         {
-            if (!Physics.Linecast(ownerScript.head.transform.position, ownerScript.playerPositionOnHead, 1 << 6))
+            if (!Physics.Linecast(ownerScript.head.transform.position, ownerScript.playerPositionOnHead, out var hit, 1 << 6))
+            {
+                ownerScript.CanSeePlayer = true;
+            }
+            else if (hit.collider.gameObject.tag == "VisibleThroughEnviroment")
             {
                 ownerScript.CanSeePlayer = true;
             }

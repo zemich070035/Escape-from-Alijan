@@ -9375,10 +9375,6 @@ MonoBehaviour:
   FingerOld: {x: 0, y: 0}
   Pressed: 0
   PlayerCamera: {fileID: 2061933909}
-  FingerIdText: {fileID: 2015470381}
-  FingerOldText: {fileID: 1248764777}
-  ActiveFingersText: {fileID: 1332529172}
-  ActiveTouchesText: {fileID: 1037557579}
 --- !u!114 &153281115
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -22419,6 +22415,11 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 9155992759426265944, guid: 1499ac988362a6447ac70d0cc580e01f,
+        type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -25580,7 +25581,7 @@ GameObject:
   - component: {fileID: 393083394}
   - component: {fileID: 393083393}
   - component: {fileID: 393083392}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cube (5)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -37643,7 +37644,7 @@ GameObject:
   - component: {fileID: 515681478}
   - component: {fileID: 515681477}
   - component: {fileID: 515681476}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cube (8)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -41986,6 +41987,11 @@ PrefabInstance:
       propertyPath: m_Materials.Array.data[0]
       value: 
       objectReference: {fileID: 2100000, guid: e82348ca3f26c054998772350bfe806f, type: 2}
+    - target: {fileID: 1475744549208411730, guid: 142b678ffacadf64993a311407131ba4,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2055815569708637919, guid: 142b678ffacadf64993a311407131ba4,
         type: 3}
       propertyPath: m_Mesh
@@ -45743,7 +45749,7 @@ GameObject:
   - component: {fileID: 625508640}
   - component: {fileID: 625508639}
   - component: {fileID: 625508638}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cube (9)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -48548,9 +48554,9 @@ GameObject:
   - component: {fileID: 676761588}
   - component: {fileID: 676761587}
   - component: {fileID: 676761586}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cube (10)
-  m_TagString: Untagged
+  m_TagString: VisibleThroughEnviroment
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -56199,9 +56205,9 @@ GameObject:
   - component: {fileID: 796448982}
   - component: {fileID: 796448981}
   - component: {fileID: 796448980}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cube (12)
-  m_TagString: Untagged
+  m_TagString: VisibleThroughEnviroment
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -83745,9 +83751,9 @@ GameObject:
   - component: {fileID: 1313076174}
   - component: {fileID: 1313076173}
   - component: {fileID: 1313076172}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cube (13)
-  m_TagString: Untagged
+  m_TagString: VisibleThroughEnviroment
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -90143,7 +90149,7 @@ GameObject:
   - component: {fileID: 1380267623}
   - component: {fileID: 1380267622}
   - component: {fileID: 1380267621}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cube (7)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -91923,9 +91929,9 @@ GameObject:
   - component: {fileID: 1403741477}
   - component: {fileID: 1403741476}
   - component: {fileID: 1403741475}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cube (11)
-  m_TagString: Untagged
+  m_TagString: VisibleThroughEnviroment
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -102509,7 +102515,7 @@ PrefabInstance:
     - target: {fileID: -8679921383154817045, guid: cb73ad5f1164ce149928e3f86166f322,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: -3.06
+      value: -2
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: cb73ad5f1164ce149928e3f86166f322,
         type: 3}
@@ -102570,6 +102576,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Layer
       value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: cb73ad5f1164ce149928e3f86166f322,
+        type: 3}
+      propertyPath: m_TagString
+      value: VisibleThroughEnviroment
       objectReference: {fileID: 0}
     - target: {fileID: 1151388028547126963, guid: cb73ad5f1164ce149928e3f86166f322,
         type: 3}
@@ -127239,7 +127250,7 @@ PrefabInstance:
     - target: {fileID: 4008361574471664286, guid: 215b5566f4cac264aa04d0865407cc06,
         type: 3}
       propertyPath: _keyboardControls
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4008361574471664286, guid: 215b5566f4cac264aa04d0865407cc06,
         type: 3}
@@ -131918,7 +131929,7 @@ GameObject:
   - component: {fileID: 2145177073}
   - component: {fileID: 2145177072}
   - component: {fileID: 2145177071}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cube (6)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -132286,6 +132297,11 @@ PrefabInstance:
       propertyPath: m_Materials.Array.data[0]
       value: 
       objectReference: {fileID: 2100000, guid: e82348ca3f26c054998772350bfe806f, type: 2}
+    - target: {fileID: 1475744549208411730, guid: 142b678ffacadf64993a311407131ba4,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2055815569708637919, guid: 142b678ffacadf64993a311407131ba4,
         type: 3}
       propertyPath: m_Mesh

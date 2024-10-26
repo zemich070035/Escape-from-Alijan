@@ -17,6 +17,8 @@ public class Bowl : MonoBehaviour, IInteractable
     private void Start()
     {
         KeySpawned = false;
+        itemsInBowl = new List<GameObject>();
+        itemsInBowlCount = 0;
     }
 
     public void Interact()
@@ -43,13 +45,13 @@ public class Bowl : MonoBehaviour, IInteractable
 
     public void SpawnKey()
     {
+        Debug.Log("spawning key");
+        
         if (!KeySpawned)
         {
             foreach (var i in itemsInBowl)
             {
-                i.GetComponent<Collider>().enabled = false;
-
-                i.GetComponent<Renderer>().enabled = false;
+                Destroy(i);
             }
 
             Instantiate(key, transform.position + Vector3.up, Quaternion.Euler(key.GetComponent<Item>().specialRotation));

@@ -9,8 +9,6 @@ using EnhancedTouch = UnityEngine.InputSystem.EnhancedTouch;
 
 public class FixedTouchField : MonoBehaviour/*, IPointerDownHandler, IPointerUpHandler*/
 {
-    private MouseInputs inputs;
-    
     [HideInInspector]
     public Vector2 TouchDist;
     [HideInInspector]
@@ -91,14 +89,14 @@ public class FixedTouchField : MonoBehaviour/*, IPointerDownHandler, IPointerUpH
             FingerId = finger.index;
             FingerOld = finger.screenPosition;
 
-            Debug.Log("New finger");
+            //Debug.Log("New finger");
         }
     }
 
     public void OnFingerUp(Finger finger)
     {
-        Debug.Log(finger.index);
-        Debug.Log(finger == CurrentFinger);
+        //Debug.Log(finger.index);
+        //Debug.Log(finger == CurrentFinger);
 
         //Debug.Log(EnhancedTouch.Touch.activeTouches.Count);
 

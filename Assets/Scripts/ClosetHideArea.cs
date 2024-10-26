@@ -7,7 +7,6 @@ public class CloseHideArea : MonoBehaviour
 {
     private Enemy enemy;
     [SerializeField] private Door closetDoor;
-    private bool playerIsInCloset;
 
     private void OnTriggerEnter(Collider other)
     {

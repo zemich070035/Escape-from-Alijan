@@ -17,6 +17,7 @@ public class Item : MonoBehaviour, IInteractable
 
     [SerializeField] private bool loudFall;
     private bool canBeLoud = false;
+    private bool soundCanBePlayed;
 
     [SerializeField] public bool randomSpawning;
     [SerializeField] private Transform spawnPoint;
@@ -108,7 +109,7 @@ public class Item : MonoBehaviour, IInteractable
         {
             Debug.Log("Dropped!");
 
-            if (!enemy.isKilling && (enemy.CurrentMode != EnemyMode.Chasing || enemy.CurrentMode != EnemyMode.Checking))
+            if (!enemy.isKilling && enemy.CurrentMode != EnemyMode.Chasing && enemy.CurrentMode != EnemyMode.Checking)
             {
                 enemy.GetComponent<NavMeshAgent>().autoBraking = true;
 
@@ -116,13 +117,14 @@ public class Item : MonoBehaviour, IInteractable
                 enemy.StartCoroutine("CheckingSoundCoroutine", collision.GetContact(collision.contacts.Length - 1).point);
             }
 
-            AudioSource.PlayClipAtPoint(fallingSound, collision.GetContact(collision.contacts.Length - 1).point);
-        }   
-    }
+            if (soundCanBePlayed)
+            {
+                AudioSource.PlayClipAtPoint(fallingSound, collision.GetContact(collision.contacts.Length - 1).point);
 
-    public void SpawnOnPreset()
-    {
-        transform.position = spawnPoint.position;
+                soundCanBePlayed = false;
+                StartCoroutine("SoundOverlapHandlerCoroutine", fallingSound);
+            }
+        }   
     }
 
     private IEnumerator LoudSpawnCoroutine()
@@ -135,6 +137,13 @@ public class Item : MonoBehaviour, IInteractable
 
             canBeLoud = true;
         }
+    }
+
+    private IEnumerator SoundOverlapHandlerCoroutine(AudioClip clip)
+    {
+        yield return new WaitForSeconds(clip.length);
+
+        soundCanBePlayed = true;
     }
 
     protected virtual void Start()
@@ -151,22 +160,5 @@ public class Item : MonoBehaviour, IInteractable
 
         //if (randomSpawning)
         //    GameManager.RandomSpawningItems.Add(GetComponent<Item>());
-    }
-
-    private void OnDestroy()
-    {
-        Debug.Log("Destroyed " + ItemType);
-    }
-
-    private void Update()
-    {
-        if (PlayerControl.CurrentItem == GetComponent<Item>())
-        {
-            transform.localPosition = carryingPosition;
-            transform.localRotation = Quaternion.Euler(carryingRotation);
-        }
-
-        //
-        //(canDrop);
     }
 }

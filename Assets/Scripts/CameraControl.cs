@@ -4,8 +4,6 @@ using UnityEngine;
 
 public class CameraControl : MonoBehaviour
 {
-    private MouseInputs inputs;
-    
     public float sensivity;
     private const float maxYAngle = 90f;
     public static bool blocked = false;
@@ -16,11 +14,6 @@ public class CameraControl : MonoBehaviour
     public Vector2 LockAxis;
 
     [SerializeField] private CharacterController owner;
-
-    private void Awake()
-    {
-        inputs = new MouseInputs();
-    }
 
     private void Start()
     {
@@ -35,8 +28,8 @@ public class CameraControl : MonoBehaviour
             {
                 transform.localPosition = new Vector3(0f, owner.height / 3f, 0f);
 
-                var mouseX = inputs.Inputs.MouseDelta.ReadValue<Vector2>().x;
-                var mouseY = inputs.Inputs.MouseDelta.ReadValue<Vector2>().y;
+                var mouseX = Input.GetAxis("Mouse X");
+                var mouseY = Input.GetAxis("Mouse Y");
 
                 transform.parent.Rotate(Vector3.up * mouseX * sensivity);
 

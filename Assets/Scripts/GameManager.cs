@@ -9,8 +9,7 @@ public class GameManager : MonoBehaviour
 {
     [SerializeField] private Item testItem;
 
-    //public static List<Item> RandomSpawningItems = new List<Item>();
-    [SerializeField] private Item[] RandomSpawningItems;
+    [SerializeField] private GameObject[] RandomSpawningItems;
     [SerializeField] private Transform[] presets;
     private Transform[] lastingPresets;
 
@@ -48,6 +47,9 @@ public class GameManager : MonoBehaviour
 
     private void SpawnItems()
     {
+        ShuffleArray(presets);
+        ShuffleArray(RandomSpawningItems);
+        
         lastingPresets = presets;
 
         foreach (var item in RandomSpawningItems)
@@ -56,19 +58,14 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    private void SpawnItem(Item item)
+    private void SpawnItem(GameObject item)
     {
-        Instantiate(item);
-        
-        var probablePresets = lastingPresets.Except(item.exludePresets).ToArray();
+        var probablePresets = lastingPresets.Except(item.GetComponent<Item>().exludePresets).ToArray();
         var preset = probablePresets[Random.Range(0, probablePresets.Length)];
 
-        item.transform.position = preset.position;
-        item.transform.rotation = preset.rotation;
+        Instantiate(item, preset.transform.position, preset.transform.rotation);
 
-        var presetArray = new Transform[] { preset };
-
-        lastingPresets = lastingPresets.Except(presetArray).ToArray();
+        lastingPresets = lastingPresets.Except(new Transform[] { preset }).ToArray();
     }
 
     private void SetGraphics()
@@ -98,6 +95,27 @@ public class GameManager : MonoBehaviour
                 ao.active = false;
                 v.active = true;
                 break;
+        }
+    }
+
+    void ShuffleArray(GameObject[] array)
+    {
+        for (int item = 0; item < array.Length; item++)
+        {
+            var tmp = array[item];
+            int random = Random.Range(item, array.Length);
+            array[item] = array[random];
+            array[random] = tmp;
+        }
+    }
+    void ShuffleArray(Transform[] array)
+    {
+        for (int item = 0; item < array.Length; item++)
+        {
+            var tmp = array[item];
+            int random = Random.Range(item, array.Length);
+            array[item] = array[random];
+            array[random] = tmp;
         }
     }
 }

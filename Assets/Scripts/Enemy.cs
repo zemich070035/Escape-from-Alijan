@@ -2,10 +2,7 @@ using System.Collections;
 using System;
 using UnityEngine;
 using UnityEngine.AI;
-using UnityEngine.Events;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
-using static UnityEngine.EventSystems.EventTrigger;
 
 public enum AnimationState { Walking, Idle, Kill }
 

@@ -24,6 +24,8 @@ public class MainDoor : MonoBehaviour, IInteractable
 
     private void Start()
     {
+        locks = 3;
+        
         enemy = GameObject.FindGameObjectWithTag("Enemy").GetComponent<Enemy>();
         player = GameObject.FindGameObjectWithTag("Player");
     }

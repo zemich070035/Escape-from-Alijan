@@ -64,15 +64,13 @@ public class PlayerControl : MonoBehaviour
 
     private void Awake()
     {
-        
+        keyboardControls = _keyboardControls;
     }
 
     private void Start()
     {
         if (keyboardControls)
             Cursor.lockState = CursorLockMode.Locked;
-        
-        keyboardControls = _keyboardControls;
         
         dropButton = dropButtonInInspector;
         
@@ -123,8 +121,8 @@ public class PlayerControl : MonoBehaviour
 
             if (keyboardControls)
             {
-                horizontalInput = Input.GetAxis("");
-                verticalInput = Input.GetAxis("");
+                horizontalInput = Input.GetAxis("Horizontal");
+                verticalInput = Input.GetAxis("Vertical");
 
                 Vector3 moveDirection = transform.forward * verticalInput + transform.right * horizontalInput;
 

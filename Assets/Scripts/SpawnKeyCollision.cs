@@ -1,14 +1,10 @@
 using System.Collections;
-using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Events;
 
 public class SpawnKeyCollision : MonoBehaviour
 {
     [SerializeField] public UnityEvent SpawnKeyEvent;
-
-    [SerializeField] private Bowl bowl;
 
     private IEnumerator SpawnKeyTimer()
     {
@@ -29,6 +25,11 @@ public class SpawnKeyCollision : MonoBehaviour
         Debug.Log("Exit");
 
         if (Bowl.itemsInBowlCount == 3 && Bowl.KeySpawned == false)
+        {
             StartCoroutine("SpawnKeyTimer");
+
+            Debug.Log("check passed");
+        }
+            
     }
 }

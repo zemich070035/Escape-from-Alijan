@@ -52,6 +52,7 @@ public class FixedTouchField : MonoBehaviour/*, IPointerDownHandler, IPointerUpH
     {
         TouchSimulation.Enable();
 
+        //EnhancedTouch.Touch.onFingerMove += OnFingerMove;
         EnhancedTouch.Touch.onFingerDown += OnFingerDown;
         EnhancedTouch.Touch.onFingerUp += OnFingerUp;
     }
@@ -60,8 +61,9 @@ public class FixedTouchField : MonoBehaviour/*, IPointerDownHandler, IPointerUpH
     {
         TouchSimulation.Disable();
 
+        //EnhancedTouch.Touch.onFingerMove -= OnFingerMove;
         EnhancedTouch.Touch.onFingerDown -= OnFingerDown;
-        EnhancedTouch.Touch.onFingerUp += OnFingerUp;
+        EnhancedTouch.Touch.onFingerUp -= OnFingerUp;
     }
 
     //public void OnPointerDown(PointerEventData eventData)
@@ -79,15 +81,15 @@ public class FixedTouchField : MonoBehaviour/*, IPointerDownHandler, IPointerUpH
     public void OnFingerDown(Finger finger)
     {
         Debug.Log(finger.index);
-        
+
         if (EnhancedTouch.Touch.activeTouches[finger.index].screenPosition.x > Screen.currentResolution.width / 2 && Pressed == false)
         {
             CurrentFinger = finger;
-            
-            Pressed = true;
-            
-            FingerId = finger.index;
-            FingerOld = finger.screenPosition;
+
+            //Pressed = true;
+
+            //FingerId = finger.index;
+            //FingerOld = finger.screenPosition;
 
             //Debug.Log("New finger");
         }
@@ -104,5 +106,11 @@ public class FixedTouchField : MonoBehaviour/*, IPointerDownHandler, IPointerUpH
             Pressed = false;
         else
             FingerId = CurrentFinger.index;
+    }
+
+    public void OnFingerMove(Finger finger)
+    {
+        if (CurrentFinger == finger)
+            Debug.Log("Moving!");
     }
 }

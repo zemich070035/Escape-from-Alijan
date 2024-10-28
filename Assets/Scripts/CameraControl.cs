@@ -17,7 +17,10 @@ public class CameraControl : MonoBehaviour
 
     private void Start()
     {
-        sensivity = OptionsValuesManager.instance.CameraSensivity;
+        if (OptionsValuesManager.instance != null)
+            sensivity = OptionsValuesManager.instance.CameraSensivity;
+        else
+            sensivity = 5f;
     }
 
     private void Update()

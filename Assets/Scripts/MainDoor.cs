@@ -62,6 +62,8 @@ public class MainDoor : MonoBehaviour, IInteractable
     
     private IEnumerator ShowData()
     {
+        Enemy.isPlayerHiding = true;
+
         enemy.StartCoroutine("BlackScreenCoroutine");
 
         yield return new WaitForSeconds(4f);

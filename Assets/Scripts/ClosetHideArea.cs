@@ -14,7 +14,7 @@ public class CloseHideArea : MonoBehaviour
         
         if (other.gameObject.layer == 3 && enemy.CurrentMode != EnemyMode.Chasing)
         {
-            StartCoroutine("WaitingForDoorToCloseCoroutine");
+            StartCoroutine("PlayerBehaviourInsideClosetCoroutine");
         }
     }
 
@@ -23,21 +23,17 @@ public class CloseHideArea : MonoBehaviour
         if (other.gameObject.layer == 3)
             Enemy.isPlayerHiding = false;
 
-        StopCoroutine("WaitingForDoorToCloseCoroutine");
+        StopCoroutine("PlayerBehaviourInsideClosetCoroutine");
     }
 
-    private IEnumerator WaitingForDoorToCloseCoroutine()
+    private IEnumerator PlayerBehaviourInsideClosetCoroutine()
     {
         while (true)
         {
             if (closetDoor.opened == false)
-            {
                 Enemy.isPlayerHiding = true;
-            }
             else
-            {
                 Enemy.isPlayerHiding = false;
-            }
 
             yield return null;
         }

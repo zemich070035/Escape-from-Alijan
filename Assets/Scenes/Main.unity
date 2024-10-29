@@ -53739,6 +53739,11 @@ PrefabInstance:
       propertyPath: waypoints.Array.data[5]
       value: 
       objectReference: {fileID: 522347701}
+    - target: {fileID: 3873516163259040606, guid: ac59ce965c6f9114d83f78b91035278d,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4923711998664859032, guid: ac59ce965c6f9114d83f78b91035278d,
         type: 3}
       propertyPath: m_Mesh
@@ -53758,6 +53763,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_IsActive
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6700135997839348226, guid: ac59ce965c6f9114d83f78b91035278d,
+        type: 3}
+      propertyPath: m_Layer
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 6707531650286758512, guid: ac59ce965c6f9114d83f78b91035278d,
         type: 3}
@@ -126784,6 +126794,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 95198102134607820, guid: 215b5566f4cac264aa04d0865407cc06,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 618759827364521908, guid: 215b5566f4cac264aa04d0865407cc06,
         type: 3}
       propertyPath: m_Layer
@@ -126807,7 +126822,7 @@ PrefabInstance:
     - target: {fileID: 4008361574471664286, guid: 215b5566f4cac264aa04d0865407cc06,
         type: 3}
       propertyPath: _keyboardControls
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4008361574471664286, guid: 215b5566f4cac264aa04d0865407cc06,
         type: 3}

@@ -10,13 +10,10 @@ public class EnemyFOV : MonoBehaviour
     private bool isInSightArea = false;
     [SerializeField] private Collider player;
     private Enemy ownerScript;
-    private Ray ray;
 
     private void Start()
     {
         ownerScript = owner.GetComponent<Enemy>();
-        
-        ray = new Ray(ownerScript.head.transform.position, ownerScript.playerPositionOnHead);
     }
 
     private void Update()

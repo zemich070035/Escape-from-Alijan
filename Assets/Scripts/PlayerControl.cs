@@ -144,7 +144,7 @@ public class PlayerControl : MonoBehaviour
             crouching = false;
     }
 
-    public void DropItem()
+    public static void DropItem()
     {
         CurrentItem?.Drop();
     }

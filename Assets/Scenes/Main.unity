@@ -3475,7 +3475,6 @@ MonoBehaviour:
   openingSound: {fileID: 0}
   rotateAxis: {x: 0, y: 1, z: 0}
   locked: 0
-  opened: 0
 --- !u!1 &60270751
 GameObject:
   m_ObjectHideFlags: 0
@@ -9319,7 +9318,6 @@ MonoBehaviour:
   openingSound: {fileID: 0}
   rotateAxis: {x: 0, y: 1, z: 0}
   locked: 0
-  opened: 0
 --- !u!1 &153281112
 GameObject:
   m_ObjectHideFlags: 0
@@ -19121,7 +19119,7 @@ MonoBehaviour:
   m_Center: {x: 0, y: 2, z: 0}
   m_LayerMask:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 4160
   m_UseGeometry: 1
   m_DefaultArea: 0
   m_GenerateLinks: 0
@@ -28164,7 +28162,6 @@ MonoBehaviour:
   openingSound: {fileID: 0}
   rotateAxis: {x: 0, y: 1, z: 0}
   locked: 0
-  opened: 0
 --- !u!1001 &422687073
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -41784,6 +41781,16 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 1845655352044002940, guid: 142b678ffacadf64993a311407131ba4,
+        type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1845655352044002940, guid: 142b678ffacadf64993a311407131ba4,
+        type: 3}
+      propertyPath: m_TagString
+      value: VisibleThroughEnviroment
+      objectReference: {fileID: 0}
     - target: {fileID: 2055815569708637919, guid: 142b678ffacadf64993a311407131ba4,
         type: 3}
       propertyPath: m_Mesh
@@ -41834,6 +41841,26 @@ PrefabInstance:
       propertyPath: m_Materials.Array.data[0]
       value: 
       objectReference: {fileID: 2100000, guid: e82348ca3f26c054998772350bfe806f, type: 2}
+    - target: {fileID: 3578353404202307791, guid: 142b678ffacadf64993a311407131ba4,
+        type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 3578353404202307791, guid: 142b678ffacadf64993a311407131ba4,
+        type: 3}
+      propertyPath: m_TagString
+      value: VisibleThroughEnviroment
+      objectReference: {fileID: 0}
+    - target: {fileID: 3595936005370321415, guid: 142b678ffacadf64993a311407131ba4,
+        type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 3595936005370321415, guid: 142b678ffacadf64993a311407131ba4,
+        type: 3}
+      propertyPath: m_TagString
+      value: VisibleThroughEnviroment
+      objectReference: {fileID: 0}
     - target: {fileID: 3827886577280126872, guid: 142b678ffacadf64993a311407131ba4,
         type: 3}
       propertyPath: m_Materials.Array.data[0]
@@ -41887,7 +41914,7 @@ PrefabInstance:
     - target: {fileID: 5199497485702007591, guid: 142b678ffacadf64993a311407131ba4,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: -2.9
+      value: -3.5
       objectReference: {fileID: 0}
     - target: {fileID: 5199497485702007591, guid: 142b678ffacadf64993a311407131ba4,
         type: 3}
@@ -41897,7 +41924,7 @@ PrefabInstance:
     - target: {fileID: 5199497485702007591, guid: 142b678ffacadf64993a311407131ba4,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: 25.48
+      value: 25.5
       objectReference: {fileID: 0}
     - target: {fileID: 5199497485702007591, guid: 142b678ffacadf64993a311407131ba4,
         type: 3}
@@ -41947,12 +41974,12 @@ PrefabInstance:
     - target: {fileID: 5229150272678449385, guid: 142b678ffacadf64993a311407131ba4,
         type: 3}
       propertyPath: maxAngleOpening
-      value: -270
+      value: 100
       objectReference: {fileID: 0}
     - target: {fileID: 5229150272678449385, guid: 142b678ffacadf64993a311407131ba4,
         type: 3}
       propertyPath: minAngleOpening
-      value: -180
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5329568383205878147, guid: 142b678ffacadf64993a311407131ba4,
         type: 3}
@@ -41964,6 +41991,16 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 455486275}
+    - target: {fileID: 5456729153153093632, guid: 142b678ffacadf64993a311407131ba4,
+        type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 5456729153153093632, guid: 142b678ffacadf64993a311407131ba4,
+        type: 3}
+      propertyPath: m_TagString
+      value: VisibleThroughEnviroment
+      objectReference: {fileID: 0}
     - target: {fileID: 5539511038012682894, guid: 142b678ffacadf64993a311407131ba4,
         type: 3}
       propertyPath: m_Mesh
@@ -41974,6 +42011,11 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 1098236391}
+    - target: {fileID: 5970446151844310608, guid: 142b678ffacadf64993a311407131ba4,
+        type: 3}
+      propertyPath: m_Center.z
+      value: -0.04
+      objectReference: {fileID: 0}
     - target: {fileID: 5970446151844310608, guid: 142b678ffacadf64993a311407131ba4,
         type: 3}
       propertyPath: m_ExcludeLayers.m_Bits
@@ -42049,6 +42091,16 @@ PrefabInstance:
       propertyPath: m_Materials.Array.data[0]
       value: 
       objectReference: {fileID: 2100000, guid: e82348ca3f26c054998772350bfe806f, type: 2}
+    - target: {fileID: 7472617289749163057, guid: 142b678ffacadf64993a311407131ba4,
+        type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 7472617289749163057, guid: 142b678ffacadf64993a311407131ba4,
+        type: 3}
+      propertyPath: m_TagString
+      value: VisibleThroughEnviroment
+      objectReference: {fileID: 0}
     - target: {fileID: 7478465833056235710, guid: 142b678ffacadf64993a311407131ba4,
         type: 3}
       propertyPath: m_Mesh
@@ -89090,7 +89142,6 @@ MonoBehaviour:
   openingSound: {fileID: 0}
   rotateAxis: {x: 0, y: 1, z: 0}
   locked: 0
-  opened: 0
 --- !u!4 &1372251914
 Transform:
   m_ObjectHideFlags: 0
@@ -94077,7 +94128,6 @@ MonoBehaviour:
   openingSound: {fileID: 8300000, guid: b72ed034d4ad76b4da9e53439853da69, type: 3}
   rotateAxis: {x: 0, y: 1, z: 0}
   locked: 0
-  opened: 0
 --- !u!65 &1441038367
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -124925,7 +124975,6 @@ MonoBehaviour:
   openingSound: {fileID: 8300000, guid: b72ed034d4ad76b4da9e53439853da69, type: 3}
   rotateAxis: {x: 0, y: 1, z: 0}
   locked: 0
-  opened: 0
 --- !u!4 &2012449693
 Transform:
   m_ObjectHideFlags: 0
@@ -125695,7 +125744,6 @@ MonoBehaviour:
   openingSound: {fileID: 8300000, guid: b72ed034d4ad76b4da9e53439853da69, type: 3}
   rotateAxis: {x: 0, y: 1, z: 0}
   locked: 0
-  opened: 0
 --- !u!4 &2026780262
 Transform:
   m_ObjectHideFlags: 0
@@ -131874,6 +131922,16 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 1845655352044002940, guid: 142b678ffacadf64993a311407131ba4,
+        type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1845655352044002940, guid: 142b678ffacadf64993a311407131ba4,
+        type: 3}
+      propertyPath: m_TagString
+      value: VisibleThroughEnviroment
+      objectReference: {fileID: 0}
     - target: {fileID: 2055815569708637919, guid: 142b678ffacadf64993a311407131ba4,
         type: 3}
       propertyPath: m_Mesh
@@ -131924,6 +131982,26 @@ PrefabInstance:
       propertyPath: m_Materials.Array.data[0]
       value: 
       objectReference: {fileID: 2100000, guid: e82348ca3f26c054998772350bfe806f, type: 2}
+    - target: {fileID: 3578353404202307791, guid: 142b678ffacadf64993a311407131ba4,
+        type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 3578353404202307791, guid: 142b678ffacadf64993a311407131ba4,
+        type: 3}
+      propertyPath: m_TagString
+      value: VisibleThroughEnviroment
+      objectReference: {fileID: 0}
+    - target: {fileID: 3595936005370321415, guid: 142b678ffacadf64993a311407131ba4,
+        type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 3595936005370321415, guid: 142b678ffacadf64993a311407131ba4,
+        type: 3}
+      propertyPath: m_TagString
+      value: VisibleThroughEnviroment
+      objectReference: {fileID: 0}
     - target: {fileID: 3827886577280126872, guid: 142b678ffacadf64993a311407131ba4,
         type: 3}
       propertyPath: m_Materials.Array.data[0]
@@ -131987,27 +132065,27 @@ PrefabInstance:
     - target: {fileID: 5199497485702007591, guid: 142b678ffacadf64993a311407131ba4,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: 23.125
+      value: 23
       objectReference: {fileID: 0}
     - target: {fileID: 5199497485702007591, guid: 142b678ffacadf64993a311407131ba4,
         type: 3}
       propertyPath: m_LocalRotation.w
-      value: 1
+      value: 0.9893233
       objectReference: {fileID: 0}
     - target: {fileID: 5199497485702007591, guid: 142b678ffacadf64993a311407131ba4,
         type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5199497485702007591, guid: 142b678ffacadf64993a311407131ba4,
         type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0
+      value: -0.14573775
       objectReference: {fileID: 0}
     - target: {fileID: 5199497485702007591, guid: 142b678ffacadf64993a311407131ba4,
         type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5199497485702007591, guid: 142b678ffacadf64993a311407131ba4,
         type: 3}
@@ -132017,7 +132095,7 @@ PrefabInstance:
     - target: {fileID: 5199497485702007591, guid: 142b678ffacadf64993a311407131ba4,
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
+      value: -16.76
       objectReference: {fileID: 0}
     - target: {fileID: 5199497485702007591, guid: 142b678ffacadf64993a311407131ba4,
         type: 3}
@@ -132044,6 +132122,16 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 139935472}
+    - target: {fileID: 5456729153153093632, guid: 142b678ffacadf64993a311407131ba4,
+        type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 5456729153153093632, guid: 142b678ffacadf64993a311407131ba4,
+        type: 3}
+      propertyPath: m_TagString
+      value: VisibleThroughEnviroment
+      objectReference: {fileID: 0}
     - target: {fileID: 5539511038012682894, guid: 142b678ffacadf64993a311407131ba4,
         type: 3}
       propertyPath: m_Mesh
@@ -132054,6 +132142,11 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 2059163251}
+    - target: {fileID: 5970446151844310608, guid: 142b678ffacadf64993a311407131ba4,
+        type: 3}
+      propertyPath: m_Center.z
+      value: -0.03
+      objectReference: {fileID: 0}
     - target: {fileID: 5970446151844310608, guid: 142b678ffacadf64993a311407131ba4,
         type: 3}
       propertyPath: m_ExcludeLayers.m_Bits
@@ -132129,6 +132222,16 @@ PrefabInstance:
       propertyPath: m_Materials.Array.data[0]
       value: 
       objectReference: {fileID: 2100000, guid: e82348ca3f26c054998772350bfe806f, type: 2}
+    - target: {fileID: 7472617289749163057, guid: 142b678ffacadf64993a311407131ba4,
+        type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 7472617289749163057, guid: 142b678ffacadf64993a311407131ba4,
+        type: 3}
+      propertyPath: m_TagString
+      value: VisibleThroughEnviroment
+      objectReference: {fileID: 0}
     - target: {fileID: 7478465833056235710, guid: 142b678ffacadf64993a311407131ba4,
         type: 3}
       propertyPath: m_Mesh

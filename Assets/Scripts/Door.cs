@@ -18,7 +18,21 @@ public class Door : MonoBehaviour, IInteractable
     public bool locked = false;
     private bool negative;
 
-    public bool opened = false;
+    public bool doorIsOpened { get; private set; }    
+    private bool _opened;
+    public bool opened
+    {
+        get
+        {
+            return _opened;
+        }
+
+        set
+        {
+            if (opened != value)
+                _opened = value;
+        }
+    }
 
     private void Update()
     {
@@ -26,20 +40,20 @@ public class Door : MonoBehaviour, IInteractable
         {
             if (!locked)
             {
-                if (opened && checkAxis(transform.rotation.eulerAngles) < maxAngleOpening)
+                if (opened && checkAxis(transform.localEulerAngles) < maxAngleOpening)
                 {
-                    transform.eulerAngles += rotateAxis * openingSpeed * Time.deltaTime;
+                    transform.localEulerAngles += rotateAxis * openingSpeed * Time.deltaTime;
 
-                    if (checkAxis(transform.rotation.eulerAngles) > maxAngleOpening)
-                        transform.eulerAngles = rotateAxis * maxAngleOpening;
+                    if (checkAxis(transform.localEulerAngles) > maxAngleOpening)
+                        transform.localEulerAngles = rotateAxis * maxAngleOpening;
                 }
 
-                else if (!opened && checkAxis(transform.rotation.eulerAngles) > minAngleOpening)
+                else if (!opened && checkAxis(transform.localEulerAngles) > minAngleOpening)
                 {
-                    transform.eulerAngles -= rotateAxis * openingSpeed * Time.deltaTime;
+                    transform.localEulerAngles -= rotateAxis * openingSpeed * Time.deltaTime;
 
-                    if (checkAxis(transform.rotation.eulerAngles) > maxAngleOpening)
-                        transform.eulerAngles = rotateAxis * minAngleOpening;
+                    if (checkAxis(transform.localEulerAngles) > maxAngleOpening)
+                        transform.localEulerAngles = rotateAxis * minAngleOpening;
                 }
             }
         }
@@ -47,20 +61,20 @@ public class Door : MonoBehaviour, IInteractable
         {
             if (!locked)
             {
-                if (opened && checkAxis(transform.rotation.eulerAngles) > maxAngleOpening)
+                if (opened && checkAxis(transform.localEulerAngles) > maxAngleOpening)
                 {
-                    transform.eulerAngles -= rotateAxis * openingSpeed * Time.deltaTime;
+                    transform.localEulerAngles -= rotateAxis * openingSpeed * Time.deltaTime;
 
-                    if (checkAxis(transform.rotation.eulerAngles) < checkAxis(axisToPositive(rotateAxis * maxAngleOpening)))
-                        transform.rotation = Quaternion.Euler(rotateAxis * maxAngleOpening);
+                    if (checkAxis(transform.localEulerAngles) < checkAxis(axisToPositive(rotateAxis * maxAngleOpening)))
+                        transform.localEulerAngles = rotateAxis * maxAngleOpening;
                 }
 
-                else if (!opened && checkAxis(transform.localRotation.eulerAngles) > minAngleOpening)
+                else if (!opened && checkAxis(transform.localEulerAngles) > minAngleOpening)
                 {
-                    transform.eulerAngles += rotateAxis * openingSpeed * Time.deltaTime;
+                    transform.localEulerAngles += rotateAxis * openingSpeed * Time.deltaTime;
 
-                    if (checkAxis(transform.localRotation.eulerAngles) < checkAxis(axisToPositive(rotateAxis * maxAngleOpening)))
-                        transform.rotation = Quaternion.Euler(rotateAxis * minAngleOpening);
+                    if (checkAxis(transform.localEulerAngles) < checkAxis(axisToPositive(rotateAxis * maxAngleOpening)))
+                        transform.localEulerAngles = rotateAxis * minAngleOpening;
                 }
             }
         }
@@ -93,6 +107,8 @@ public class Door : MonoBehaviour, IInteractable
     {
         if (!locked)
         {
+            doorIsOpened = !doorIsOpened;
+            
             opened = !opened;
 
             if (openingSound != null)

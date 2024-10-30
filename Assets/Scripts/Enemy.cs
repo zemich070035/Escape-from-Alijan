@@ -1,5 +1,4 @@
 using System.Collections;
-using System;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.UI;
@@ -221,13 +220,10 @@ public class Enemy : MonoBehaviour
 
     void Update()
     {
-        Debug.Log("Head rotation: " + head.transform.rotation.eulerAngles);
-        Debug.Log("Head local rotation: " + head.transform.localRotation.eulerAngles);
-
+        Debug.Log(isPlayerHiding);
+        
         if (isKilling)
         {
-            Debug.Log("Killing!");
-
             head.transform.rotation = transform.rotation;
             head.transform.localRotation = Quaternion.identity;
         }

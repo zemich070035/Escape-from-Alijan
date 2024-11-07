@@ -69,8 +69,8 @@ public class PlayerControl : MonoBehaviour
 
     private void Start()
     {
-        if (keyboardControls)
-            Cursor.lockState = CursorLockMode.Locked;
+        //if (keyboardControls)
+        //    Cursor.lockState = CursorLockMode.Locked;
         
         dropButton = dropButtonInInspector;
         
@@ -89,7 +89,7 @@ public class PlayerControl : MonoBehaviour
 
     private void Update()
     {
-        if (!blocked)
+        if (!blocked && !GameManager.GamePaused)
         {
             if (keyboardControls)
             {

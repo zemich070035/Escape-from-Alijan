@@ -273,6 +273,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 18041149}
+  - component: {fileID: 18041150}
   m_Layer: 5
   m_Name: Options
   m_TagString: Untagged
@@ -303,6 +304,20 @@ RectTransform:
   m_AnchoredPosition: {x: 960, y: -540}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &18041150
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 18041148}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ea3c4ecaecb22b45be6b5e3ef580a92, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  musicVolumeSlider: {fileID: 524762159}
+  sensivitySlider: {fileID: 471499367}
 --- !u!1 &30935833
 GameObject:
   m_ObjectHideFlags: 0
@@ -6725,7 +6740,7 @@ GameObject:
   - component: {fileID: 1924533705}
   m_Layer: 0
   m_Name: AudioAndOptionsManager
-  m_TagString: Untagged
+  m_TagString: OptionsManager
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -6841,8 +6856,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _masterMixer: {fileID: 24100000, guid: 6dc7db218a0ecfa4090f1dd0d510cc8a, type: 2}
   _m_Source: {fileID: 0}
-  musicVolumeSlider: {fileID: 524762159}
-  sensivitySlider: {fileID: 471499367}
+  Options: {fileID: 0}
 --- !u!4 &1924533707
 Transform:
   m_ObjectHideFlags: 0

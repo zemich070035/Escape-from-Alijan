@@ -7,6 +7,13 @@ using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
+    private Enemy enemy;
+    
+    public static bool GamePaused;
+    [SerializeField] private GameObject mainSceneObjects;
+    [SerializeField] private GameObject pauseObjects;
+    [SerializeField] private GameObject otherInterface;
+    
     [SerializeField] private Item testItem;
 
     [SerializeField] private GameObject[] RandomSpawningItems;
@@ -29,8 +36,17 @@ public class GameManager : MonoBehaviour
         volume.profile.TryGetSettings(out ao);
     }
 
+    private void Update()
+    {
+        if (PlayerControl.keyboardControls)
+            if (Input.GetKeyDown(KeyCode.Escape))
+                ChangePauseState();
+    }
+
     private void Start()
     {
+        enemy = GameObject.FindGameObjectWithTag("Enemy").GetComponent<Enemy>();
+        
         Bowl.KeySpawned = false;
         
         lastingPresets = presets;
@@ -38,11 +54,69 @@ public class GameManager : MonoBehaviour
         SetGraphics();
         
         SpawnItems();
+
+        if (OptionsValuesManager.instance != null)
+            CameraControl.sensivity = OptionsValuesManager.instance.CameraSensivity;
+        else
+            CameraControl.sensivity = 5f;
+
+        GamePaused = false;
+        pauseObjects.SetActive(false);
+        otherInterface.SetActive(true);
+        Time.timeScale = 1f;
     }
     
     public static void SwitchToMainMenu()
     {
         SceneManager.LoadScene("Menu");
+    }
+
+    public void ChangePauseState(bool value)
+    {
+        if (!enemy.isKilling)
+        {
+            GamePaused = value;
+
+            pauseObjects.SetActive(value);
+
+            if (value == true)
+            {
+                Time.timeScale = 0f;
+
+                otherInterface.SetActive(false);
+            }
+            else
+            { 
+                Time.timeScale = 1f;
+
+                otherInterface.SetActive(true);
+            }
+        }  
+    }
+
+    public void ChangePauseState()
+    {
+        if (!enemy.isKilling)
+        {
+            var value = !pauseObjects.activeSelf;
+
+            GamePaused = value;
+
+            pauseObjects.SetActive(value);
+
+            if (value == true)
+            {
+                Time.timeScale = 0f;
+
+                otherInterface.SetActive(false);
+            }
+            else
+            {
+                Time.timeScale = 1f;
+
+                otherInterface.SetActive(true);
+            }
+        }
     }
 
     private void SpawnItems()
@@ -117,5 +191,15 @@ public class GameManager : MonoBehaviour
             array[item] = array[random];
             array[random] = tmp;
         }
+    }
+
+    public void ChangeSensivity()
+    {
+        CameraControl.sensivity = OptionsValuesManager.instance.CameraSensivity;
+    }
+
+    public void ChangeMusicVolume()
+    {
+        OptionsValuesManager.instance.ChangeMusicVolume();
     }
 }

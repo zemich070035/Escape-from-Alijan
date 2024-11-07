@@ -11,6 +11,7 @@ TagManager:
   - Enemy
   - Panel
   - VisibleThroughEnviroment
+  - OptionsManager
   layers:
   - Default
   - TransparentFX

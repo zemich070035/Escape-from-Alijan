@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class CameraControl : MonoBehaviour
 {
-    public float sensivity;
+    public static float sensivity;
     private const float maxYAngle = 90f;
     public static bool blocked = false;
 
@@ -15,17 +15,9 @@ public class CameraControl : MonoBehaviour
 
     [SerializeField] private CharacterController owner;
 
-    private void Start()
-    {
-        if (OptionsValuesManager.instance != null)
-            sensivity = OptionsValuesManager.instance.CameraSensivity;
-        else
-            sensivity = 5f;
-    }
-
     private void Update()
     {
-        if (!blocked)
+        if (!blocked && !GameManager.GamePaused)
         {
             if (PlayerControl.keyboardControls)
             {

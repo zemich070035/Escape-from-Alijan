@@ -10,16 +10,15 @@ public class OptionsValuesManager : MonoBehaviour
 {
     public static GraphicLevels GraphicLevel = GraphicLevels.Low;
     
-    public float CameraSensivity => sensivitySlider.value;
+    public float CameraSensivity => Options.sensivitySlider.value;
     
     [SerializeField] private AudioMixer _masterMixer;
     private static AudioMixer masterMixer;
 
     [SerializeField] private AudioSource _m_Source;
     private static AudioSource m_Source;
-    
-    [SerializeField] public Slider musicVolumeSlider;
-    [SerializeField] public Slider sensivitySlider;
+
+    [HideInInspector] public OptionsMenu Options;
     
     public static OptionsValuesManager instance;
 
@@ -37,10 +36,10 @@ public class OptionsValuesManager : MonoBehaviour
     
     public void ChangeMusicVolume()
     {
-        if (musicVolumeSlider.value == musicVolumeSlider.minValue)
+        if (Options.musicVolumeSlider.value == Options.musicVolumeSlider.minValue)
             masterMixer.SetFloat("Music", -80f);
         else
-            masterMixer.SetFloat("Music", musicVolumeSlider.value);
+            masterMixer.SetFloat("Music", Options.musicVolumeSlider.value);
     }
 
     public void SetGraphicsSettings(int graphicsNum)

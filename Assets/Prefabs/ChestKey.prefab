@@ -186,11 +186,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5efcb513110f970408c18da011e204c6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isItemInChest: 1
   guiName: "\u041A\u043B\u044E\u0447 \u043E\u0442 \u0441\u0443\u043D\u0434\u0443\u043A\u0430"
   loudFall: 0
   randomSpawning: 1
   spawnPoint: {fileID: 0}
-  exludePresets: []
+  excludePresets:
+  - {fileID: 0}
   ownPresets: []
   carryingPosition: {x: -0.06, y: 0.67, z: -0.66}
   carryingRotation: {x: 88.9, y: -0.61, z: -14.83}

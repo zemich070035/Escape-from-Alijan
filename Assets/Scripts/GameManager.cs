@@ -8,17 +8,21 @@ using UnityEngine.SceneManagement;
 public class GameManager : MonoBehaviour
 {
     private Enemy enemy;
-    
+
     public static bool GamePaused;
     [SerializeField] private GameObject mainSceneObjects;
     [SerializeField] private GameObject pauseObjects;
     [SerializeField] private GameObject otherInterface;
-    
+
     [SerializeField] private Item testItem;
 
     [SerializeField] private GameObject[] RandomSpawningItems;
-    [SerializeField] private Transform[] presets;
-    private Transform[] lastingPresets;
+    [SerializeField] private GameObject[] presets;
+    private GameObject[] lastingPresets;
+    private int orderInArray = 0;
+    [SerializeField] private GameObject chestPreset;
+    [SerializeField] private Door _chestLid;
+    public static Door ChestLid;
 
     [SerializeField] private PostProcessVolume volume;
     private MotionBlur mb;
@@ -27,32 +31,54 @@ public class GameManager : MonoBehaviour
     private Vignette v;
     private AmbientOcclusion ao;
 
+    public static GameManager instance;
+
+    //private void Awake()
+    //{
+    //    ChestLid = _chestLid;
+
+    //    volume.profile.TryGetSettings(out mb);
+    //    volume.profile.TryGetSettings(out ae);
+    //    volume.profile.TryGetSettings(out cg);
+    //    volume.profile.TryGetSettings(out v);
+    //    volume.profile.TryGetSettings(out ao);
+    //}
+
+    private void Update()
+    {
+        if (PlayerControl.keyboardControls)
+        {
+            if (Input.GetKeyDown(KeyCode.Escape))
+                ChangePauseState();
+
+            if (Input.GetKeyDown(KeyCode.R))
+            {
+                RandomSpawningItems[0].GetComponent<Item>().MakeItemInChest();
+            }
+        }
+
+    }
+
     private void Awake()
     {
+        instance = this;
+
+        ChestLid = _chestLid;
+
         volume.profile.TryGetSettings(out mb);
         volume.profile.TryGetSettings(out ae);
         volume.profile.TryGetSettings(out cg);
         volume.profile.TryGetSettings(out v);
         volume.profile.TryGetSettings(out ao);
-    }
 
-    private void Update()
-    {
-        if (PlayerControl.keyboardControls)
-            if (Input.GetKeyDown(KeyCode.Escape))
-                ChangePauseState();
-    }
-
-    private void Start()
-    {
         enemy = GameObject.FindGameObjectWithTag("Enemy").GetComponent<Enemy>();
-        
+
         Bowl.KeySpawned = false;
-        
+
         lastingPresets = presets;
 
         SetGraphics();
-        
+
         SpawnItems();
 
         if (OptionsValuesManager.instance != null)
@@ -65,7 +91,7 @@ public class GameManager : MonoBehaviour
         otherInterface.SetActive(true);
         Time.timeScale = 1f;
     }
-    
+
     public static void SwitchToMainMenu()
     {
         SceneManager.LoadScene("Menu");
@@ -86,12 +112,12 @@ public class GameManager : MonoBehaviour
                 otherInterface.SetActive(false);
             }
             else
-            { 
+            {
                 Time.timeScale = 1f;
 
                 otherInterface.SetActive(true);
             }
-        }  
+        }
     }
 
     public void ChangePauseState()
@@ -123,8 +149,10 @@ public class GameManager : MonoBehaviour
     {
         ShuffleArray(presets);
         ShuffleArray(RandomSpawningItems);
-        
+
         lastingPresets = presets;
+
+        orderInArray = -1;
 
         foreach (var item in RandomSpawningItems)
         {
@@ -134,12 +162,44 @@ public class GameManager : MonoBehaviour
 
     private void SpawnItem(GameObject item)
     {
-        var probablePresets = lastingPresets.Except(item.GetComponent<Item>().exludePresets).ToArray();
+        orderInArray++;
+        
+        var probablePresets = lastingPresets;
+        if (item.GetComponent<Item>().ItemType == ItemTypes.ChestKey)
+            probablePresets = lastingPresets.Except(new GameObject[] { chestPreset }).ToArray();
+
         var preset = probablePresets[Random.Range(0, probablePresets.Length)];
 
         Instantiate(item, preset.transform.position, preset.transform.rotation);
 
-        lastingPresets = lastingPresets.Except(new Transform[] { preset }).ToArray();
+        if (preset.transform.position == chestPreset.transform.position)
+        {
+            RandomSpawningItems[orderInArray].GetComponent<Item>().MakeItemInChest();
+        }
+
+        lastingPresets = lastingPresets.Except(new GameObject[] { preset }).ToArray();
+    }
+
+    public void StartItemInChestCoroutine(Item item)
+    {
+        StartCoroutine(ItemInChestCoroutine(item));
+    }
+    
+    private IEnumerator ItemInChestCoroutine(Item item)
+    {
+        Debug.Log("Coroutine Started!");
+        
+        item.pickable = false;
+
+        item.isItemInChest = true;
+
+        yield return new WaitUntil(() => item.chest.opened == true);
+
+        Debug.Log("Chest lid opened!");
+        
+        item.pickable = true;
+
+        item.isItemInChest = false;
     }
 
     private void SetGraphics()

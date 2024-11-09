@@ -9,6 +9,9 @@ public enum ItemTypes { None, Picklock, Brandy, Seeds, Strawberry, ParrotKey, Ch
 
 public class Item : MonoBehaviour, IInteractable
 {
+    [HideInInspector] public bool isItemInChest = false;
+    public Door chest => GameManager.ChestLid;
+    
     [SerializeField] public string guiName;
     
     protected Rigidbody rb;
@@ -21,8 +24,8 @@ public class Item : MonoBehaviour, IInteractable
 
     [SerializeField] public bool randomSpawning;
     [SerializeField] private Transform spawnPoint;
-    [SerializeField] public Transform[] exludePresets;
-    [SerializeField] private Transform[] ownPresets;
+    //[SerializeField] public GameObject excludePreset;
+    //[SerializeField] private Transform[] ownPresets;
     
     private GameObject itemPos;
     [SerializeField] private Vector3 carryingPosition;
@@ -39,8 +42,14 @@ public class Item : MonoBehaviour, IInteractable
 
     public ItemTypes ItemType;
     
-    public bool pickable = true;
-    
+    public bool pickable;
+
+    private void Update()
+    {
+        //if (isItemInChest)
+        //    Debug.Log(ItemType);
+    }
+
     public virtual void Interact()
     {
         if (pickable)
@@ -139,6 +148,28 @@ public class Item : MonoBehaviour, IInteractable
         }
     }
 
+    //private IEnumerator ItemInChestCoroutine()
+    //{
+    //    pickable = false;
+
+    //    isItemInChest = true;
+
+    //    yield return new WaitUntil(() => chest.opened == true);
+
+    //    pickable = true;
+
+    //    isItemInChest = true;
+    //}
+
+    public void MakeItemInChest()
+    {
+        pickable = false;
+
+        GameManager.instance.StartItemInChestCoroutine(this);
+
+        Debug.Log("Method");
+    }
+
     private IEnumerator SoundOverlapHandlerCoroutine(AudioClip clip)
     {
         yield return new WaitForSeconds(clip.length);
@@ -158,7 +189,8 @@ public class Item : MonoBehaviour, IInteractable
         itemPos = GameObject.FindGameObjectWithTag("ItemPos");
         rb = GetComponent<Rigidbody>();
 
-        //if (randomSpawning)
-        //    GameManager.RandomSpawningItems.Add(GetComponent<Item>());
+        Debug.Log("Start");
+
+        isItemInChest = false;
     }
 }

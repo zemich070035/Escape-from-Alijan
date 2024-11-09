@@ -220,8 +220,6 @@ public class Enemy : MonoBehaviour
 
     void Update()
     {
-        Debug.Log(isPlayerHiding);
-        
         if (isKilling)
         {
             head.transform.rotation = transform.rotation;

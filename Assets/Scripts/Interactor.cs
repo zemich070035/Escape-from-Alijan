@@ -50,20 +50,50 @@ public class Interactor : MonoBehaviour
 
         if (Physics.Raycast(r, out RaycastHit hitInfo, interactRange, 1 << 7))
         {
-            if (Physics.Raycast(r, out RaycastHit enviroment, Vector2.Distance(interactSource.position, hitInfo.transform.position), 1 << 6))
+            Debug.DrawLine(interactSource.position, hitInfo.transform.position);
+            
+            if (Physics.Linecast(interactSource.position, hitInfo.transform.position, out RaycastHit enviroment, 1 << 6))
             {
                 if (enviroment.collider.gameObject.tag == "InteractableEnviroment")
+                {
+                    hitInfo.collider.gameObject.TryGetComponent(out Item item);
+
+                    if (item != null)
+                    {
+                        if (!item.isItemInChest && item.pickable)
+                        {
+                            interactHint.enabled = true;
+
+                            interactButton.color = InteractButtonEnabledColor;
+                        }
+                    }
+                    else
+                    {
+                        interactHint.enabled = true;
+
+                        interactButton.color = InteractButtonEnabledColor;
+                    }
+                }
+            }
+            else
+            {
+                hitInfo.collider.gameObject.TryGetComponent(out Item item);
+
+                if (item != null)
+                {
+                    if (/*item.isItemInChest && */item.pickable)
+                    {
+                        interactHint.enabled = true;
+
+                        interactButton.color = InteractButtonEnabledColor;
+                    }
+                }
+                else
                 {
                     interactHint.enabled = true;
 
                     interactButton.color = InteractButtonEnabledColor;
                 }
-            }
-            else
-            {
-                interactHint.enabled = true;
-
-                interactButton.color = InteractButtonEnabledColor;
             }
         }
 
@@ -81,7 +111,7 @@ public class Interactor : MonoBehaviour
 
         if (Physics.Raycast(r, out RaycastHit hitInfo, interactRange, 1 << 7))
         {
-            if (Physics.Raycast(r, out RaycastHit enviroment, Vector2.Distance(interactSource.position, hitInfo.transform.position), 1 << 6))
+            if (Physics.Linecast(interactSource.position, hitInfo.transform.position, out RaycastHit enviroment, 1 << 6))
             {
                 if (enviroment.collider.gameObject.tag == "InteractableEnviroment")
                 {

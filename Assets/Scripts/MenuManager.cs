@@ -12,7 +12,9 @@ public class MenuManager : MonoBehaviour
 
     [SerializeField] private AudioClip silence;
 
+    [SerializeField] private GameObject mainButtons;
     [SerializeField] private GameObject options;
+    [SerializeField] private GameObject difficultyButtons;
 
     private void Start()
     {
@@ -21,7 +23,7 @@ public class MenuManager : MonoBehaviour
         Cursor.lockState = CursorLockMode.None;
     }
 
-    public void SwitchToGameplay() => StartCoroutine("SwitchToGameplayCoroutine");
+    private void SwitchToGameplay() => StartCoroutine("SwitchToGameplayCoroutine");
     
     private IEnumerator SwitchToGameplayCoroutine()
     {
@@ -51,9 +53,42 @@ public class MenuManager : MonoBehaviour
         SceneManager.LoadScene("Main");
     }
 
+    public void StartGame(int difficulty)
+    {
+        switch (difficulty)
+        {
+            case 0:
+                OptionsValuesManager.DifficultyLevel = DifficultyLevels.Practice;
+                break;
+
+            case 1:
+                OptionsValuesManager.DifficultyLevel = DifficultyLevels.Easy;
+                break;
+
+            case 2:
+                OptionsValuesManager.DifficultyLevel = DifficultyLevels.Normal;
+                break;
+
+            case 3:
+                OptionsValuesManager.DifficultyLevel = DifficultyLevels.Hard;
+                break;
+        }
+
+        SwitchToGameplay();
+    }
+    
+    public void SwitchDifficulties()
+    {
+        options.SetActive(false);
+        
+        mainButtons.SetActive(!mainButtons.activeSelf);
+
+        difficultyButtons.SetActive(!difficultyButtons.activeSelf);
+    }
+
     public void SwitchOptions()
     {
-        options.SetActive(!options.activeInHierarchy);
+        options.SetActive(!options.activeSelf);
     }
 
     public void Quit()

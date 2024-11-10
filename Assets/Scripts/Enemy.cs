@@ -20,9 +20,11 @@ public class Enemy : MonoBehaviour
     [SerializeField] private NavMeshAgent agent;
     [SerializeField] private Animator mAnimator;
 
-    [SerializeField] public GameObject player;
+    [HideInInspector] public GameObject player;
     public Vector3 playerPositionOnGround => player.transform.position - new Vector3(0f, player.GetComponent<CharacterController>().height / 2);
     public Vector3 playerPositionOnHead => player.transform.position + new Vector3(0f, player.GetComponent<CharacterController>().height / 2);
+
+    public float Speed { get { return agent.speed; } set { agent.speed = value; } }
 
     [SerializeField] private Camera killCamera;
     [SerializeField] private RawImage blackScreen;
@@ -191,6 +193,8 @@ public class Enemy : MonoBehaviour
 
     private void Start()
     {
+        player = GameObject.FindGameObjectWithTag("Player");
+        
         blackScreen.enabled = false;
         
         killCamera.gameObject.SetActive(false);

@@ -6,9 +6,12 @@ using UnityEngine.UI;
 
 public enum GraphicLevels { High, Normal, Low }
 
+public enum DifficultyLevels { Practice, Easy, Normal, Hard }
+
 public class OptionsValuesManager : MonoBehaviour
 {
     public static GraphicLevels GraphicLevel = GraphicLevels.Low;
+    public static DifficultyLevels DifficultyLevel = DifficultyLevels.Practice;
     
     public float CameraSensivity => Options.sensivitySlider.value;
     

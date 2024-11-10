@@ -33,17 +33,6 @@ public class GameManager : MonoBehaviour
 
     public static GameManager instance;
 
-    //private void Awake()
-    //{
-    //    ChestLid = _chestLid;
-
-    //    volume.profile.TryGetSettings(out mb);
-    //    volume.profile.TryGetSettings(out ae);
-    //    volume.profile.TryGetSettings(out cg);
-    //    volume.profile.TryGetSettings(out v);
-    //    volume.profile.TryGetSettings(out ao);
-    //}
-
     private void Update()
     {
         if (PlayerControl.keyboardControls)
@@ -53,7 +42,7 @@ public class GameManager : MonoBehaviour
 
             if (Input.GetKeyDown(KeyCode.R))
             {
-                RandomSpawningItems[0].GetComponent<Item>().MakeItemInChest();
+                
             }
         }
 
@@ -78,6 +67,8 @@ public class GameManager : MonoBehaviour
         lastingPresets = presets;
 
         SetGraphics();
+
+        SetDifficulty();
 
         SpawnItems();
 
@@ -144,7 +135,7 @@ public class GameManager : MonoBehaviour
             }
         }
     }
-
+    
     private void SpawnItems()
     {
         ShuffleArray(presets);
@@ -228,6 +219,28 @@ public class GameManager : MonoBehaviour
                 cg.active = true;
                 ao.active = false;
                 v.active = true;
+                break;
+        }
+    }
+
+    private void SetDifficulty()
+    {
+        switch (OptionsValuesManager.DifficultyLevel)
+        {
+            case DifficultyLevels.Practice:
+
+                break;
+
+            case DifficultyLevels.Easy:
+                enemy.Speed = 3.5f;
+                break;
+
+            case DifficultyLevels.Normal:
+                enemy.Speed = 5f;
+                break;
+
+            case DifficultyLevels.Hard:
+                enemy.Speed = 6.5f;
                 break;
         }
     }

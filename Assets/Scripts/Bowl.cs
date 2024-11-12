@@ -45,7 +45,7 @@ public class Bowl : MonoBehaviour, IInteractable
 
     public void SpawnKey()
     {
-        Debug.Log("spawning key");
+        GameManager.instance.MessagePlayer("Кажется, собака дала ключ.");
         
         if (!KeySpawned)
         {

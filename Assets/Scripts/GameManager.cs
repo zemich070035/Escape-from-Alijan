@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using TMPro;
 using UnityEngine;
 using UnityEngine.Rendering.PostProcessing;
 using UnityEngine.SceneManagement;
@@ -31,6 +32,10 @@ public class GameManager : MonoBehaviour
     private Vignette v;
     private AmbientOcclusion ao;
 
+    private DifficultyLevels difficulty;
+
+    [SerializeField] private TextMeshProUGUI messageText;
+
     public static GameManager instance;
 
     private void Update()
@@ -60,6 +65,19 @@ public class GameManager : MonoBehaviour
         volume.profile.TryGetSettings(out v);
         volume.profile.TryGetSettings(out ao);
 
+        if (OptionsValuesManager.instance != null)
+        {
+            CameraControl.sensivity = OptionsValuesManager.instance.CameraSensivity;
+
+            difficulty = OptionsValuesManager.DifficultyLevel;
+        }
+        else
+        { 
+            CameraControl.sensivity = 5f;
+
+            difficulty = DifficultyLevels.Normal;
+        }
+
         enemy = GameObject.FindGameObjectWithTag("Enemy").GetComponent<Enemy>();
 
         Bowl.KeySpawned = false;
@@ -72,15 +90,19 @@ public class GameManager : MonoBehaviour
 
         SpawnItems();
 
-        if (OptionsValuesManager.instance != null)
-            CameraControl.sensivity = OptionsValuesManager.instance.CameraSensivity;
-        else
-            CameraControl.sensivity = 5f;
-
         GamePaused = false;
         pauseObjects.SetActive(false);
         otherInterface.SetActive(true);
         Time.timeScale = 1f;
+
+        messageText.gameObject.SetActive(false);
+
+        if (OptionsValuesManager.DifficultyLevel != DifficultyLevels.Practice)
+        {
+            enemy.walkingSource.mute = false;
+
+            enemy.walkingSource.enabled = true;
+        }
     }
 
     public static void SwitchToMainMenu()
@@ -169,8 +191,23 @@ public class GameManager : MonoBehaviour
         }
 
         lastingPresets = lastingPresets.Except(new GameObject[] { preset }).ToArray();
+
+        item.GetComponent<Item>().pickable = true;
     }
 
+    private IEnumerator MessagePlayerCoroutine(string message)
+    {
+        messageText.gameObject.SetActive(true);
+
+        messageText.text = message;
+
+        yield return new WaitForSeconds(2f);
+
+        messageText.gameObject.SetActive(false);
+    }
+    
+    public void MessagePlayer(string message) => StartCoroutine("MessagePlayerCoroutine", message);
+    
     public void StartItemInChestCoroutine(Item item)
     {
         StartCoroutine(ItemInChestCoroutine(item));
@@ -223,12 +260,21 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    private IEnumerator DespawnEnemy()
+    {
+        enemy.walkingSource.enabled = false;
+        
+        yield return new WaitForSeconds(2f);
+
+        Destroy(enemy.gameObject);
+    }
+    
     private void SetDifficulty()
     {
-        switch (OptionsValuesManager.DifficultyLevel)
+        switch (difficulty)
         {
             case DifficultyLevels.Practice:
-
+                StartCoroutine("DespawnEnemy");
                 break;
 
             case DifficultyLevels.Easy:

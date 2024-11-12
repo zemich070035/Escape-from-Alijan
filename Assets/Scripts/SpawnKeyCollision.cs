@@ -6,6 +6,8 @@ public class SpawnKeyCollision : MonoBehaviour
 {
     [SerializeField] public UnityEvent SpawnKeyEvent;
 
+    private bool hadMessage;
+
     private IEnumerator SpawnKeyTimer()
     {
         yield return new WaitForSeconds(Bowl.SpawnKeyTimer);
@@ -28,7 +30,12 @@ public class SpawnKeyCollision : MonoBehaviour
         {
             StartCoroutine("SpawnKeyTimer");
 
-            Debug.Log("check passed");
+            if (!hadMessage)
+            {
+                GameManager.instance.MessagePlayer("Собака не даст ключ пока вы рядом.");
+
+                hadMessage = true;
+            }
         }
             
     }

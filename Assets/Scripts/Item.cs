@@ -60,8 +60,12 @@ public class Item : MonoBehaviour, IInteractable
 
     public void PickUp()
     {
+        Debug.Log("Trying to pick up");
+        
         if (PlayerControl.CurrentItem == null || PlayerControl.CurrentItem.canDrop)
         {
+            Debug.Log("Picking up");
+            
             canDrop = true;
 
             PlayerControl.CurrentItem?.Drop();
@@ -88,7 +92,7 @@ public class Item : MonoBehaviour, IInteractable
         {
             PlayerControl.CurrentItem = null;
             PlayerControl.CurrentItemType = ItemTypes.None;
-            
+
             rb.isKinematic = false;
             GetComponent<Collider>().isTrigger = false;
 
@@ -96,6 +100,8 @@ public class Item : MonoBehaviour, IInteractable
 
             rb.AddForce(itemPos.transform.forward * (throwForce * rb.mass));
         }
+        else
+            GameManager.instance.MessagePlayer("Текущий предмет упирается в окружение!");
     }
 
     private void OnTriggerEnter(Collider other)

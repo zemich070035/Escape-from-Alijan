@@ -111,8 +111,12 @@ public class Interactor : MonoBehaviour
 
         if (Physics.Raycast(r, out RaycastHit hitInfo, interactRange, 1 << 7))
         {
+            Debug.Log("Identified interact obj == " + hitInfo.collider.gameObject.name);
+            
             if (Physics.Linecast(interactSource.position, hitInfo.transform.position, out RaycastHit enviroment, 1 << 6))
             {
+                Debug.Log("Enviroment == " + enviroment.collider.gameObject.name);
+                
                 if (enviroment.collider.gameObject.tag == "InteractableEnviroment")
                 {
                     if (hitInfo.collider.gameObject.TryGetComponent(out IInteractable interactObject))
@@ -121,8 +125,12 @@ public class Interactor : MonoBehaviour
             }
             else
             {
+                Debug.Log("Trying to get component (no enviroment) of " + hitInfo.collider.gameObject.name);
+
                 if (hitInfo.collider.gameObject.TryGetComponent(out IInteractable interactObject))
                     interactObject.Interact();
+                else if (hitInfo.collider.gameObject.TryGetComponent(out Item item))
+                    item.Interact();
             }
         }
     }

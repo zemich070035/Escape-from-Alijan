@@ -97,13 +97,12 @@ public class MainDoor : MonoBehaviour, IInteractable
 
     public void Interact()
     {
-        //DEBUG
-
-        if (PlayerControl.CurrentItemType == ItemTypes.Picklock)
-            locks = 0;
-        
         if (PlayerControl.CurrentItemType != ItemTypes.DogKey || keyOpened == true)
+        {
             AudioSource.PlayClipAtPoint(lockedSound, transform.position);
+
+            GameManager.instance.MessagePlayer("На двери еще висят замки: " + locks);
+        }
         else
         {
             locks -= 1;

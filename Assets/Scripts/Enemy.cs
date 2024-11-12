@@ -14,7 +14,7 @@ public class Enemy : MonoBehaviour
     [SerializeField] private AudioClip chaseTheme;
     [SerializeField] private AudioClip silence;
 
-    [SerializeField] private AudioSource walkingSource;
+    [SerializeField] public AudioSource walkingSource;
     [SerializeField] private Speech speech;
 
     [SerializeField] private NavMeshAgent agent;

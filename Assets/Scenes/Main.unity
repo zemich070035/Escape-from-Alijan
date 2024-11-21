@@ -3196,7 +3196,7 @@ PrefabInstance:
     - target: {fileID: 5792336702574501445, guid: d7cb70cda2d374f4ab78302c76c3197b,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: -3.75
+      value: 5.5
       objectReference: {fileID: 0}
     - target: {fileID: 5792336702574501445, guid: d7cb70cda2d374f4ab78302c76c3197b,
         type: 3}
@@ -3511,6 +3511,7 @@ MonoBehaviour:
   openingSound: {fileID: 0}
   rotateAxis: {x: 0, y: 1, z: 0}
   locked: 0
+  isStarterDoor: 0
 --- !u!1 &60270751
 GameObject:
   m_ObjectHideFlags: 0
@@ -9360,6 +9361,7 @@ MonoBehaviour:
   openingSound: {fileID: 0}
   rotateAxis: {x: 0, y: 1, z: 0}
   locked: 0
+  isStarterDoor: 0
 --- !u!1 &153281112
 GameObject:
   m_ObjectHideFlags: 0
@@ -13165,6 +13167,37 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 220402766}
   m_CullTransparentMesh: 1
+--- !u!1 &220884104
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 220884105}
+  m_Layer: 0
+  m_Name: EnemyPosOnStart1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &220884105
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 220884104}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -1133.0896, y: -632.67847, z: -8.144623}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 913027128}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!43 &237689234
 Mesh:
   m_ObjectHideFlags: 0
@@ -13383,6 +13416,7 @@ Transform:
   - {fileID: 2114145659}
   - {fileID: 1342131831}
   - {fileID: 1994910784}
+  - {fileID: 913027128}
   - {fileID: 684374368}
   - {fileID: 1364067020}
   - {fileID: 1856017044}
@@ -28489,6 +28523,7 @@ MonoBehaviour:
   openingSound: {fileID: 0}
   rotateAxis: {x: 0, y: 1, z: 0}
   locked: 0
+  isStarterDoor: 0
 --- !u!1001 &422687073
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -35008,7 +35043,7 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u0412\u044B \u0441\u0431\u0435\u0436\u0430\u043B\u0438!"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8b76e52570eacd44c93eb1e29308311b, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
@@ -35072,7 +35107,7 @@ MonoBehaviour:
   m_margin: {x: -848.38135, y: 0, z: -853.08167, w: -143.35527}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 0
+  m_hasFontAssetChanged: 1
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!222 &494563443
@@ -47780,8 +47815,9 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u0412\u042B\u041A\u0418\u041D\u0423\u0422\u042C"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8b76e52570eacd44c93eb1e29308311b, type: 2}
+  m_sharedMaterial: {fileID: -3066807497570760655, guid: 8b76e52570eacd44c93eb1e29308311b,
+    type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -54673,17 +54709,17 @@ PrefabInstance:
     - target: {fileID: 1175447921446075634, guid: ac59ce965c6f9114d83f78b91035278d,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: -1124.2913
+      value: -1133.0896
       objectReference: {fileID: 0}
     - target: {fileID: 1175447921446075634, guid: ac59ce965c6f9114d83f78b91035278d,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: -642.526
+      value: -632.60223
       objectReference: {fileID: 0}
     - target: {fileID: 1175447921446075634, guid: ac59ce965c6f9114d83f78b91035278d,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: 13.454277
+      value: -10.644623
       objectReference: {fileID: 0}
     - target: {fileID: 1175447921446075634, guid: ac59ce965c6f9114d83f78b91035278d,
         type: 3}
@@ -54787,6 +54823,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3386153981575874547, guid: ac59ce965c6f9114d83f78b91035278d,
         type: 3}
+      propertyPath: StartPoses.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3386153981575874547, guid: ac59ce965c6f9114d83f78b91035278d,
+        type: 3}
       propertyPath: waypoints.Array.data[0]
       value: 
       objectReference: {fileID: 1264028947}
@@ -54815,6 +54856,16 @@ PrefabInstance:
       propertyPath: waypoints.Array.data[5]
       value: 
       objectReference: {fileID: 522347701}
+    - target: {fileID: 3386153981575874547, guid: ac59ce965c6f9114d83f78b91035278d,
+        type: 3}
+      propertyPath: StartPoses.Array.data[0]
+      value: 
+      objectReference: {fileID: 220884104}
+    - target: {fileID: 3386153981575874547, guid: ac59ce965c6f9114d83f78b91035278d,
+        type: 3}
+      propertyPath: StartPoses.Array.data[1]
+      value: 
+      objectReference: {fileID: 1985580954}
     - target: {fileID: 4923711998664859032, guid: ac59ce965c6f9114d83f78b91035278d,
         type: 3}
       propertyPath: m_Mesh
@@ -55995,10 +56046,12 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "C\u0435\u043D\u0441\u0430 \u043A\u0430\u043C\u0435\u0440\u044B"
+  m_text: "\u0427\u0443\u0432\u0441\u0442\u0432\u0438\u0442\u0435\u043B\u044C\u043D\u043E\u0441\u0442\u044C
+    \u043A\u0430\u043C\u0435\u0440\u044B"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8b76e52570eacd44c93eb1e29308311b, type: 2}
+  m_sharedMaterial: {fileID: -3066807497570760655, guid: 8b76e52570eacd44c93eb1e29308311b,
+    type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -56029,8 +56082,8 @@ MonoBehaviour:
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
-  m_HorizontalAlignment: 1
-  m_VerticalAlignment: 256
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_wordSpacing: 0
@@ -56058,7 +56111,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: -221.17697, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -66749,6 +66802,39 @@ Mesh:
     offset: 0
     size: 0
     path: 
+--- !u!1 &913027127
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 913027128}
+  m_Layer: 0
+  m_Name: EnemyPosesOnStart
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &913027128
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 913027127}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 220884105}
+  - {fileID: 1985580955}
+  m_Father: {fileID: 237904216}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &922744241
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -76827,8 +76913,9 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u0413\u0440\u043E\u043C\u043A\u043E\u0441\u0442\u044C \u043C\u0443\u0437\u044B\u043A\u0438"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8b76e52570eacd44c93eb1e29308311b, type: 2}
+  m_sharedMaterial: {fileID: -3066807497570760655, guid: 8b76e52570eacd44c93eb1e29308311b,
+    type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -76891,7 +76978,7 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 0
+  m_hasFontAssetChanged: 1
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!222 &1130180058
@@ -91058,6 +91145,7 @@ MonoBehaviour:
   openingSound: {fileID: 0}
   rotateAxis: {x: 0, y: 1, z: 0}
   locked: 0
+  isStarterDoor: 0
 --- !u!4 &1372251914
 Transform:
   m_ObjectHideFlags: 0
@@ -96050,6 +96138,7 @@ MonoBehaviour:
   openingSound: {fileID: 8300000, guid: b72ed034d4ad76b4da9e53439853da69, type: 3}
   rotateAxis: {x: 0, y: 1, z: 0}
   locked: 0
+  isStarterDoor: 1
 --- !u!65 &1441038367
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -119324,6 +119413,16 @@ PrefabInstance:
       propertyPath: randomSpawning
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6944548101720016668, guid: fa870d748e2b2c842b65d13a42a847e0,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.632
+      objectReference: {fileID: 0}
+    - target: {fileID: 6944548101720016668, guid: fa870d748e2b2c842b65d13a42a847e0,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.001
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -126709,8 +126808,9 @@ MonoBehaviour:
       m_Calls: []
   m_text: hytyu76ui6
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8b76e52570eacd44c93eb1e29308311b, type: 2}
+  m_sharedMaterial: {fileID: -3066807497570760655, guid: 8b76e52570eacd44c93eb1e29308311b,
+    type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -127301,6 +127401,37 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 290119855}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1985580954
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1985580955}
+  m_Layer: 0
+  m_Name: EnemyPosOnStart2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1985580955
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1985580954}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -1113.5896, y: -632.67847, z: -6.144623}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 913027128}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1987503797
 GameObject:
@@ -128133,6 +128264,7 @@ MonoBehaviour:
   openingSound: {fileID: 8300000, guid: b72ed034d4ad76b4da9e53439853da69, type: 3}
   rotateAxis: {x: 0, y: 1, z: 0}
   locked: 0
+  isStarterDoor: 0
 --- !u!4 &2012449693
 Transform:
   m_ObjectHideFlags: 0
@@ -128902,6 +129034,7 @@ MonoBehaviour:
   openingSound: {fileID: 8300000, guid: b72ed034d4ad76b4da9e53439853da69, type: 3}
   rotateAxis: {x: 0, y: 1, z: 0}
   locked: 0
+  isStarterDoor: 0
 --- !u!4 &2026780262
 Transform:
   m_ObjectHideFlags: 0

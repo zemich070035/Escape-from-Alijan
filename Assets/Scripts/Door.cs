@@ -29,10 +29,17 @@ public class Door : MonoBehaviour, IInteractable
 
         set
         {
+            if (opened != value && value == true && openedInThisGame == false && isStarterDoor == true)
+                GameManager.instance.StartGame();
+            
             if (opened != value)
                 _opened = value;
         }
     }
+
+    private bool openedInThisGame;
+
+    [SerializeField] private bool isStarterDoor;
 
     private void Update()
     {
@@ -85,6 +92,8 @@ public class Door : MonoBehaviour, IInteractable
         if (maxAngleOpening < 0f)
             negative = true;
         else negative = false;
+
+        openedInThisGame = false;
     }
 
     private float checkAxis(Vector3 axis)

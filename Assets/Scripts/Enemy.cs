@@ -28,7 +28,8 @@ public class Enemy : MonoBehaviour
 
     [SerializeField] private Camera killCamera;
     [SerializeField] private RawImage blackScreen;
-
+    public bool EnemyStarted { get; private set; }
+    
     public static GameObject currentHidingCheckingPosition;
     public static bool isPlayerHiding = false;
     private bool _canSeePlayer = false;
@@ -204,8 +205,6 @@ public class Enemy : MonoBehaviour
         agent = gameObject.GetComponent<NavMeshAgent>();
         //mAnimator = gameObject.GetComponent<Animator>();
 
-        walkingSource.mute = false;
-
         EnemyFOV.blocked = false;
 
         player.GetComponent<Collider>().enabled = true;
@@ -220,6 +219,10 @@ public class Enemy : MonoBehaviour
         PlayerControl.blocked = false;
 
         head.transform.localRotation = Quaternion.identity;
+
+        EnemyStarted = false;
+        agent.isStopped = true;
+        walkingSource.mute = true;
     }
 
     void Update()
@@ -231,6 +234,16 @@ public class Enemy : MonoBehaviour
         }
         else if (CurrentMode != EnemyMode.Chasing)
             head.transform.rotation = transform.rotation;
+
+        if (GameManager.instance.GameStarted == false)
+            walkingSource.mute = true;
+    }
+
+    public void StartEnemy()
+    {
+        EnemyStarted = true;
+        agent.isStopped = false;
+        walkingSource.mute = false;
     }
 
     private IEnumerator ChasingCoroutine()

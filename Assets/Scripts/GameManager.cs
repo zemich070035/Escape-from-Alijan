@@ -15,6 +15,25 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameObject pauseObjects;
     [SerializeField] private GameObject otherInterface;
 
+    private bool GameStartedInThisGame;
+    private bool _GameStarted;
+    public bool GameStarted 
+    {
+        get { return _GameStarted; }
+
+        private set
+        {
+            if (value == true && GameStartedInThisGame == false)
+            {
+                GameStartedInThisGame = true;
+
+                enemy.StartEnemy();
+            }
+            
+            _GameStarted = value;
+        }
+    }
+
     [SerializeField] private Item testItem;
 
     [SerializeField] private GameObject[] RandomSpawningItems;
@@ -40,6 +59,8 @@ public class GameManager : MonoBehaviour
 
     private void Update()
     {
+        Debug.Log(GameStarted);
+        
         if (PlayerControl.keyboardControls)
         {
             if (Input.GetKeyDown(KeyCode.Escape))
@@ -89,7 +110,7 @@ public class GameManager : MonoBehaviour
 
         SpawnItems();
 
-        GamePaused = false;
+        GameStarted = false;
         pauseObjects.SetActive(false);
         otherInterface.SetActive(true);
         Time.timeScale = 1f;
@@ -102,8 +123,12 @@ public class GameManager : MonoBehaviour
 
             enemy.walkingSource.enabled = true;
         }
+
+        GameStartedInThisGame = false;
     }
 
+    public void StartGame() => GameStarted = true;
+    
     public static void SwitchToMainMenu()
     {
         SceneManager.LoadScene("Menu");

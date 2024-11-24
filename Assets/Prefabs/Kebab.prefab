@@ -151,10 +151,10 @@ BoxCollider:
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 4294967295
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 8
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
@@ -201,12 +201,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5efcb513110f970408c18da011e204c6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isItemInChest: 1
   guiName: "\u041A\u0435\u0431\u0430\u0431"
   loudFall: 1
   randomSpawning: 1
   spawnPoint: {fileID: 0}
-  exludePresets: []
-  ownPresets: []
   carryingPosition: {x: 0.29, y: 0, z: -0.32}
   carryingRotation: {x: 0, y: 0, z: 10.81}
   specialPosition: {x: 0.44, y: 0.36, z: -0.3}

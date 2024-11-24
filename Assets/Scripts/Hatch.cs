@@ -36,6 +36,8 @@ public class Hatch : MonoBehaviour, IInteractable
 
                 locked = false;
             }
+            else
+                GameManager.instance.MessagePlayer("Нельзя использовать " + PlayerControl.CurrentItemName() + " на этом.");
         }
         else if (opened == false)
         { 

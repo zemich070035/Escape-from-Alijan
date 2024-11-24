@@ -28,5 +28,7 @@ public class Lock : MonoBehaviour, IInteractable
                 rb.AddForce(transform.forward * dropForce);
             }
         }
+        else
+            GameManager.instance.MessagePlayer("Нельзя использовать " + PlayerControl.CurrentItemName() + " на этом.");
     }
 }

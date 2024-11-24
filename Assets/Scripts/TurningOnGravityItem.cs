@@ -1,8 +1,14 @@
+using System.Collections;
 using UnityEngine;
 
 public class TurningOnGravityItem : Item
 {
     [SerializeField] private ItemTypes neededItem;
+
+    //protected override IEnumerator SoundOverlapHandlerCoroutine(AudioClip clip)
+    //{
+    //    return base.SoundOverlapHandlerCoroutine(clip);
+    //}
 
     protected override void Start()
     {
@@ -21,5 +27,7 @@ public class TurningOnGravityItem : Item
             pickable = true;
             rb.isKinematic = false;
         }
+        else if (!pickable && PlayerControl.CurrentItemType != neededItem)
+            GameManager.instance.MessagePlayer("Нельзя использовать " + PlayerControl.CurrentItemName() + " на этом.");
     }
 }

@@ -21,5 +21,7 @@ public class ParrotLock : Lock
                 opened = true;
             }
         }
+        else if (!opened)
+            GameManager.instance.MessagePlayer("Нельзя использовать " + PlayerControl.CurrentItemName() + " на этом.");
     }
 }

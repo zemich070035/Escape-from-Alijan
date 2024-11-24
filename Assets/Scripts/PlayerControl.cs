@@ -38,6 +38,13 @@ public class PlayerControl : MonoBehaviour
             _currentItem = value;
         }
     }
+    public static string CurrentItemName()
+    {
+        if (CurrentItem != null)
+            return CurrentItem.guiName;
+        else
+            return "Ничего";
+    }
 
     public static bool blocked = false;
     

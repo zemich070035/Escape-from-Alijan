@@ -179,7 +179,7 @@ public class Enemy : MonoBehaviour
                     break;
 
                 case EnemyMode.Killing:
-                    if (!isKilling && !isPlayerHiding)
+                    if (!isKilling)
                     {
                         isKilling = true;
                         Kill();
@@ -241,9 +241,12 @@ public class Enemy : MonoBehaviour
 
     public void StartEnemy()
     {
-        EnemyStarted = true;
-        agent.isStopped = false;
-        walkingSource.mute = false;
+        if (OptionsValuesManager.DifficultyLevel != DifficultyLevels.Practice)
+        {
+            EnemyStarted = true;
+            agent.isStopped = false;
+            walkingSource.mute = false;
+        }
     }
 
     private IEnumerator ChasingCoroutine()
@@ -292,24 +295,26 @@ public class Enemy : MonoBehaviour
 
     public IEnumerator CheckingSoundCoroutine(Vector3 checkingPos)
     {
-        StopCoroutine("RoamingCoroutine");
-        StopCoroutine("ChasingCoroutine");
-        StopCoroutine("CheckingPlayerCoroutine");
-        CurrentMode = EnemyMode.CheckingSound;
+        if (CurrentMode != EnemyMode.Chasing && CurrentMode != EnemyMode.Checking)
+        {
+            StopCoroutine("RoamingCoroutine");
+            StopCoroutine("CheckingPlayerCoroutine");
+            CurrentMode = EnemyMode.CheckingSound;
 
-        CurrentAnimationState = AnimationState.Walking;
-        walkingSource.mute = false;
+            CurrentAnimationState = AnimationState.Walking;
+            walkingSource.mute = false;
 
-        agent.SetDestination(checkingPos);
+            agent.SetDestination(checkingPos);
 
-        yield return new WaitUntil(() => Vector3.Distance(positionOnGround.position, checkingPos) < 2f);
+            yield return new WaitUntil(() => Vector3.Distance(positionOnGround.position, checkingPos) < 2f);
 
-        CurrentAnimationState = AnimationState.Idle;
-        walkingSource.mute = true;
+            CurrentAnimationState = AnimationState.Idle;
+            walkingSource.mute = true;
 
-        yield return new WaitForSeconds(5f);
+            yield return new WaitForSeconds(5f);
 
-        CurrentMode = EnemyMode.Roaming;
+            CurrentMode = EnemyMode.Roaming;
+        }
     }
 
     private IEnumerator CheckingHidingPosCoroutine(Vector3 checkingPos)

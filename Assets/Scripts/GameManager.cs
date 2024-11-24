@@ -59,8 +59,6 @@ public class GameManager : MonoBehaviour
 
     private void Update()
     {
-        Debug.Log(GameStarted);
-        
         if (PlayerControl.keyboardControls)
         {
             if (Input.GetKeyDown(KeyCode.Escape))

@@ -75,6 +75,8 @@ public class Parrot : MonoBehaviour, IInteractable
 
                 used = true;
             }
+            else
+                GameManager.instance.MessagePlayer("Нельзя использовать " + PlayerControl.CurrentItemName() + " на этом.");
         }
     }
 }

@@ -41,6 +41,8 @@ public class Bowl : MonoBehaviour, IInteractable
             itemsInBowlCount++;
             itemsInBowl.Add(item.gameObject);
         }
+        else
+            GameManager.instance.MessagePlayer("Нельзя использовать " + PlayerControl.CurrentItemName() + " на этом.");
     }
 
     public void SpawnKey()

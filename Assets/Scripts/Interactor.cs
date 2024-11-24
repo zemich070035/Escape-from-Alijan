@@ -57,8 +57,20 @@ public class Interactor : MonoBehaviour
                 if (enviroment.collider.gameObject.tag == "InteractableEnviroment")
                 {
                     hitInfo.collider.gameObject.TryGetComponent(out Item item);
+                    hitInfo.collider.gameObject.TryGetComponent(out TurningOnGravityItem gravityItem);
 
-                    if (item != null)
+                    Debug.Log(gravityItem);
+
+                    if (gravityItem != null)
+                    {
+                        if (!gravityItem.isItemInChest)
+                        {
+                            interactHint.enabled = true;
+
+                            interactButton.color = InteractButtonEnabledColor;
+                        }
+                    }
+                    else if (item != null)
                     {
                         if (!item.isItemInChest && item.pickable)
                         {
@@ -78,10 +90,22 @@ public class Interactor : MonoBehaviour
             else
             {
                 hitInfo.collider.gameObject.TryGetComponent(out Item item);
+                hitInfo.collider.gameObject.TryGetComponent(out TurningOnGravityItem gravityItem);
 
-                if (item != null)
+                Debug.Log(gravityItem);
+
+                if (gravityItem != null)
                 {
-                    if (/*item.isItemInChest && */item.pickable)
+                    if (!gravityItem.isItemInChest)
+                    {
+                        interactHint.enabled = true;
+
+                        interactButton.color = InteractButtonEnabledColor;
+                    }
+                }
+                else if (item != null)
+                {
+                    if (!item.isItemInChest && item.pickable)
                     {
                         interactHint.enabled = true;
 

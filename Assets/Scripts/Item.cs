@@ -18,8 +18,8 @@ public class Item : MonoBehaviour, IInteractable
 
     private Enemy enemy;
 
-    [SerializeField] private bool loudFall;
-    private bool canBeLoud = false;
+    //[SerializeField] private bool loudFall;
+    //private bool canBeLoud = false;
 
     [SerializeField] public bool randomSpawning;
     [SerializeField] private Transform spawnPoint;
@@ -32,6 +32,8 @@ public class Item : MonoBehaviour, IInteractable
     [SerializeField] public Vector3 specialPosition;
     [SerializeField] public Vector3 specialRotation;
 
+    [SerializeField] private Transform dropPoint;
+
     private const float throwForce = 150f;
     [SerializeField] private const float minDistanceToDrop = 1.5f;
 
@@ -42,6 +44,26 @@ public class Item : MonoBehaviour, IInteractable
     public ItemTypes ItemType;
     
     public bool pickable;
+
+    private Vector3 lastTimeFloorPosition;
+
+    private void Update()
+    {
+        if (transform.position.y < -2f)
+        {
+            transform.position = lastTimeFloorPosition + new Vector3(0f, 2f, 0f);
+
+            transform.rotation = Quaternion.identity;
+
+            rb.velocity = Vector3.zero;
+        }  
+        
+        if (PlayerControl.CurrentItemType == ItemType)
+        {
+            transform.localPosition = carryingPosition;
+            transform.localRotation = Quaternion.Euler(carryingRotation);
+        }
+    }
 
     public virtual void Interact()
     {
@@ -113,29 +135,34 @@ public class Item : MonoBehaviour, IInteractable
 
     protected void OnCollisionEnter(Collision collision)
     {
-        if (collision.gameObject.tag == "Floor" && PlayerControl.CurrentItemType != ItemType && loudFall)
+        if (collision.gameObject.tag == "Floor")
         {
-            Debug.Log("Dropped!");
+            lastTimeFloorPosition = collision.contacts[collision.contacts.Length - 1].point;
+        }
+        
+        //if (collision.gameObject.tag == "Floor" && PlayerControl.CurrentItemType != ItemType && loudFall)
+        //{
+        //    Debug.Log("Dropped!");
 
-            if (enemy != null)
-                if (!enemy.isKilling && enemy.CurrentMode != EnemyMode.Chasing && enemy.CurrentMode != EnemyMode.Checking)
-                {
-                    enemy.GetComponent<NavMeshAgent>().autoBraking = true;
+        //    if (enemy != null)
+        //        if (!enemy.isKilling && enemy.CurrentMode != EnemyMode.Chasing && enemy.CurrentMode != EnemyMode.Checking)
+        //        {
+        //            enemy.GetComponent<NavMeshAgent>().autoBraking = true;
 
-                    enemy.StopCoroutine("RoamingCoroutine");
-                    enemy.StartCoroutine("CheckingSoundCoroutine", collision.GetContact(collision.contacts.Length - 1).point);
-                }
+        //            enemy.StopCoroutine("RoamingCoroutine");
+        //            enemy.StartCoroutine("CheckingSoundCoroutine", collision.GetContact(collision.contacts.Length - 1).point);
+        //        }
 
-            Debug.Log(canBeLoud);
+        //    Debug.Log(canBeLoud);
             
-            if (canBeLoud)
-            {
-                AudioSource.PlayClipAtPoint(fallingSound, collision.GetContact(collision.contacts.Length - 1).point);
+        //    if (canBeLoud)
+        //    {
+        //        AudioSource.PlayClipAtPoint(fallingSound, collision.GetContact(collision.contacts.Length - 1).point);
 
-                canBeLoud = false;
-                StartCoroutine("SoundOverlapHandlerCoroutine");
-            }
-        }   
+        //        canBeLoud = false;
+        //        StartCoroutine("SoundOverlapHandlerCoroutine");
+        //    }
+        //}   
     }
 
     //private IEnumerator ItemInChestCoroutine()
@@ -160,21 +187,21 @@ public class Item : MonoBehaviour, IInteractable
         Debug.Log("Method");
     }
 
-    protected virtual IEnumerator SoundOverlapHandlerCoroutine()
-    {
-        Debug.Log("Started SoundOverlapHandlerCoroutine!");
+    //protected virtual IEnumerator SoundOverlapHandlerCoroutine()
+    //{
+    //    Debug.Log("Started SoundOverlapHandlerCoroutine!");
         
-        yield return new WaitForSeconds(1f);
+    //    yield return new WaitForSeconds(1f);
 
-        canBeLoud = true;
-    }
+    //    canBeLoud = true;
+    //}
 
     protected virtual void Start()
     {
-        canBeLoud = false;
+        //canBeLoud = false;
 
-        if (loudFall)
-            StartCoroutine("SoundOverlapHandlerCoroutine");
+        //if (loudFall)
+        //    StartCoroutine("SoundOverlapHandlerCoroutine");
 
         enemy = GameObject.FindGameObjectWithTag("Enemy").GetComponent<Enemy>();
         

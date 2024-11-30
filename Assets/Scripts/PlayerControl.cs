@@ -43,7 +43,7 @@ public class PlayerControl : MonoBehaviour
         if (CurrentItem != null)
             return CurrentItem.guiName;
         else
-            return "Ничего";
+            return "Пустые Руки";
     }
 
     public static bool blocked = false;

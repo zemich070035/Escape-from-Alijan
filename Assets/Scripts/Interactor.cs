@@ -50,9 +50,9 @@ public class Interactor : MonoBehaviour
 
         if (Physics.Raycast(r, out RaycastHit hitInfo, interactRange, 1 << 7))
         {
-            Debug.DrawLine(interactSource.position, hitInfo.transform.position);
+            Debug.DrawLine(interactSource.position, hitInfo.point);
             
-            if (Physics.Linecast(interactSource.position, hitInfo.transform.position, out RaycastHit enviroment, 1 << 6))
+            if (Physics.Linecast(interactSource.position, hitInfo.point, out RaycastHit enviroment, 1 << 6))
             {
                 if (enviroment.collider.gameObject.tag == "InteractableEnviroment")
                 {
@@ -91,8 +91,6 @@ public class Interactor : MonoBehaviour
             {
                 hitInfo.collider.gameObject.TryGetComponent(out Item item);
                 hitInfo.collider.gameObject.TryGetComponent(out TurningOnGravityItem gravityItem);
-
-                Debug.Log(gravityItem);
 
                 if (gravityItem != null)
                 {
@@ -137,7 +135,7 @@ public class Interactor : MonoBehaviour
         {
             Debug.Log("Identified interact obj == " + hitInfo.collider.gameObject.name);
             
-            if (Physics.Linecast(interactSource.position, hitInfo.transform.position, out RaycastHit enviroment, 1 << 6))
+            if (Physics.Linecast(interactSource.position, hitInfo.point, out RaycastHit enviroment, 1 << 6))
             {
                 Debug.Log("Enviroment == " + enviroment.collider.gameObject.name);
                 

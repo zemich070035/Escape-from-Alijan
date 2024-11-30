@@ -5,6 +5,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.Rendering.PostProcessing;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class GameManager : MonoBehaviour
 {
@@ -54,6 +55,7 @@ public class GameManager : MonoBehaviour
     private DifficultyLevels difficulty;
 
     [SerializeField] private TextMeshProUGUI messageText;
+    [SerializeField] public RawImage BlackScreen;
 
     public static GameManager instance;
 
@@ -66,6 +68,7 @@ public class GameManager : MonoBehaviour
 
             if (Input.GetKeyDown(KeyCode.R))
             {
+                StartCoroutine("StartBlackScreen");
             }
         }
 
@@ -125,7 +128,34 @@ public class GameManager : MonoBehaviour
         GameStartedInThisGame = false;
     }
 
+    private void Start()
+    {
+        StartCoroutine("StartBlackScreen");
+    }
+
     public void StartGame() => GameStarted = true;
+
+    private IEnumerator StartBlackScreen()
+    {
+        BlackScreen.enabled = true;
+
+        var blackColor = Color.black;
+        blackColor.a = 1f;
+        BlackScreen.color = blackColor;
+
+        while (BlackScreen.color.a > 0f)
+        {
+            var tempColor = BlackScreen.color;
+            tempColor.a -= 0.005f;
+
+            BlackScreen.color = tempColor;
+
+            yield return null;
+
+            Debug.Log("Blackening");
+            Debug.Log(BlackScreen.color.a);
+        }
+    }
     
     public static void SwitchToMainMenu()
     {

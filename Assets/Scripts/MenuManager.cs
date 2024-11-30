@@ -21,6 +21,8 @@ public class MenuManager : MonoBehaviour
         blackScreen.gameObject.SetActive(false);
 
         Cursor.lockState = CursorLockMode.None;
+
+
     }
 
     private void SwitchToGameplay() => StartCoroutine("SwitchToGameplayCoroutine");

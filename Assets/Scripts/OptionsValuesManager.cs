@@ -13,7 +13,16 @@ public class OptionsValuesManager : MonoBehaviour
     public static GraphicLevels GraphicLevel = GraphicLevels.Low;
     public static DifficultyLevels DifficultyLevel = DifficultyLevels.Practice;
     
-    public float CameraSensivity => Options.sensivitySlider.value;
+    public float CameraSensivity
+    {
+        get
+        {
+            if (Options != null)
+                return Options.sensivitySlider.value;
+            else
+                return 5f;
+        }
+    }
     
     [SerializeField] private AudioMixer _masterMixer;
     private static AudioMixer masterMixer;

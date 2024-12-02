@@ -18,9 +18,26 @@ public class OptionsValuesManager : MonoBehaviour
         get
         {
             if (Options != null)
-                return Options.sensivitySlider.value;
+                return CameraControl.sensivity;
             else
                 return 5f;
+        }
+    }
+
+    public float MusicVolume
+    {
+        get
+        {
+            if (Options != null)
+            {
+                masterMixer.GetFloat("Music", out float volume);
+
+                return volume;
+            }
+            else
+            {
+                return 0f;
+            }
         }
     }
     

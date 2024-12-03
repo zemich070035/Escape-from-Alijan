@@ -3,33 +3,50 @@ using System.Collections.Generic;
 using UnityEngine.UI;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using TMPro;
 
 public class OptionsMenu : MonoBehaviour
 {
-    private OptionsValuesManager options;
-
     [SerializeField] public Slider musicVolumeSlider;
     [SerializeField] public Slider sensivitySlider;
+    [SerializeField] public TMP_Dropdown graphicsDropdown;
+
+    [SerializeField] public bool MainMenuOptions;
 
     private void Update()
     {
         //if (Input.GetKeyDown(KeyCode.F))
         //{
-        //    musicVolumeSlider.SetValueWithoutNotify(musicVolumeSlider.minValue / 4);
-
-        //    OptionsValuesManager.instance.ChangeMusicVolume();
+        //    graphicsDropdown.captionText.text = "àûûûûû";
         //}
+    }
 
-        //Debug.Log(musicVolumeSlider.value);
+    private void Awake()
+    {
+        OptionsValuesManager.instance.Options = this;
     }
 
     private void OnEnable()
     {
-        options = OptionsValuesManager.instance;
-        
-        options.Options = this;
+        musicVolumeSlider.SetValueWithoutNotify(PlayerPrefs.GetFloat("MusicVolume"));
 
-        musicVolumeSlider.SetValueWithoutNotify(OptionsValuesManager.instance.MusicVolume);
-        sensivitySlider.SetValueWithoutNotify(OptionsValuesManager.instance.CameraSensivity);
+        sensivitySlider.SetValueWithoutNotify(PlayerPrefs.GetFloat("Sensivity"));
+
+        if (graphicsDropdown)
+            graphicsDropdown.captionText.text = OptionsValuesManager.GraphicLevelName;
+    }
+
+    private void OnDisable()
+    {
+        PlayerPrefs.SetFloat("Sensivity", sensivitySlider.value);
+
+        PlayerPrefs.SetFloat("MusicVolume", musicVolumeSlider.value);
+    }
+
+    private void OnDestroy()
+    {
+        PlayerPrefs.SetFloat("Sensivity", sensivitySlider.value);
+
+        PlayerPrefs.SetFloat("MusicVolume", musicVolumeSlider.value);
     }
 }

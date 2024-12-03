@@ -211,8 +211,6 @@ public class Item : MonoBehaviour, IInteractable
         itemPos = GameObject.FindGameObjectWithTag("ItemPos");
         rb = GetComponent<Rigidbody>();
 
-        Debug.Log("Start");
-
         isItemInChest = false;
     }
 }

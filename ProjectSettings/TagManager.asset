@@ -12,6 +12,7 @@ TagManager:
   - Panel
   - VisibleThroughEnviroment
   - OptionsManager
+  - OptionsMenu
   layers:
   - Default
   - TransparentFX

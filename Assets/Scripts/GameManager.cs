@@ -56,6 +56,7 @@ public class GameManager : MonoBehaviour
 
     [SerializeField] private TextMeshProUGUI messageText;
     [SerializeField] public RawImage BlackScreen;
+    [SerializeField] private OptionsMenu localOptionsMenu;
 
     public static GameManager instance;
 
@@ -68,14 +69,18 @@ public class GameManager : MonoBehaviour
 
             if (Input.GetKeyDown(KeyCode.R))
             {
-                StartCoroutine("StartBlackScreen");
+                ChangeCameraSensivity();
             }
         }
 
+        Debug.Log(OptionsValuesManager.instance.CameraSensivity);
+        Debug.Log(OptionsValuesManager.CameraSensivityOnSave);
     }
 
     private void Awake()
     {
+        Time.timeScale = 1f;
+
         instance = this;
 
         ChestLid = _chestLid;
@@ -86,10 +91,11 @@ public class GameManager : MonoBehaviour
         volume.profile.TryGetSettings(out v);
         volume.profile.TryGetSettings(out ao);
 
+        enemy = GameObject.FindGameObjectWithTag("Enemy").GetComponent<Enemy>();
+        enemy.gameObject.SetActive(true);
+
         if (OptionsValuesManager.instance != null)
         {
-            CameraControl.sensivity = OptionsValuesManager.instance.CameraSensivity;
-
             difficulty = OptionsValuesManager.DifficultyLevel;
         }
         else
@@ -114,10 +120,9 @@ public class GameManager : MonoBehaviour
         GameStarted = false;
         pauseObjects.SetActive(false);
         otherInterface.SetActive(true);
-        Time.timeScale = 1f;
 
         messageText.gameObject.SetActive(false);
-
+        
         if (OptionsValuesManager.DifficultyLevel != DifficultyLevels.Practice)
         {
             enemy.walkingSource.mute = false;
@@ -126,14 +131,29 @@ public class GameManager : MonoBehaviour
         }
 
         GameStartedInThisGame = false;
+
+        OptionsValuesManager.instance.Options = localOptionsMenu;
+
+        ChangeCameraSensivity();
+
+        ChangePauseState();
+        ChangePauseState();
     }
 
     private void Start()
     {
+        CameraControl.sensivity = OptionsValuesManager.CameraSensivityOnSave;
+
         StartCoroutine("StartBlackScreen");
     }
 
-    public void StartGame() => GameStarted = true;
+    public void StartGame()
+    {
+        GameStarted = true;
+
+        if (difficulty == DifficultyLevels.Practice)
+            enemy.gameObject.SetActive(false);
+    }
 
     private IEnumerator StartBlackScreen()
     {
@@ -157,8 +177,10 @@ public class GameManager : MonoBehaviour
         }
     }
     
-    public static void SwitchToMainMenu()
+    public void SwitchToMainMenu()
     {
+        Time.timeScale = 1f;
+
         SceneManager.LoadScene("Menu");
     }
 
@@ -294,7 +316,7 @@ public class GameManager : MonoBehaviour
                 v.active = true;
                 break;
 
-            case GraphicLevels.Normal:
+            case GraphicLevels.Medium:
                 mb.active = false;
                 ae.active = true;
                 cg.active = true;
@@ -311,22 +333,12 @@ public class GameManager : MonoBehaviour
                 break;
         }
     }
-
-    private IEnumerator DespawnEnemy()
-    {
-        enemy.walkingSource.enabled = false;
-        
-        yield return new WaitForSeconds(2f);
-
-        Destroy(enemy.gameObject);
-    }
     
     private void SetDifficulty()
     {
         switch (difficulty)
         {
             case DifficultyLevels.Practice:
-                StartCoroutine("DespawnEnemy");
                 break;
 
             case DifficultyLevels.Easy:
@@ -353,24 +365,8 @@ public class GameManager : MonoBehaviour
             array[random] = tmp;
         }
     }
-    void ShuffleArray(Transform[] array)
-    {
-        for (int item = 0; item < array.Length; item++)
-        {
-            var tmp = array[item];
-            int random = Random.Range(item, array.Length);
-            array[item] = array[random];
-            array[random] = tmp;
-        }
-    }
 
-    public void ChangeSensivity()
-    {
-        CameraControl.sensivity = OptionsValuesManager.instance.CameraSensivity;
-    }
+    public void ChangeCameraSensivity() => OptionsValuesManager.instance.ChangeCameraSensivity();
 
-    public void ChangeMusicVolume()
-    {
-        OptionsValuesManager.instance.ChangeMusicVolume();
-    }
+    public void ChangeMusicVolume() => OptionsValuesManager.instance.ChangeMusicVolume();
 }

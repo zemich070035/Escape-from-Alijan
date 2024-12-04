@@ -13,6 +13,7 @@ TagManager:
   - VisibleThroughEnviroment
   - OptionsManager
   - OptionsMenu
+  - GraphicsCaptionText
   layers:
   - Default
   - TransparentFX

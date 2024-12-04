@@ -72,9 +72,6 @@ public class GameManager : MonoBehaviour
                 ChangeCameraSensivity();
             }
         }
-
-        Debug.Log(OptionsValuesManager.instance.CameraSensivity);
-        Debug.Log(OptionsValuesManager.CameraSensivityOnSave);
     }
 
     private void Awake()

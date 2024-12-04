@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.InteropServices.WindowsRuntime;
+using TMPro;
 using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.UI;
@@ -11,31 +12,20 @@ public enum DifficultyLevels { Practice, Easy, Normal, Hard }
 
 public class OptionsValuesManager : MonoBehaviour
 {
-    public static string GraphicLevelName { get; private set; }
-    private static GraphicLevels _graphicLevel;
-    public static GraphicLevels GraphicLevel
-    {
-        get { return _graphicLevel; }
-
-        set
+    public static string GraphicLevelName
+    { 
+        get
         {
-            _graphicLevel = value;
-
-            switch (value)
-            {
-                case GraphicLevels.Low:
-                    GraphicLevelName = "Низкая";
-                    break;
-                case GraphicLevels.Medium:
-                    GraphicLevelName = "Средняя";
-                    break;
-                case GraphicLevels.High:
-                    GraphicLevelName = "Высокая";
-                    break;
-
-            }
-        }
+            if (GraphicLevel == GraphicLevels.Low)
+                return "Низкая";
+            else if (GraphicLevel == GraphicLevels.Medium)
+                return "Средняя";
+            else
+                return "Высокая";
+        } 
     }
+    public static GraphicLevels GraphicLevel { get; set; }
+
     public static DifficultyLevels DifficultyLevel = DifficultyLevels.Practice;
     
     public float CameraSensivity
@@ -76,6 +66,24 @@ public class OptionsValuesManager : MonoBehaviour
 
         _m_Source = GetComponent<AudioSource>();
         m_Source = _m_Source;
+
+        SetGraphicsSettings(PlayerPrefs.GetInt("GraphicLevel"));
+
+        Options = FindObjectOfType<OptionsMenu>(true);
+
+        ChangeMusicVolume();
+    }
+
+    private void Update()
+    {
+        //Debug.Log(Options.graphicsDropdown.captionText.text);
+        //Debug.Log(GraphicLevelName);
+        //Debug.Log(PlayerPrefs.GetInt("GraphicLevel"));
+    }
+
+    private void OnLevelWasLoaded(int level)
+    {
+        Options = FindObjectOfType<OptionsMenu>(true);
     }
 
     public void ChangeMusicVolume()
@@ -96,14 +104,20 @@ public class OptionsValuesManager : MonoBehaviour
         switch (graphicsNum)
         {
             case 0:
-                GraphicLevel = GraphicLevels.Low; 
+                GraphicLevel = GraphicLevels.Low;
+                PlayerPrefs.SetInt("GraphicLevel", 0);
                 break;
             case 1:
                 GraphicLevel = GraphicLevels.Medium;
+                PlayerPrefs.SetInt("GraphicLevel", 1);
                 break;
             case 2:
                 GraphicLevel = GraphicLevels.High;
+                PlayerPrefs.SetInt("GraphicLevel", 2);
                 break;
         }
+
+        Debug.Log(Options.GraphicsCaptionText.text);
+        Debug.Log(Options.graphicsDropdown.captionText.text);
     }
 }

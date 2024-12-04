@@ -10,20 +10,18 @@ public class OptionsMenu : MonoBehaviour
     [SerializeField] public Slider musicVolumeSlider;
     [SerializeField] public Slider sensivitySlider;
     [SerializeField] public TMP_Dropdown graphicsDropdown;
-
-    [SerializeField] public bool MainMenuOptions;
+    [SerializeField] public TextMeshProUGUI GraphicsCaptionText;
 
     private void Update()
     {
-        //if (Input.GetKeyDown(KeyCode.F))
-        //{
-        //    graphicsDropdown.captionText.text = "àûûûûû";
-        //}
-    }
+        if (Input.GetKeyDown(KeyCode.F))
+        {
+            OptionsValuesManager.instance.ChangeMusicVolume();
+        }
 
-    private void Awake()
-    {
-        OptionsValuesManager.instance.Options = this;
+        //Debug.Log(OptionsValuesManager.GraphicLevel);
+        //Debug.Log(OptionsValuesManager.GraphicLevelName);
+        //Debug.Log(PlayerPrefs.GetInt("GraphicLevel"));
     }
 
     private void OnEnable()
@@ -33,20 +31,18 @@ public class OptionsMenu : MonoBehaviour
         sensivitySlider.SetValueWithoutNotify(PlayerPrefs.GetFloat("Sensivity"));
 
         if (graphicsDropdown)
-            graphicsDropdown.captionText.text = OptionsValuesManager.GraphicLevelName;
+            GraphicsCaptionText.text = OptionsValuesManager.GraphicLevelName;
     }
 
+    private void SaveSettings()
+    {
+        PlayerPrefs.SetFloat("Sensivity", sensivitySlider.value);
+
+        PlayerPrefs.SetFloat("MusicVolume", musicVolumeSlider.value);
+    }
+    
     private void OnDisable()
     {
-        PlayerPrefs.SetFloat("Sensivity", sensivitySlider.value);
-
-        PlayerPrefs.SetFloat("MusicVolume", musicVolumeSlider.value);
-    }
-
-    private void OnDestroy()
-    {
-        PlayerPrefs.SetFloat("Sensivity", sensivitySlider.value);
-
-        PlayerPrefs.SetFloat("MusicVolume", musicVolumeSlider.value);
+        SaveSettings();
     }
 }

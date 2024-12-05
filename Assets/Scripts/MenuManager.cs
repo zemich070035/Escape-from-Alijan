@@ -16,9 +16,20 @@ public class MenuManager : MonoBehaviour
     [SerializeField] private GameObject options;
     [SerializeField] private GameObject difficultyButtons;
 
+    public static MenuManager instance;
+
+    private void Awake()
+    {
+        instance = this;
+    }
+
     private void Start()
     {
         blackScreen.gameObject.SetActive(false);
+
+        SwitchOptions();
+        OptionsValuesManager.instance.ChangeMusicVolume();
+        SwitchOptions();
 
         Cursor.lockState = CursorLockMode.None;
     }
@@ -91,6 +102,12 @@ public class MenuManager : MonoBehaviour
         options.SetActive(!options.activeSelf);
     }
 
+    public void ChangeMusicVolume() => OptionsValuesManager.instance.ChangeMusicVolume();
+
+    public void SetGraphicsSettings(int graphicsNum) => OptionsValuesManager.instance.SetGraphicsSettings(graphicsNum);
+
+    public void ChangeCameraSensivity() => OptionsValuesManager.instance.ChangeCameraSensivity();
+    
     public void Quit()
     {
         Application.Quit();

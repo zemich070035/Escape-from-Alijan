@@ -16,15 +16,16 @@ public class OptionsMenu : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.F))
         {
-            OptionsValuesManager.instance.ChangeMusicVolume();
+            
         }
-
-        //Debug.Log(OptionsValuesManager.GraphicLevel);
-        //Debug.Log(OptionsValuesManager.GraphicLevelName);
-        //Debug.Log(PlayerPrefs.GetInt("GraphicLevel"));
     }
 
     private void OnEnable()
+    {
+        LoadValues();
+    }
+
+    public void LoadValues()
     {
         musicVolumeSlider.SetValueWithoutNotify(PlayerPrefs.GetFloat("MusicVolume"));
 
@@ -40,6 +41,8 @@ public class OptionsMenu : MonoBehaviour
 
         PlayerPrefs.SetFloat("MusicVolume", musicVolumeSlider.value);
     }
+
+    public void SetGraphicCaptionText() => GraphicsCaptionText.text = OptionsValuesManager.GraphicLevelName;
     
     private void OnDisable()
     {

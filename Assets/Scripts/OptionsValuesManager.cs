@@ -54,10 +54,17 @@ public class OptionsValuesManager : MonoBehaviour
 
     [HideInInspector] public OptionsMenu Options;
     
-    public static OptionsValuesManager instance;
+    public static OptionsValuesManager instance { get; private set; }
 
     private void Awake()
     {
+        if (instance != null && instance != this)
+        {
+            Destroy(gameObject);
+
+            return;
+        }
+
         instance = this;
 
         DontDestroyOnLoad(gameObject);
@@ -67,11 +74,11 @@ public class OptionsValuesManager : MonoBehaviour
         _m_Source = GetComponent<AudioSource>();
         m_Source = _m_Source;
 
-        SetGraphicsSettings(PlayerPrefs.GetInt("GraphicLevel"));
-
         Options = FindObjectOfType<OptionsMenu>(true);
 
-        ChangeMusicVolume();
+        Options.LoadValues();
+
+        SetGraphicsSettings(PlayerPrefs.GetInt("GraphicLevel"));
     }
 
     private void Update()
@@ -88,7 +95,7 @@ public class OptionsValuesManager : MonoBehaviour
 
     public void ChangeMusicVolume()
     {
-        if (Options.musicVolumeSlider.value == Options.musicVolumeSlider.minValue)
+        if (Options.musicVolumeSlider.minValue == Options.musicVolumeSlider.value)
             masterMixer.SetFloat("Music", -80f);
         else
             masterMixer.SetFloat("Music", Options.musicVolumeSlider.value);
@@ -117,7 +124,6 @@ public class OptionsValuesManager : MonoBehaviour
                 break;
         }
 
-        Debug.Log(Options.GraphicsCaptionText.text);
-        Debug.Log(Options.graphicsDropdown.captionText.text);
+        Options.SetGraphicCaptionText();
     }
 }

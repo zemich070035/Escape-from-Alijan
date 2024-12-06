@@ -14,6 +14,7 @@ public class MenuManager : MonoBehaviour
 
     [SerializeField] private GameObject mainButtons;
     [SerializeField] private GameObject options;
+    [SerializeField] private GameObject statsScreen;
     [SerializeField] private GameObject difficultyButtons;
 
     public static MenuManager instance;
@@ -97,9 +98,15 @@ public class MenuManager : MonoBehaviour
         difficultyButtons.SetActive(!difficultyButtons.activeSelf);
     }
 
-    public void SwitchOptions()
+    public void SwitchOptions() => options.SetActive(!options.activeSelf);
+
+    public void SwitchStats()
     {
-        options.SetActive(!options.activeSelf);
+        options.SetActive(false);
+        
+        mainButtons.SetActive(!mainButtons.activeSelf);
+
+        statsScreen.SetActive(!statsScreen.activeSelf);
     }
 
     public void ChangeMusicVolume() => OptionsValuesManager.instance.ChangeMusicVolume();

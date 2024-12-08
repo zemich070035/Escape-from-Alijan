@@ -9,10 +9,9 @@ public enum EnemyMode { Roaming, Chasing, Checking, CheckingSound, CheckingHidin
 
 public class Enemy : MonoBehaviour
 {
-    [SerializeField] private MusicPlayer musicPlayer;
+    [SerializeField] private MusicPlayer musicPlayer => GameManager.instance.MusicPlayer;
     [SerializeField] private AudioClip usualTheme;
     [SerializeField] private AudioClip chaseTheme;
-    [SerializeField] private AudioClip silence;
 
     [SerializeField] public AudioSource walkingSource;
     [SerializeField] private Speech speech;
@@ -27,7 +26,6 @@ public class Enemy : MonoBehaviour
     public float Speed { get { return agent.speed; } set { agent.speed = value; } }
 
     [SerializeField] private Camera killCamera;
-    [SerializeField] private RawImage blackScreen;
     public bool EnemyStarted { get; private set; }
     
     public static GameObject currentHidingCheckingPosition;
@@ -196,8 +194,6 @@ public class Enemy : MonoBehaviour
     {
         player = GameObject.FindGameObjectWithTag("Player");
         
-        blackScreen.enabled = false;
-        
         killCamera.gameObject.SetActive(false);
 
         CurrentMode = EnemyMode.Roaming;
@@ -360,36 +356,6 @@ public class Enemy : MonoBehaviour
             yield return new WaitForSeconds(5f);
         }
     }
-
-    public IEnumerator BlackScreenCoroutine()
-    {
-        yield return new WaitForSeconds(4f);
-
-        blackScreen.enabled = true;
-        
-        var blackColor = Color.black;
-        blackColor.a = 0f;
-        blackScreen.color = blackColor;
-        
-        while (blackScreen.color.a < 1)
-        {
-            var tempColor = blackScreen.color;
-            tempColor.a += 0.01f;
-
-            blackScreen.color = tempColor;
-            
-            yield return null;
-
-            Debug.Log("Blackening");
-            Debug.Log(blackScreen.color.a);
-        }
-
-        musicPlayer.Clip = silence;
-
-        yield return new WaitForSeconds(2f);
-
-        GameManager.instance.SwitchToMainMenu();
-    }
     
     private void GoToRandomWaypoint()
     {
@@ -433,11 +399,9 @@ public class Enemy : MonoBehaviour
 
         CurrentAnimationState = AnimationState.Kill;
 
-        //head.transform.rotation = transform.rotation;
-
         PlayerControl.DropItem();
 
-        StartCoroutine("BlackScreenCoroutine");
+        GameManager.instance.StartBlackeningCoroutine();
 
     }
 

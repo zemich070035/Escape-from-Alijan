@@ -35,6 +35,8 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    public Vector3 PlayerPositionOnFloor => player.transform.position - new Vector3(0f, player.GetComponent<CharacterController>().height / 2);
+
     [SerializeField] private Item testItem;
 
     [SerializeField] private GameObject[] RandomSpawningItems;
@@ -57,6 +59,14 @@ public class GameManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI messageText;
     [SerializeField] public RawImage BlackScreen;
     [SerializeField] private OptionsMenu localOptionsMenu;
+
+    [SerializeField] private RawImage blackScreen;
+
+    [SerializeField] public MusicPlayer MusicPlayer;
+
+    [SerializeField] private AudioClip silence;
+
+    [SerializeField] public PlayerControl player;
 
     public static GameManager instance;
 
@@ -228,7 +238,39 @@ public class GameManager : MonoBehaviour
             }
         }
     }
+
+    public void StartBlackeningCoroutine() => StartCoroutine("BlackScreenCoroutine");
     
+    public IEnumerator BlackScreenCoroutine()
+    {
+        yield return new WaitForSeconds(4f);
+
+        blackScreen.enabled = true;
+
+        var blackColor = Color.black;
+        blackColor.a = 0f;
+        blackScreen.color = blackColor;
+
+        while (blackScreen.color.a < 1)
+        {
+            var tempColor = blackScreen.color;
+            tempColor.a += 0.01f;
+
+            blackScreen.color = tempColor;
+
+            yield return null;
+
+            Debug.Log("Blackening");
+            Debug.Log(blackScreen.color.a);
+        }
+
+        MusicPlayer.Clip = silence;
+
+        yield return new WaitForSeconds(2f);
+
+        GameManager.instance.SwitchToMainMenu();
+    }
+
     private void SpawnItems()
     {
         ShuffleArray(presets);

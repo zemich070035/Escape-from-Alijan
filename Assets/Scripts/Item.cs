@@ -13,18 +13,11 @@ public class Item : MonoBehaviour, IInteractable
     public Door chest => GameManager.ChestLid;
     
     [SerializeField] public string guiName;
-    
+
     protected Rigidbody rb;
-
-    private Enemy enemy;
-
-    //[SerializeField] private bool loudFall;
-    //private bool canBeLoud = false;
 
     [SerializeField] public bool randomSpawning;
     [SerializeField] private Transform spawnPoint;
-    //[SerializeField] public GameObject excludePreset;
-    //[SerializeField] private Transform[] ownPresets;
     
     private GameObject itemPos;
     [SerializeField] private Vector3 carryingPosition;
@@ -49,20 +42,23 @@ public class Item : MonoBehaviour, IInteractable
 
     private void Update()
     {
-        if (transform.position.y < -2f)
-        {
-            transform.position = lastTimeFloorPosition + new Vector3(0f, 2f, 0f);
-
-            transform.rotation = Quaternion.identity;
-
-            rb.velocity = Vector3.zero;
-        }  
+        if (transform.position.y < lastTimeFloorPosition.y && transform.position.y < GameManager.instance.PlayerPositionOnFloor.y - 0.5f)
+            ReturnToFloor();
         
         if (PlayerControl.CurrentItemType == ItemType)
         {
             transform.localPosition = carryingPosition;
             transform.localRotation = Quaternion.Euler(carryingRotation);
         }
+    }
+
+    public void ReturnToFloor()
+    {
+        transform.position = lastTimeFloorPosition + new Vector3(0f, 2f, 0f);
+
+        transform.rotation = Quaternion.identity;
+
+        rb.velocity = Vector3.zero;
     }
 
     public virtual void Interact()
@@ -138,45 +134,8 @@ public class Item : MonoBehaviour, IInteractable
         if (collision.gameObject.tag == "Floor")
         {
             lastTimeFloorPosition = collision.contacts[collision.contacts.Length - 1].point;
-        }
-        
-        //if (collision.gameObject.tag == "Floor" && PlayerControl.CurrentItemType != ItemType && loudFall)
-        //{
-        //    Debug.Log("Dropped!");
-
-        //    if (enemy != null)
-        //        if (!enemy.isKilling && enemy.CurrentMode != EnemyMode.Chasing && enemy.CurrentMode != EnemyMode.Checking)
-        //        {
-        //            enemy.GetComponent<NavMeshAgent>().autoBraking = true;
-
-        //            enemy.StopCoroutine("RoamingCoroutine");
-        //            enemy.StartCoroutine("CheckingSoundCoroutine", collision.GetContact(collision.contacts.Length - 1).point);
-        //        }
-
-        //    Debug.Log(canBeLoud);
-            
-        //    if (canBeLoud)
-        //    {
-        //        AudioSource.PlayClipAtPoint(fallingSound, collision.GetContact(collision.contacts.Length - 1).point);
-
-        //        canBeLoud = false;
-        //        StartCoroutine("SoundOverlapHandlerCoroutine");
-        //    }
-        //}   
+        } 
     }
-
-    //private IEnumerator ItemInChestCoroutine()
-    //{
-    //    pickable = false;
-
-    //    isItemInChest = true;
-
-    //    yield return new WaitUntil(() => chest.opened == true);
-
-    //    pickable = true;
-
-    //    isItemInChest = true;
-    //}
 
     public void MakeItemInChest()
     {
@@ -187,28 +146,13 @@ public class Item : MonoBehaviour, IInteractable
         Debug.Log("Method");
     }
 
-    //protected virtual IEnumerator SoundOverlapHandlerCoroutine()
-    //{
-    //    Debug.Log("Started SoundOverlapHandlerCoroutine!");
-        
-    //    yield return new WaitForSeconds(1f);
-
-    //    canBeLoud = true;
-    //}
-
     protected virtual void Start()
     {
-        //canBeLoud = false;
-
-        //if (loudFall)
-        //    StartCoroutine("SoundOverlapHandlerCoroutine");
-
-        enemy = GameObject.FindGameObjectWithTag("Enemy").GetComponent<Enemy>();
-        
         if (!randomSpawning && spawnPoint != null)
             transform.position = spawnPoint.position;
         
         itemPos = GameObject.FindGameObjectWithTag("ItemPos");
+
         rb = GetComponent<Rigidbody>();
 
         isItemInChest = false;

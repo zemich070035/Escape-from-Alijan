@@ -64,7 +64,7 @@ public class MainDoor : MonoBehaviour, IInteractable
     {
         Enemy.isPlayerHiding = true;
 
-        enemy.StartCoroutine("BlackScreenCoroutine");
+        GameManager.instance.StartBlackeningCoroutine();
 
         yield return new WaitForSeconds(4f);
 
@@ -99,9 +99,10 @@ public class MainDoor : MonoBehaviour, IInteractable
     {
         if (PlayerControl.CurrentItemType != ItemTypes.DogKey || keyOpened == true)
         {
-            AudioSource.PlayClipAtPoint(lockedSound, transform.position);
-
-            GameManager.instance.MessagePlayer("На двери еще висят замки: " + locks);
+            if (keyOpened == true)
+                GameManager.instance.MessagePlayer("На двери еще висят замки: " + locks);
+            else
+                GameManager.instance.MessagePlayer("Нельзя использовать " + PlayerControl.CurrentItemName() + " на этом.");
         }
         else
         {

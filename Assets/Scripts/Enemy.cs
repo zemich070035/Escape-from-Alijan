@@ -375,6 +375,9 @@ public class Enemy : MonoBehaviour
 
     private void Kill()
     {
+        if (OptionsValuesManager.instance != null)
+            OptionsValuesManager.instance.AddStats("GamesPlayed");
+        
         walkingSource.mute = true;
 
         speech.CurrentLine = EnemyLines.CatchingPlayer;
@@ -401,7 +404,7 @@ public class Enemy : MonoBehaviour
 
         PlayerControl.DropItem();
 
-        GameManager.instance.StartBlackeningCoroutine();
+        GameManager.instance.StartBlackeningCoroutine(true);
 
     }
 

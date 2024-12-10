@@ -26,6 +26,21 @@ public class OptionsValuesManager : MonoBehaviour
     }
     public static GraphicLevels GraphicLevel { get; set; }
 
+    public static string DifficultyLevelName
+    {
+        get
+        {
+            if (DifficultyLevel == DifficultyLevels.Practice)
+                return "Практика";
+            else if (DifficultyLevel == DifficultyLevels.Easy)
+                return "Легко";
+            else if (DifficultyLevel == DifficultyLevels.Normal)
+                return "Нормально";
+            else
+                return "Сложно";
+        }
+    }
+    
     public static DifficultyLevels DifficultyLevel = DifficultyLevels.Practice;
     
     public float CameraSensivity
@@ -83,15 +98,15 @@ public class OptionsValuesManager : MonoBehaviour
 
     private void Update()
     {
-        //Debug.Log(Options.graphicsDropdown.captionText.text);
-        //Debug.Log(GraphicLevelName);
-        //Debug.Log(PlayerPrefs.GetInt("GraphicLevel"));
+        
     }
 
     private void OnLevelWasLoaded(int level)
     {
         Options = FindObjectOfType<OptionsMenu>(true);
     }
+
+    public void AddStats(string playerPrefName) => PlayerPrefs.SetInt(playerPrefName, PlayerPrefs.GetInt(playerPrefName) + 1);
 
     public void ChangeMusicVolume()
     {

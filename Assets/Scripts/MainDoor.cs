@@ -10,28 +10,25 @@ public class MainDoor : MonoBehaviour, IInteractable
 
     private bool keyOpened = false;
 
-    private bool escaped;
-
-    private Enemy enemy;
-    private GameObject player;
-
     [SerializeField] private AudioClip lockedSound;
     [SerializeField] private AudioClip openingSound;
     [SerializeField] private AudioClip dogKeyOpeningSound;
 
+    private bool escaped;
+
     [SerializeField] TextMeshProUGUI congratingText;
     [SerializeField] TextMeshProUGUI timeText;
+    [SerializeField] TextMeshProUGUI difficultyText;
 
     private void Start()
     {
-        locks = 3;
+        escaped = false;
         
-        enemy = GameObject.FindGameObjectWithTag("Enemy").GetComponent<Enemy>();
-        player = GameObject.FindGameObjectWithTag("Player");
+        locks = 3;
     }
 
     private void Update()
-    {
+    {   
         if (locks == 0 && !escaped)
         {
             escaped = true;
@@ -46,27 +43,37 @@ public class MainDoor : MonoBehaviour, IInteractable
             CameraControl.blocked = true;
 
             AudioSource.PlayClipAtPoint(openingSound, transform.position);
+
+            OptionsValuesManager.instance.AddStats("GamesPlayed");
+
+            OptionsValuesManager.instance.AddStats("GamesWon");
+
+            switch (OptionsValuesManager.DifficultyLevel)
+            {
+                case DifficultyLevels.Easy:
+                    OptionsValuesManager.instance.AddStats("GamesWonOnEasy");
+                    break;
+
+                case DifficultyLevels.Normal:
+                    OptionsValuesManager.instance.AddStats("GamesWonOnNormal");
+                    break;
+
+                case DifficultyLevels.Hard:
+                    OptionsValuesManager.instance.AddStats("GamesWonOnHard");
+                    break;
+            }
         }
 
         //Debug.Log(locks);
     }
-
-    //private void Escape()
-    //{
-    //    escaped = true;
-
-    //    Debug.Log("Escaped!");
-
-    //    AudioSource.PlayClipAtPoint(openingSound, transform.position);
-    //}
     
     private IEnumerator ShowData()
     {
         Enemy.isPlayerHiding = true;
 
-        GameManager.instance.StartBlackeningCoroutine();
+        GameManager.instance.StartBlackeningCoroutine(false);
 
-        yield return new WaitForSeconds(4f);
+        yield return new WaitForSeconds(6f);
 
         StartCoroutine("ShowText", congratingText);
 
@@ -74,6 +81,13 @@ public class MainDoor : MonoBehaviour, IInteractable
 
         timeText.text = WalkthroughTimer.endingTime;
         StartCoroutine("ShowText", timeText);
+
+        difficultyText.text = OptionsValuesManager.DifficultyLevelName;
+        StartCoroutine("ShowText", difficultyText);
+
+        yield return new WaitForSeconds(4f);
+
+        GameManager.instance.ShowMenuButton();
     }
 
     private IEnumerator ShowText(TextMeshProUGUI text)
@@ -97,6 +111,10 @@ public class MainDoor : MonoBehaviour, IInteractable
 
     public void Interact()
     {
+        //DEBUG
+        if (PlayerControl.CurrentItemType == ItemTypes.Picklock)
+            locks = 0;
+        
         if (PlayerControl.CurrentItemType != ItemTypes.DogKey || keyOpened == true)
         {
             if (keyOpened == true)

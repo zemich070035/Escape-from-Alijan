@@ -59,6 +59,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI messageText;
     [SerializeField] public RawImage BlackScreen;
     [SerializeField] private OptionsMenu localOptionsMenu;
+    [SerializeField] private GameObject menuButton;
 
     [SerializeField] private RawImage blackScreen;
 
@@ -98,6 +99,9 @@ public class GameManager : MonoBehaviour
         volume.profile.TryGetSettings(out v);
         volume.profile.TryGetSettings(out ao);
 
+        PlayerControl.blocked = false;
+        CameraControl.blocked = false;
+        
         enemy = GameObject.FindGameObjectWithTag("Enemy").GetComponent<Enemy>();
         enemy.gameObject.SetActive(true);
 
@@ -113,6 +117,8 @@ public class GameManager : MonoBehaviour
         }
 
         enemy = GameObject.FindGameObjectWithTag("Enemy").GetComponent<Enemy>();
+
+        Enemy.isPlayerHiding = false;
 
         Bowl.KeySpawned = false;
 
@@ -145,6 +151,8 @@ public class GameManager : MonoBehaviour
 
         ChangePauseState();
         ChangePauseState();
+
+        menuButton.SetActive(false);
     }
 
     private void Start()
@@ -160,6 +168,8 @@ public class GameManager : MonoBehaviour
 
         if (difficulty == DifficultyLevels.Practice)
             enemy.gameObject.SetActive(false);
+        else
+            enemy.gameObject.SetActive(true);
     }
 
     private IEnumerator StartBlackScreen()
@@ -183,6 +193,8 @@ public class GameManager : MonoBehaviour
             Debug.Log(BlackScreen.color.a);
         }
     }
+
+    public void ShowMenuButton() => menuButton.SetActive(true);
     
     public void SwitchToMainMenu()
     {
@@ -239,9 +251,9 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    public void StartBlackeningCoroutine() => StartCoroutine("BlackScreenCoroutine");
+    public void StartBlackeningCoroutine(bool gameEnding) => StartCoroutine("BlackScreenCoroutine", gameEnding);
     
-    public IEnumerator BlackScreenCoroutine()
+    public IEnumerator BlackScreenCoroutine(bool gameEnding)
     {
         yield return new WaitForSeconds(4f);
 
@@ -268,7 +280,8 @@ public class GameManager : MonoBehaviour
 
         yield return new WaitForSeconds(2f);
 
-        GameManager.instance.SwitchToMainMenu();
+        if (gameEnding)
+            GameManager.instance.SwitchToMainMenu();
     }
 
     private void SpawnItems()

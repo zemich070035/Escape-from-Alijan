@@ -167,7 +167,7 @@ AudioSource:
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
-  Loop: 0
+  Loop: 1
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
@@ -7971,7 +7971,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u0421\u0420\u0415\u0414\u041D\u0415\u041C"
+  m_text: "\u041D\u041E\u0420\u041C\u0410\u041B\u042C\u041D\u041E\u041C"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8b76e52570eacd44c93eb1e29308311b, type: 2}
   m_sharedMaterial: {fileID: -3066807497570760655, guid: 8b76e52570eacd44c93eb1e29308311b,

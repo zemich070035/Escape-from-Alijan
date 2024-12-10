@@ -40,7 +40,14 @@ public class Interactor : MonoBehaviour
         if (PlayerControl.keyboardControls)
             if (Input.GetKeyDown(KeyCode.E))
             {
-                TryToInteract();
+                try
+                {
+                    TryToInteract();
+                }
+                catch (MissingReferenceException)
+                {
+                    TryToInteract();
+                }
             }
     }
 

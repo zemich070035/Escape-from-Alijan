@@ -106,7 +106,7 @@ public class Item : MonoBehaviour, IInteractable
             PlayerControl.CurrentItem = null;
             PlayerControl.CurrentItemType = ItemTypes.None;
 
-            rb.isKinematic = false;
+                rb.isKinematic = false;
             GetComponent<Collider>().isTrigger = false;
 
             transform.parent = null;
@@ -153,8 +153,10 @@ public class Item : MonoBehaviour, IInteractable
         
         itemPos = GameObject.FindGameObjectWithTag("ItemPos");
 
-        rb = GetComponent<Rigidbody>();
+        rb = gameObject.GetComponent<Rigidbody>();
 
         isItemInChest = false;
+
+        Debug.Log("Started");
     }
 }

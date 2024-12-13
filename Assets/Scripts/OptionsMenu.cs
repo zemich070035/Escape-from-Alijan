@@ -12,14 +12,6 @@ public class OptionsMenu : MonoBehaviour
     [SerializeField] public TMP_Dropdown graphicsDropdown;
     [SerializeField] public TextMeshProUGUI GraphicsCaptionText;
 
-    private void Update()
-    {
-        if (Input.GetKeyDown(KeyCode.F))
-        {
-            
-        }
-    }
-
     private void OnEnable()
     {
         LoadValues();

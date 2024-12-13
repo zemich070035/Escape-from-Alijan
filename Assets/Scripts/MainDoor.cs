@@ -26,45 +26,40 @@ public class MainDoor : MonoBehaviour, IInteractable
         
         locks = 3;
     }
+    
+    public void Escape()
+    {
+        escaped = true;
 
-    private void Update()
-    {   
-        if (locks == 0 && !escaped)
+        Debug.Log("Escaped!");
+
+        StartCoroutine("ShowData");
+
+        Enemy.isPlayerHiding = true;
+
+        PlayerControl.blocked = true;
+        CameraControl.blocked = true;
+
+        AudioSource.PlayClipAtPoint(openingSound, transform.position);
+
+        OptionsValuesManager.instance.AddStats("GamesPlayed");
+
+        OptionsValuesManager.instance.AddStats("GamesWon");
+
+        switch (OptionsValuesManager.DifficultyLevel)
         {
-            escaped = true;
-            
-            Debug.Log("Escaped!");
+            case DifficultyLevels.Easy:
+                OptionsValuesManager.instance.AddStats("GamesWonOnEasy");
+                break;
 
-            StartCoroutine("ShowData");
+            case DifficultyLevels.Normal:
+                OptionsValuesManager.instance.AddStats("GamesWonOnNormal");
+                break;
 
-            Enemy.isPlayerHiding = true;
-
-            PlayerControl.blocked = true;
-            CameraControl.blocked = true;
-
-            AudioSource.PlayClipAtPoint(openingSound, transform.position);
-
-            OptionsValuesManager.instance.AddStats("GamesPlayed");
-
-            OptionsValuesManager.instance.AddStats("GamesWon");
-
-            switch (OptionsValuesManager.DifficultyLevel)
-            {
-                case DifficultyLevels.Easy:
-                    OptionsValuesManager.instance.AddStats("GamesWonOnEasy");
-                    break;
-
-                case DifficultyLevels.Normal:
-                    OptionsValuesManager.instance.AddStats("GamesWonOnNormal");
-                    break;
-
-                case DifficultyLevels.Hard:
-                    OptionsValuesManager.instance.AddStats("GamesWonOnHard");
-                    break;
-            }
+            case DifficultyLevels.Hard:
+                OptionsValuesManager.instance.AddStats("GamesWonOnHard");
+                break;
         }
-
-        //Debug.Log(locks);
     }
     
     private IEnumerator ShowData()
@@ -111,11 +106,10 @@ public class MainDoor : MonoBehaviour, IInteractable
 
     public void Interact()
     {
-        //DEBUG
-        if (PlayerControl.CurrentItemType == ItemTypes.Picklock)
-            locks = 0;
-        
-        if (PlayerControl.CurrentItemType != ItemTypes.DogKey || keyOpened == true)
+        if (locks == 0 && !escaped)
+            Escape();
+
+        else if (PlayerControl.CurrentItemType != ItemTypes.DogKey || keyOpened == true)
         {
             if (keyOpened == true)
                 GameManager.instance.MessagePlayer("На двери еще висят замки: " + locks);

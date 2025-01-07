@@ -43,9 +43,9 @@ public class Item : MonoBehaviour, IInteractable
 
     private void Update()
     {
-        if (transform.position.y < -5f)
-            ReturnToPlayer();
-
+        if (transform.position.y < lastTimeFloorPosition.y && transform.position.y < GameManager.instance.PlayerPositionOnFloor.y - 0.5f)
+            ReturnToFloor();
+        
         if (PlayerControl.CurrentItemType == ItemType)
         {
             transform.localPosition = carryingPosition;
@@ -53,9 +53,9 @@ public class Item : MonoBehaviour, IInteractable
         }
     }
 
-    public void ReturnToPlayer()
+    public void ReturnToFloor()
     {
-        transform.position = GameManager.instance.PlayerPositionOnFloor + new Vector3(0f, 2f, 0f);
+        transform.position = lastTimeFloorPosition + new Vector3(0f, 2f, 0f);
 
         transform.rotation = Quaternion.identity;
 
@@ -134,31 +134,8 @@ public class Item : MonoBehaviour, IInteractable
     {
         if (collision.gameObject.tag == "Floor")
         {
-            //lastTimeFloorPosition = collision.contacts[collision.contacts.Length - 1].point;
-
-            StartCoroutine("CheckIfItemFallsThroughFloor", collision.contacts[collision.contacts.Length - 1].point);
+            lastTimeFloorPosition = collision.contacts[collision.contacts.Length - 1].point;
         } 
-    }
-
-    private IEnumerator CheckIfItemFallsThroughFloor(Vector3 startPos)
-    {
-        var timer = 0f;
-
-        while (timer < 1f)
-        {
-            if (transform.position.y < startPos.y - 1f)
-            {
-                transform.position = startPos + new Vector3(0f, 2f, 0f);
-
-                transform.rotation = Quaternion.identity;
-
-                rb.velocity = Vector3.zero;
-            }
-
-            timer += Time.deltaTime;
-
-            yield return null;
-        }
     }
 
     public void MakeItemInChest()

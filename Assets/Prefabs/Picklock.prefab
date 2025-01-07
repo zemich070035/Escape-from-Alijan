@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 6738922446890119182}
   m_Layer: 7
   m_Name: Picklock
-  m_TagString: Untagged
+  m_TagString: InteractableEnviroment
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -95,18 +95,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5efcb513110f970408c18da011e204c6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isItemInChest: 0
   guiName: "\u041E\u0442\u043C\u044B\u0447\u043A\u0430"
-  loudFall: 0
-  randomSpawning: 0
-  spawnPoint: {fileID: 0}
-  exludePresets: []
-  ownPresets: []
+  RandomSpawning: 0
+  SpawnPosition: {x: 4.809448, y: 0.277771, z: 3}
+  SpawnRotation: {x: 270, y: 140, z: 0}
   carryingPosition: {x: -0.45, y: 0.45, z: -1}
   carryingRotation: {x: 1.26, y: 0, z: 2}
   specialPosition: {x: 0, y: 0, z: 0}
   specialRotation: {x: 0, y: 0, z: 0}
+  dropPoint: {fileID: 0}
+  fallingSound: {fileID: 0}
   ItemType: 1
   pickable: 1
+  breakAfterUse: 1
 --- !u!1001 &8388536764955237580
 PrefabInstance:
   m_ObjectHideFlags: 0

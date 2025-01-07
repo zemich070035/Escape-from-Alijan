@@ -39,6 +39,7 @@ public class GameManager : MonoBehaviour
 
     [SerializeField] private Item testItem;
 
+    [SerializeField] private GameObject[] SpawningItems;
     [SerializeField] private GameObject[] RandomSpawningItems;
     [SerializeField] private GameObject[] presets;
     private GameObject[] lastingPresets;
@@ -295,14 +296,19 @@ public class GameManager : MonoBehaviour
 
         foreach (var item in RandomSpawningItems)
         {
-            SpawnItem(item);
+            SpawnItemInRandomPreset(item);
         }
+
+        //foreach (var item in SpawningItems)
+        //{
+        //    SpawnItem(item);
+        //}
     }
 
-    private void SpawnItem(GameObject item)
+    private void SpawnItemInRandomPreset(GameObject item)
     {
         orderInArray++;
-        
+
         var probablePresets = lastingPresets;
         if (item.GetComponent<Item>().ItemType == ItemTypes.ChestKey)
             probablePresets = lastingPresets.Except(new GameObject[] { chestPreset }).ToArray();
@@ -319,7 +325,15 @@ public class GameManager : MonoBehaviour
         lastingPresets = lastingPresets.Except(new GameObject[] { preset }).ToArray();
 
         item.GetComponent<Item>().pickable = true;
+
     }
+
+    //private void SpawnItem(GameObject item)
+    //{
+    //    var m_Item = item.GetComponent<Item>();
+
+    //    Instantiate(item, m_Item.SpawnPosition, Quaternion.Euler(m_Item.SpawnRotation));
+    //}
 
     private IEnumerator MessagePlayerCoroutine(string message)
     {

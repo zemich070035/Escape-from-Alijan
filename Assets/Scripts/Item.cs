@@ -16,9 +16,10 @@ public class Item : MonoBehaviour, IInteractable
 
     protected Rigidbody rb;
 
-    [SerializeField] public bool randomSpawning;
-    [SerializeField] private Transform spawnPoint;
-    
+    [SerializeField] public bool RandomSpawning;
+    [SerializeField] public Vector3 SpawnPosition;
+    [SerializeField] public Vector3 SpawnRotation;
+
     private GameObject itemPos;
     [SerializeField] private Vector3 carryingPosition;
     [SerializeField] private Vector3 carryingRotation;
@@ -38,7 +39,7 @@ public class Item : MonoBehaviour, IInteractable
     
     public bool pickable;
 
-    private Vector3 lastTimeFloorPosition;
+    [SerializeField] public bool breakAfterUse;
 
     private void Update()
     {
@@ -171,8 +172,8 @@ public class Item : MonoBehaviour, IInteractable
 
     protected virtual void Start()
     {
-        if (!randomSpawning && spawnPoint != null)
-            transform.position = spawnPoint.position;
+        if (!RandomSpawning && SpawnPosition != null && SpawnRotation != null)
+            transform.position = SpawnPosition;
         
         itemPos = GameObject.FindGameObjectWithTag("ItemPos");
 

@@ -70080,8 +70080,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isItemInChest: 0
   guiName: "\u0416\u0435\u043B\u0435\u0437\u043A\u0430"
-  randomSpawning: 0
-  spawnPoint: {fileID: 0}
+  RandomSpawning: 0
+  SpawnPosition: {x: 0, y: 0, z: 0}
+  SpawnRotation: {x: 0, y: 0, z: 0}
   carryingPosition: {x: -0.6, y: 0.43, z: -1.15}
   carryingRotation: {x: 5.8, y: 0, z: 0}
   specialPosition: {x: 0, y: 0, z: 0}
@@ -70090,6 +70091,7 @@ MonoBehaviour:
   fallingSound: {fileID: 8300000, guid: 1d03984f7f29bbe4db92a60c8e189d73, type: 3}
   ItemType: 9
   pickable: 0
+  breakAfterUse: 0
   neededItem: 10
 --- !u!54 &976590213
 Rigidbody:
@@ -81447,8 +81449,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isItemInChest: 0
   guiName: "\u0416\u0435\u043B\u0435\u0437\u043A\u0430"
-  randomSpawning: 0
-  spawnPoint: {fileID: 0}
+  RandomSpawning: 0
+  SpawnPosition: {x: 0, y: 0, z: 0}
+  SpawnRotation: {x: 0, y: 0, z: 0}
   carryingPosition: {x: 2.61, y: 0.7, z: -2.64}
   carryingRotation: {x: 5.62, y: -0.05, z: 0}
   specialPosition: {x: 0, y: 0, z: 0}
@@ -81457,6 +81460,7 @@ MonoBehaviour:
   fallingSound: {fileID: 8300000, guid: 1d03984f7f29bbe4db92a60c8e189d73, type: 3}
   ItemType: 9
   pickable: 0
+  breakAfterUse: 0
   neededItem: 10
 --- !u!64 &1159367182
 MeshCollider:
@@ -115961,13 +115965,23 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 6738922446890119182, guid: ba5ec4a03852d2f479644e1a5326b5bb,
         type: 3}
-      propertyPath: loudFall
-      value: 0
+      propertyPath: spawnPoint
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6738922446890119182, guid: ba5ec4a03852d2f479644e1a5326b5bb,
+        type: 3}
+      propertyPath: breakAfterUse
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7723277042648754272, guid: ba5ec4a03852d2f479644e1a5326b5bb,
         type: 3}
       propertyPath: m_Name
       value: Picklock
+      objectReference: {fileID: 0}
+    - target: {fileID: 7723277042648754272, guid: ba5ec4a03852d2f479644e1a5326b5bb,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7723277042648754272, guid: ba5ec4a03852d2f479644e1a5326b5bb,
         type: 3}
@@ -127401,6 +127415,17 @@ PrefabInstance:
       propertyPath: presets.Array.data[9]
       value: 
       objectReference: {fileID: 2136018029}
+    - target: {fileID: 4108091161670403206, guid: 0a6a4e511518a2f4a90c9fa95b989e57,
+        type: 3}
+      propertyPath: SpawningItems.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4108091161670403206, guid: 0a6a4e511518a2f4a90c9fa95b989e57,
+        type: 3}
+      propertyPath: SpawningItems.Array.data[0]
+      value: 
+      objectReference: {fileID: 7723277042648754272, guid: ba5ec4a03852d2f479644e1a5326b5bb,
+        type: 3}
     - target: {fileID: 4108091161670403206, guid: 0a6a4e511518a2f4a90c9fa95b989e57,
         type: 3}
       propertyPath: RandomSpawningItems.Array.size

@@ -27,6 +27,14 @@ public class Lock : MonoBehaviour, IInteractable
                 rb.isKinematic = false;
                 rb.AddForce(transform.forward * dropForce);
             }
+
+            if (PlayerControl.CurrentItem.GetComponent<Item>().breakAfterUse)
+            {
+                Destroy(PlayerControl.CurrentItem);
+
+                PlayerControl.CurrentItem = null;
+                PlayerControl.CurrentItemType = ItemTypes.None;
+            }
         }
         else
             GameManager.instance.MessagePlayer("Нельзя использовать " + PlayerControl.CurrentItemName() + " на этом.");

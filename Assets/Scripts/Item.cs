@@ -16,7 +16,8 @@ public class Item : MonoBehaviour, IInteractable
 
     protected Rigidbody rb;
 
-    [SerializeField] public bool RandomSpawning;
+    [SerializeField] public bool randomSpawning;
+    [SerializeField] private Transform spawnPoint;
     [SerializeField] public Vector3 SpawnPosition;
     [SerializeField] public Vector3 SpawnRotation;
 
@@ -39,13 +40,13 @@ public class Item : MonoBehaviour, IInteractable
     
     public bool pickable;
 
-    [SerializeField] public bool breakAfterUse;
+    [SerializeField] public bool BreakAfterInteract;
 
     private void Update()
     {
-        if (transform.position.y < lastTimeFloorPosition.y && transform.position.y < GameManager.instance.PlayerPositionOnFloor.y - 0.5f)
-            ReturnToFloor();
-        
+        if (transform.position.y < -5f)
+            ReturnToPlayer();
+
         if (PlayerControl.CurrentItemType == ItemType)
         {
             transform.localPosition = carryingPosition;
@@ -53,9 +54,9 @@ public class Item : MonoBehaviour, IInteractable
         }
     }
 
-    public void ReturnToFloor()
+    public void ReturnToPlayer()
     {
-        transform.position = lastTimeFloorPosition + new Vector3(0f, 2f, 0f);
+        transform.position = GameManager.instance.PlayerPositionOnFloor + new Vector3(0f, 2f, 0f);
 
         transform.rotation = Quaternion.identity;
 
@@ -134,8 +135,31 @@ public class Item : MonoBehaviour, IInteractable
     {
         if (collision.gameObject.tag == "Floor")
         {
-            lastTimeFloorPosition = collision.contacts[collision.contacts.Length - 1].point;
+            //lastTimeFloorPosition = collision.contacts[collision.contacts.Length - 1].point;
+
+            StartCoroutine("CheckIfItemFallsThroughFloor", collision.contacts[collision.contacts.Length - 1].point);
         } 
+    }
+
+    private IEnumerator CheckIfItemFallsThroughFloor(Vector3 startPos)
+    {
+        var timer = 0f;
+
+        while (timer < 1f)
+        {
+            if (transform.position.y < startPos.y - 1f)
+            {
+                transform.position = startPos + new Vector3(0f, 2f, 0f);
+
+                transform.rotation = Quaternion.identity;
+
+                rb.velocity = Vector3.zero;
+            }
+
+            timer += Time.deltaTime;
+
+            yield return null;
+        }
     }
 
     public void MakeItemInChest()
@@ -149,8 +173,8 @@ public class Item : MonoBehaviour, IInteractable
 
     protected virtual void Start()
     {
-        if (!RandomSpawning && SpawnPosition != null && SpawnRotation != null)
-            transform.position = SpawnPosition;
+        if (!randomSpawning && spawnPoint != null)
+            transform.position = spawnPoint.position;
         
         itemPos = GameObject.FindGameObjectWithTag("ItemPos");
 

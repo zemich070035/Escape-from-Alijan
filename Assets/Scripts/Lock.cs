@@ -28,12 +28,14 @@ public class Lock : MonoBehaviour, IInteractable
                 rb.AddForce(transform.forward * dropForce);
             }
 
-            if (PlayerControl.CurrentItem.GetComponent<Item>().breakAfterUse)
+            if (PlayerControl.CurrentItem.GetComponent<Item>().BreakAfterInteract)
             {
-                Destroy(PlayerControl.CurrentItem);
+                var item = PlayerControl.CurrentItem;
 
                 PlayerControl.CurrentItem = null;
                 PlayerControl.CurrentItemType = ItemTypes.None;
+
+                Destroy(item.gameObject);
             }
         }
         else

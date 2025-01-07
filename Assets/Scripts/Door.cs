@@ -39,10 +39,21 @@ public class Door : MonoBehaviour, IInteractable
 
     private bool openedInThisGame;
 
+    [SerializeField] private bool dynamicCollider;
+    private Collider m_Collider;
+
     [SerializeField] private bool isStarterDoor;
 
     private void Update()
     {
+        if (dynamicCollider)
+        {
+            if (checkAxis(transform.localEulerAngles) != minAngleOpening)
+                SetPassingThrough(true);
+            else
+                SetPassingThrough(false);
+        }
+        
         if (!negative)
         {
             if (!locked)
@@ -94,6 +105,17 @@ public class Door : MonoBehaviour, IInteractable
         else negative = false;
 
         openedInThisGame = false;
+
+        if (dynamicCollider)
+            m_Collider = GetComponent<Collider>();
+    }
+
+    private void SetPassingThrough(bool value)
+    {
+        if (value == false)
+            m_Collider.excludeLayers = 1 << 4;
+        else
+            m_Collider.excludeLayers = 1 << 3;
     }
 
     private float checkAxis(Vector3 axis)

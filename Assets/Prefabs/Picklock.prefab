@@ -97,8 +97,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isItemInChest: 0
   guiName: "\u041E\u0442\u043C\u044B\u0447\u043A\u0430"
-  RandomSpawning: 0
-  SpawnPosition: {x: 4.809448, y: 0.277771, z: 3}
+  randomSpawning: 0
+  spawnPoint: {fileID: 0}
+  SpawnPosition: {x: 4.3743815, y: 0.5, z: 2.6283133}
   SpawnRotation: {x: 270, y: 140, z: 0}
   carryingPosition: {x: -0.45, y: 0.45, z: -1}
   carryingRotation: {x: 1.26, y: 0, z: 2}
@@ -108,7 +109,7 @@ MonoBehaviour:
   fallingSound: {fileID: 0}
   ItemType: 1
   pickable: 1
-  breakAfterUse: 1
+  BreakAfterInteract: 1
 --- !u!1001 &8388536764955237580
 PrefabInstance:
   m_ObjectHideFlags: 0

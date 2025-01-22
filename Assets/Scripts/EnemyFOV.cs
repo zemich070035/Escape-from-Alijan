@@ -34,6 +34,11 @@ public class EnemyFOV : MonoBehaviour
             {
                 ownerScript.CanSeePlayer = false;
             }
+
+            if (Physics.Linecast(ownerScript.head.transform.position, ownerScript.playerPositionOnHead, 1 << 13))
+            {
+                ownerScript.CanSeePlayer = false;
+            }
         }
     }
 

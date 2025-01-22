@@ -35,6 +35,8 @@ public class Lock : MonoBehaviour, IInteractable
                 PlayerControl.CurrentItem = null;
                 PlayerControl.CurrentItemType = ItemTypes.None;
 
+                item.pickable = true;
+                
                 Destroy(item.gameObject);
             }
         }

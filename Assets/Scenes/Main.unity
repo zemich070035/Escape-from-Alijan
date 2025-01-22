@@ -50968,7 +50968,7 @@ GameObject:
   - component: {fileID: 682944656}
   - component: {fileID: 682944657}
   - component: {fileID: 682944658}
-  m_Layer: 6
+  m_Layer: 13
   m_Name: HideArea
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -92739,7 +92739,7 @@ GameObject:
   - component: {fileID: 1364067020}
   - component: {fileID: 1364067019}
   - component: {fileID: 1364067018}
-  m_Layer: 6
+  m_Layer: 13
   m_Name: Kitchen HideArea2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -123713,7 +123713,7 @@ GameObject:
   - component: {fileID: 1856017044}
   - component: {fileID: 1856017043}
   - component: {fileID: 1856017042}
-  m_Layer: 6
+  m_Layer: 13
   m_Name: Kitchen HideArea 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -133602,7 +133602,7 @@ PrefabInstance:
     - target: {fileID: 4008361574471664286, guid: 215b5566f4cac264aa04d0865407cc06,
         type: 3}
       propertyPath: _keyboardControls
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4008361574471664286, guid: 215b5566f4cac264aa04d0865407cc06,
         type: 3}

@@ -74,12 +74,10 @@ public class Item : MonoBehaviour, IInteractable
     public void PickUp()
     {
         Debug.Log("Trying to pick up");
-        
+
         if (PlayerControl.CurrentItem == null || PlayerControl.CurrentItem.canDrop)
         {
             Debug.Log("Picking up");
-
-            pickable = false;
             
             canDrop = true;
 
@@ -116,8 +114,6 @@ public class Item : MonoBehaviour, IInteractable
             transform.parent = null;
 
             rb.AddForce(itemPos.transform.forward * (throwForce * rb.mass));
-
-            pickable = true;
         }
         else
             GameManager.instance.MessagePlayer("Текущий предмет упирается в окружение!");

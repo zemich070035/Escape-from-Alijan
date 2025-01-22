@@ -154,10 +154,13 @@ public class Interactor : MonoBehaviour
             {
                 //Debug.Log("Trying to get component (no enviroment) of " + hitInfo.collider.gameObject.name);
 
-                if (hitInfo.collider.gameObject.TryGetComponent(out IInteractable interactObject))
-                    interactObject.Interact();
-                else if (hitInfo.collider.gameObject.TryGetComponent(out Item item))
+                if (hitInfo.collider.gameObject.TryGetComponent(out Item item))
+                {
                     item.Interact();
+                }
+                else if (hitInfo.collider.gameObject.TryGetComponent(out IInteractable interactObject))
+                    interactObject.Interact();
+                
             }
         }
     }

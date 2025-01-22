@@ -9441,7 +9441,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 153281112}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 68a600c2b8b55df43b3d273f176b3976, type: 3}
   m_Name: 
@@ -70092,7 +70092,7 @@ MonoBehaviour:
   fallingSound: {fileID: 8300000, guid: 1d03984f7f29bbe4db92a60c8e189d73, type: 3}
   ItemType: 9
   pickable: 0
-  breakAfterInteract: 0
+  BreakAfterInteract: 0
   neededItem: 10
 --- !u!54 &976590213
 Rigidbody:
@@ -81462,7 +81462,7 @@ MonoBehaviour:
   fallingSound: {fileID: 8300000, guid: 1d03984f7f29bbe4db92a60c8e189d73, type: 3}
   ItemType: 9
   pickable: 0
-  breakAfterInteract: 0
+  BreakAfterInteract: 0
   neededItem: 10
 --- !u!64 &1159367182
 MeshCollider:
@@ -114280,8 +114280,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 752fcb6de0d288a41a8da87696be2eca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _fixedTouchField: {fileID: 153281114}
-  _cameraControl: {fileID: 1697001482}
+  fixedTouchField: {fileID: 2061933910}
+  cameraControl: {fileID: 1697001482}
 --- !u!114 &1697001491
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -133602,7 +133602,7 @@ PrefabInstance:
     - target: {fileID: 4008361574471664286, guid: 215b5566f4cac264aa04d0865407cc06,
         type: 3}
       propertyPath: _keyboardControls
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4008361574471664286, guid: 215b5566f4cac264aa04d0865407cc06,
         type: 3}
@@ -133718,6 +133718,10 @@ PrefabInstance:
         type: 3}
       insertIndex: -1
       addedObject: {fileID: 1697001491}
+    - targetCorrespondingSourceObject: {fileID: 618759827364521908, guid: 215b5566f4cac264aa04d0865407cc06,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2061933910}
   m_SourcePrefab: {fileID: 100100000, guid: 215b5566f4cac264aa04d0865407cc06, type: 3}
 --- !u!20 &2061933909 stripped
 Camera:
@@ -133725,6 +133729,19 @@ Camera:
     type: 3}
   m_PrefabInstance: {fileID: 2061933908}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2061933910
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1697001480}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3818ab803d7d8b04cb1b4d206823ecf0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  TouchDist: {x: 0, y: 0}
 --- !u!1 &2068721871
 GameObject:
   m_ObjectHideFlags: 0

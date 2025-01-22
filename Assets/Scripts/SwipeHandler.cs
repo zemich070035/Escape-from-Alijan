@@ -4,11 +4,11 @@ using UnityEngine;
 
 public class NewBehaviourScript : MonoBehaviour
 {
-    [SerializeField] private FixedTouchField _fixedTouchField;
-    [SerializeField] private CameraControl _cameraControl;
+    [SerializeField] private SensorCameraControl fixedTouchField;
+    [SerializeField] private CameraControl cameraControl;
 
     private void Update()
     {
-        _cameraControl.LockAxis = _fixedTouchField.TouchDist;
+        cameraControl.LockAxis = fixedTouchField.TouchDist;
     }
 }

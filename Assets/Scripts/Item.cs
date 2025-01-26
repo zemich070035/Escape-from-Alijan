@@ -133,34 +133,34 @@ public class Item : MonoBehaviour, IInteractable
 
     protected void OnCollisionEnter(Collision collision)
     {
-        if (collision.gameObject.tag == "Floor")
-        {
-            //lastTimeFloorPosition = collision.contacts[collision.contacts.Length - 1].point;
+        //if (collision.gameObject.tag == "Floor")
+        //{
+        //    //lastTimeFloorPosition = collision.contacts[collision.contacts.Length - 1].point;
 
-            StartCoroutine("CheckIfItemFallsThroughFloor", collision.contacts[collision.contacts.Length - 1].point);
-        } 
+        //    StartCoroutine("CheckIfItemFallsThroughFloor", collision.contacts[collision.contacts.Length - 1].point);
+        //} 
     }
 
-    private IEnumerator CheckIfItemFallsThroughFloor(Vector3 startPos)
-    {
-        var timer = 0f;
+    //private IEnumerator CheckIfItemFallsThroughFloor(Vector3 startPos)
+    //{
+    //    var timer = 0f;
 
-        while (timer < 1f)
-        {
-            if (transform.position.y < startPos.y - 1f)
-            {
-                transform.position = startPos + new Vector3(0f, 2f, 0f);
+    //    while (timer < 1f)
+    //    {
+    //        if (transform.position.y < startPos.y - 1f)
+    //        {
+    //            transform.position = startPos + new Vector3(0f, 2f, 0f);
 
-                transform.rotation = Quaternion.identity;
+    //            transform.rotation = Quaternion.identity;
 
-                rb.velocity = Vector3.zero;
-            }
+    //            rb.velocity = Vector3.zero;
+    //        }
 
-            timer += Time.deltaTime;
+    //        timer += Time.deltaTime;
 
-            yield return null;
-        }
-    }
+    //        yield return null;
+    //    }
+    //}
 
     public void MakeItemInChest()
     {

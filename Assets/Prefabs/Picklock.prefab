@@ -99,7 +99,7 @@ MonoBehaviour:
   guiName: "\u041E\u0442\u043C\u044B\u0447\u043A\u0430"
   randomSpawning: 0
   spawnPoint: {fileID: 0}
-  SpawnPosition: {x: 4.3743815, y: 0.5, z: 2.6283133}
+  SpawnPosition: {x: 4.374382, y: 0.5, z: 2.628313}
   SpawnRotation: {x: 270, y: 140, z: 0}
   carryingPosition: {x: -0.45, y: 0.45, z: -1}
   carryingRotation: {x: 1.26, y: 0, z: 2}

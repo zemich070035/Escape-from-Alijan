@@ -38,6 +38,8 @@ public class Lock : MonoBehaviour, IInteractable
                 item.pickable = true;
                 
                 Destroy(item.gameObject);
+
+                GameManager.instance.MessagePlayer("Кажется, предмет сломался.");
             }
         }
         else

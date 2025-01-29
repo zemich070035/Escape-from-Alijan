@@ -14,7 +14,9 @@ public class GameManager : MonoBehaviour
     public static bool GamePaused;
     [SerializeField] private GameObject mainSceneObjects;
     [SerializeField] private GameObject pauseObjects;
-    [SerializeField] private GameObject otherInterface;
+    [SerializeField] private GameObject[] otherInterfaceArray;
+    [SerializeField] private GameObject canvas;
+    private GameObject otherInterface;
 
     private bool GameStartedInThisGame;
     private bool _GameStarted;
@@ -132,6 +134,15 @@ public class GameManager : MonoBehaviour
         SpawnItems();
 
         GameStarted = false;
+
+        if (otherInterface == null)
+        {
+            otherInterface = Instantiate(new GameObject("otherInterface"), Vector3.zero, Quaternion.identity, canvas.transform);
+
+            foreach (var i in otherInterfaceArray)
+                if (i != null)
+                    i.transform.parent = otherInterface.transform;
+        }
         pauseObjects.SetActive(false);
         otherInterface.SetActive(true);
 

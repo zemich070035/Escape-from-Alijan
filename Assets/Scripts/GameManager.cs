@@ -139,6 +139,8 @@ public class GameManager : MonoBehaviour
         {
             otherInterface = Instantiate(new GameObject("otherInterface"), Vector3.zero, Quaternion.identity, canvas.transform);
 
+            otherInterface.transform.SetAsFirstSibling();
+            
             foreach (var i in otherInterfaceArray)
                 if (i != null)
                     i.transform.parent = otherInterface.transform;
